@@ -2,6 +2,11 @@ import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/cor
 import { ActivatedRoute } from '@angular/router';
 import { ProjectsService } from '../../../core/projects/projects.service';
 import { Project } from '../../../core/projects/project.model';
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { TechChip } from '../../../shared/components/tech-chip/tech-chip';
+import { MediaGallery } from '../../../shared/components/media-gallery/media-gallery';
 
 /**
  * The ProjectDetail component displays details for a specific project.
@@ -10,7 +15,7 @@ import { Project } from '../../../core/projects/project.model';
  */
 @Component({
   selector: 'app-project-detail',
-  imports: [],
+  imports: [TranslatePipe, MatIconModule, MatButtonModule, TechChip, MediaGallery],
   templateUrl: './project-detail.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-detail.scss'
@@ -52,6 +57,16 @@ export class ProjectDetail {
    */
   public getCurrentProject(): Project {
     return this.currentProject()!;
+  }
+
+  /**
+   * Opens the given project URL in a new browser tab.
+   *
+   * @param {string} url - The external URL of the project to open.
+   * @returns {void}
+   */
+  public openProjectUrl(url: string): void {
+    window.open(url, '_blank', 'noopener');
   }
 
 }

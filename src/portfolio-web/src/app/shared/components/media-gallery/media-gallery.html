@@ -1,0 +1,51 @@
+<!-- Dynamic carousel ID instead of a static ID, allowing the component to be reusable -->
+<div [id]="carouselId" class="carousel slide carousel-fade">
+
+    <!-- Indicators -->
+    <!-- Replaced manually defined indicator buttons with an Angular @for loop.
+         Indicators are generated dynamically based on the media array.
+         $index assigns each indicator its corresponding slide number,
+         while $first automatically activates the first indicator.
+         The carousel target is dynamically bound to carouselId. -->
+    <div class="carousel-indicators">
+      @for (image of media; track image; let i = $index; let first = $first) {
+        <button
+          type="button"
+          [attr.data-bs-target]="'#' + carouselId"
+          [attr.data-bs-slide-to]="i"
+          [class.active]="first"
+          [attr.aria-current]="first ? 'true' : null"
+          [attr.aria-label]="'Slide ' + (i + 1)"
+        ></button>
+      }
+    </div>
+
+    <!-- Carousel images -->
+    <!-- Replaced manually defined carousel slides with an Angular @for loop.
+         Each slide is generated from the media array, using [src] for dynamic
+         image binding and activating the first slide automatically. -->
+    <div class="carousel-inner">
+      @for (image of media; track image; let first = $first) {
+        <div class="carousel-item" [class.active]="first">
+          <img [src]="image" class="d-block w-100" alt="Project media">
+        </div>
+      }
+    </div>
+
+    <!-- Previous button -->
+    <!-- Replaced the static Bootstrap carousel target with a dynamic
+         Angular attribute binding to support reusable carousel instances. -->
+    <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#' + carouselId" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+
+    <!-- Next button -->
+    <!-- Replaced the static Bootstrap carousel target with a dynamic
+         Angular attribute binding to support reusable carousel instances. -->
+    <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#' + carouselId" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+
+</div>

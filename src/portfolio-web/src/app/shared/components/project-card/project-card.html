@@ -21,14 +21,14 @@
       </div>
       <div class="project-technologies">
         @for (tech of project.getTechnologies(); track tech) {
-          <div class="tech-chip">{{ tech }}</div>
+          <app-tech-chip [technology]="tech"/>
         }
       </div>
       <div class="actions">
         @if(project.getProjectUrl()) {
           <button matIconButton class="link-icon" (click)="openProjectUrl(project.getProjectUrl()!)">
-          <mat-icon>open_in_new</mat-icon>
-        </button>
+            <mat-icon>open_in_new</mat-icon>
+          </button>
         } 
       </div>
     </div>

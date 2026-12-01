@@ -1,78 +1,120 @@
 @use '@angular/material' as mat;
 
-.projects-body {
+.projects-section {
     display: flex;
     padding: 4rem 1rem;  
     flex-direction: column;
     justify-content: center;
     align-items: center;
     flex: 1 0 0;
-    
+
     /* Large screens and up (≥992px) */
     @media (min-width: 992px) {
+        display: inline-flex;
         padding: 6rem 5rem;  // more padding on desktop 
-        align-self: stretch;
         flex: none;
     }
-}
 
-.projects-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    align-self: stretch;
-
-    /* Large screens and up (≥992px) */
-    @media (min-width: 992px) {
-        padding: 0 2rem;
-        gap: 3rem;
-    }
-}
-
-.projects-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    align-self: stretch;
-}
-
-.page-title {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    align-self: stretch;
-}
-
-.page-description {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    align-self: stretch;
-    p {
-        margin: 0;
-    }
-}
-
-.paginator-control {
-    position: sticky;
-    top: 1rem; /* Sticks to the very top of the screen/container once reached */
-    z-index: 10; /* Prevents subsequent content from sliding over it */
-
-    @include mat.paginator-overrides((
-        container-background-color: var(--mat-sys-surface-container-high),
-        container-text-color: var(--mat-sys-on-surface),
-        enabled-icon-color: var(--mat-sys-on-surface),
-    ));
+    .projects-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
         
-    border-radius: 12px;
+        /* Large screens and up (≥992px) */
+        @media (min-width: 992px) {
+            padding: 0 2rem;
+            gap: 3rem;
+        }
 
-    /* Drop Shadow/md */
-    box-shadow:
-        0 4px 3px 0 rgba(0, 0, 0, 0.07),
-        0 2px 2px 0 rgba(0, 0, 0, 0.06);
+        .header-row {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1rem;
+            align-self: stretch;
+
+            .title-row {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                align-self: stretch;
+            }
+
+            .description-row {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                align-self: stretch;
+
+                .description {
+                    align-self: stretch;
+                    color: var(--mat-sys-on-surface, #181C22);
+                    text-align: center;
+                    font-family: var(--mat-sys-title-medium-font);
+                    font-size: var(--mat-sys-title-medium-size);
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: var(--mat-sys-title-medium-line-height);
+                    letter-spacing: var(--mat-sys-title-medium-tracking);
+                    margin: 0;
+
+                    /* Large screens and up (≥992px) */
+                    @media (min-width: 992px) {
+                        font-family: var(--Static-Title-Large-Font, Roboto);
+                        font-size: var(--Static-Title-Large-Size, 1.375rem);
+                        line-height: var(--Static-Title-Large-Line-Height, 1.75rem); 
+                        letter-spacing: var(--Static-Title-Large-Tracking, 0);
+                    }
+                    
+                }
+            }
+        }
+
+        .paginator-control-row {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            align-self: stretch;
+
+            position: sticky;
+            top: 1rem; /* Sticks to the very top of the screen/container once reached */
+            z-index: 10; /* Prevents subsequent content from sliding over it */
+
+            .paginator-control {
+                @include mat.paginator-overrides((
+                    container-background-color: var(--mat-sys-surface-container-high),
+                    container-text-color: var(--mat-sys-on-surface),
+                    enabled-icon-color: var(--mat-sys-on-surface),
+                ));
+                    
+                border-radius: 12px;
+
+                /* Drop Shadow/md */
+                box-shadow:
+                    0 4px 3px 0 rgba(0, 0, 0, 0.07),
+                    0 2px 2px 0 rgba(0, 0, 0, 0.06);
+            }
+        }
+
+        .project-cards-row{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            align-self: stretch;
+
+            /* Large screens and up (≥992px) */
+            @media (min-width: 992px) {
+                gap: 3rem;
+            }
+
+        }
+    }
 }

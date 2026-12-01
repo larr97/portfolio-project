@@ -1,0 +1,54 @@
+/* Customized Bootstrap carousel dimensions and responsive behavior.
+   Full width on smaller screens and 75% width on large screens.
+   Auto margins center the carousel horizontally. */
+.carousel {
+    width: 100%;
+    margin: 0 auto;
+
+    /* Large screens and up (≥992px) */
+    @media (min-width: 992px) {
+        width: 75%;
+    }
+}
+
+/* Added a 16:9 aspect ratio to maintain consistent carousel dimensions
+   and rounded corners for visual customization. */
+.carousel-inner {
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+}
+
+/* Customized slide and image dimensions to fill the carousel area.
+   object-fit: cover ensures images fill the available space without distortion,
+   cropping them when necessary. */
+.carousel-item {
+    height: 100%;
+
+    img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
+
+/* Customized Bootstrap navigation controls:
+   - Reduced control width and added horizontal padding.
+   - Set opacity to 1 to keep controls fully visible.
+   - Added circular, semi-transparent dark backgrounds to the icons
+     to improve visibility against different image backgrounds.
+   - Adjusted icon dimensions and background size. */
+.carousel-control-prev,
+.carousel-control-next {
+    width: auto;
+    opacity: 1;
+    padding: 0 1rem;
+
+    &-icon {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(0, 0, 0, 0.65);
+        border-radius: 50%;
+        background-size: 50% 50%;
+    }
+}

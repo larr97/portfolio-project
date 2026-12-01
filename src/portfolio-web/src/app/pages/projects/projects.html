@@ -1,34 +1,41 @@
-<div class="projects-body">
+<div class="projects-section">
 
-  <div class="projects-container">
+  <div class="container projects-container">
 
-    <div class="projects-header">
-      <div class="page-title">
+    <div class="row header-row">
+      <div class="col title-row">
           <app-section-title title="Projects" />
       </div>
-      <div class="page-description">
-       <p>Some of the noteworthy projects I have built:</p>
+      <div class="col description-row">
+       <p class="description">Some of the noteworthy projects I have built:</p>
       </div>
     </div>
     
-    <mat-paginator
-      [length]="getProjectsList().length"
-      [pageIndex]="pageIndex"
-      [pageSize]="pageSize"
-      [pageSizeOptions]="[3]"
-      [hidePageSize]="true"
-      (page)="onPageChange($event)"
-      showFirstLastButtons
-      aria-label="Select project page"
-      class="paginator-control">
-    </mat-paginator>
-
-    @for (project of getPaginatedProjects(); track project.getId()) {
-      <app-project-card 
-        [project]="project" 
-        [reverseLayout]="$odd">
-      </app-project-card>
-    }
-
+    <div class="row paginator-control-row">
+      <div class="col-auto">
+        <mat-paginator class="paginator-control"
+          [length]="getProjectsList().length"
+          [pageIndex]="pageIndex"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[3]"
+          [hidePageSize]="true"
+          (page)="onPageChange($event)"
+          showFirstLastButtons
+          aria-label="Select project page">
+        </mat-paginator>
+      </div>
+    </div>
+    
+    <div class="row project-cards-row">
+      @for (project of getPaginatedProjects(); track project.getId()) {
+        <div class="col-auto">
+          <app-project-card 
+            [project]="project" 
+            [reverseLayout]="$odd">
+          </app-project-card>
+        </div>
+      }
+    </div>
+    
   </div>
 </div>

@@ -1,3 +1,46 @@
-<p>project-detail works!</p>
+<div class="project-detail-section">
 
-<h2>{{ getCurrentProject().getName()}}</h2>
+  <div class="container project-detail-container">
+
+    <div class="row header-row">
+
+      <div class="col project-name-column">
+        <p class="project-name">{{ getCurrentProject().getName() | translate}}</p>
+      </div>
+
+      <div class="col-auto actions-column">
+        <div class="actions">
+          @if(getCurrentProject().getProjectUrl()) {
+            <button matIconButton class="link-icon" (click)="openProjectUrl(getCurrentProject().getProjectUrl()!)">
+              <mat-icon>open_in_new</mat-icon>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="row description-row">
+      <div class="col-12">
+        <p class="description">{{ getCurrentProject().getSummary() | translate }}</p>
+        <p class="description">{{ getCurrentProject().getDescription() | translate }}</p>
+      </div>
+    </div>
+    
+    <div class="row gallery-row">
+      <app-media-gallery [media]="getCurrentProject().getMedia()" [carouselId]="'projectImages'"/>
+    </div>
+
+    <div class="row technologies-row">
+
+      <p class="technology-name">Technologies:</p>
+
+      <div class="technologies">
+        @for (tech of getCurrentProject().getTechnologies(); track tech) {
+          <app-tech-chip [technology]="tech"/>
+        }
+      </div>
+
+    </div>
+
+  </div>
+</div>

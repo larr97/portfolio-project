@@ -35,7 +35,7 @@ export class ProjectsService {
         ['Angular', 'TypeScript', 'SCSS', 'HTML', 'Firebase', 'GitHub Actions', 'Material Design', 'Vercel'],
         'https://www.taylorswift.com',
         'angular-portfolio',
-        ['https://cdn.abcotvs.com/dip/images/17508422_AP25224136692726.jpg']
+        ['https://cdn.abcotvs.com/dip/images/17508422_AP25224136692726.jpg', 'https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q=w_3000,c_fill/f_webp']
       ),
       new Project(
         2,
@@ -43,29 +43,29 @@ export class ProjectsService {
         'projects.reactDashboard.description',
         'projects.reactDashboard.summary',
         ['React', 'Node.js', 'Express', 'MongoDB', 'Material-UI', 'Chart.js', 'Heroku', 'GitHub'],
-        null,
+        'https://www.taylorswift.com',
         'react-dashboard',
         ['https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q=w_3000,c_fill/f_webp']
       ),
       new Project(
         3,
-        'projects.angularPortfolio.name',
-        'projects.angularPortfolio.description',
-        'projects.angularPortfolio.summary',
-        ['Angular', 'TypeScript', 'SCSS', 'HTML', 'Firebase', 'GitHub Actions', 'Material Design', 'Vercel'],
-        'https://www.taylorswift.com',
-        'angular-portfolio',
-        ['https://cdn.abcotvs.com/dip/images/17508422_AP25224136692726.jpg']
+        'projects.vueDashboard.name',
+        'projects.vueDashboard.description',
+        'projects.vueDashboard.summary',
+        ['Vue.js', 'Node.js', 'Express', 'MongoDB', 'Material-UI', 'Chart.js', 'Heroku', 'GitHub'],
+        null,
+        'vue-dashboard',
+        ['https://www.rollingstone.com/wp-content/uploads/2026/11/taylor-swift-eras-vienna-cancellation-doc.jpg']
       ),
       new Project(
         4,
-        'projects.reactDashboard.name',
-        'projects.reactDashboard.description',
-        'projects.reactDashboard.summary',
-        ['React', 'Node.js', 'Express', 'MongoDB', 'Material-UI', 'Chart.js', 'Heroku', 'GitHub'],
+        'projects.laravelDatabase.name',
+        'projects.laravelDatabase.description',
+        'projects.laravelDatabase.summary',
+        ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'jQuery', 'Git', 'Docker', 'AWS'],
         null,
-        'react-dashboard',
-        ['https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q=w_3000,c_fill/f_webp']
+        'laravel-database',
+        ['https://cdn.britannica.com/37/252437-050-F21BD210/Taylor-Swift-performs-The-Eras-Tour-Sao-Paulo-Brazil-2023.jpg']
       ),
     ];
    }

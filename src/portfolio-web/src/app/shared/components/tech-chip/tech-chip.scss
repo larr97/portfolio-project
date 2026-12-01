@@ -1,0 +1,15 @@
+.tech-chip {
+    display: flex;
+    padding: 4px 20px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
+    font-family: var(--mat-sys-body-large-font, Roboto);
+    font-size: var(--mat-sys-body-large-size, 0.875rem);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--mat-sys-body-large-line-height);
+    letter-spacing: var(--mat-sys-body-large-tracking);
+}

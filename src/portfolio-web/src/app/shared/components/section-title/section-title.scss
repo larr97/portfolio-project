@@ -13,5 +13,6 @@
     font-size: var(--mat-sys-title-small-size);
     font-style: normal;
     font-weight: 500;
-    line-height: 1.25rem; /* 142.857% */
+    line-height: var(--mat-sys-title-small-line-height);
+    letter-spacing: var(--mat-sys-title-small-tracking);
 }
