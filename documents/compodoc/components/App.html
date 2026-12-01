@@ -242,16 +242,7 @@ export class App {}</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * * The content below * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * Delete the template below * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * to get started with your project! * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --&gt;
-
-&lt;mat-toolbar class&#x3D;&quot;app-toolbar&quot;&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;mat-toolbar class&#x3D;&quot;app-toolbar&quot;&gt;
 
   &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
   
@@ -269,15 +260,7 @@ export class App {}</code></pre>
 
 &lt;main class&#x3D;&quot;app-main&quot;&gt;
   &lt;router-outlet /&gt;
-&lt;/main&gt;
-
-&lt;!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * * The content above * * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * --&gt;
-&lt;!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --&gt;</code></pre>
+&lt;/main&gt;</code></pre>
     </div>
 
 
@@ -306,8 +289,8 @@ export class App {}</code></pre>
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --><!-- * * * * * * * * * * * The content below * * * * * * * * * * * --><!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * --><!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * --><!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --><!-- * * * * * * * * * Delete the template below * * * * * * * * * --><!-- * * * * * * * to get started with your project! * * * * * * * --><!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --><mat-toolbar class="app-toolbar">  <span class="spacer"></span>    <button mat-button routerLink="">{{ \'route.home\' | translate }}</button>  <button mat-button routerLink="/projects">{{ \'route.projects\' | translate }}</button>  <button mat-button routerLink="/blog">{{ \'route.blog\' | translate }}</button>  <button mat-button routerLink="/docs">{{ \'route.docs\' | translate }}</button>  <span class="divider"></span>  <app-language-switcher></app-language-switcher>  <app-theme-switcher></app-theme-switcher></mat-toolbar><main class="app-main">  <router-outlet /></main><!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --><!-- * * * * * * * * * * * The content above * * * * * * * * * * * * --><!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * --><!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * --><!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --><!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * --><!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * --></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><mat-toolbar class="app-toolbar">  <span class="spacer"></span>    <button mat-button routerLink="">{{ \'route.home\' | translate }}</button>  <button mat-button routerLink="/projects">{{ \'route.projects\' | translate }}</button>  <button mat-button routerLink="/blog">{{ \'route.blog\' | translate }}</button>  <button mat-button routerLink="/docs">{{ \'route.docs\' | translate }}</button>  <span class="divider"></span>  <app-language-switcher></app-language-switcher>  <app-theme-switcher></app-theme-switcher></mat-toolbar><main class="app-main">  <router-outlet /></main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'App'};
 </script>

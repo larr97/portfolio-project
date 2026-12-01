@@ -642,38 +642,45 @@ export class Projects {
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;projects-body&quot;&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;projects-section&quot;&gt;
 
-  &lt;div class&#x3D;&quot;projects-container&quot;&gt;
+  &lt;div class&#x3D;&quot;container projects-container&quot;&gt;
 
-    &lt;div class&#x3D;&quot;projects-header&quot;&gt;
-      &lt;div class&#x3D;&quot;page-title&quot;&gt;
+    &lt;div class&#x3D;&quot;row header-row&quot;&gt;
+      &lt;div class&#x3D;&quot;col title-row&quot;&gt;
           &lt;app-section-title title&#x3D;&quot;Projects&quot; /&gt;
       &lt;/div&gt;
-      &lt;div class&#x3D;&quot;page-description&quot;&gt;
-       &lt;p&gt;Some of the noteworthy projects I have built:&lt;/p&gt;
+      &lt;div class&#x3D;&quot;col description-row&quot;&gt;
+       &lt;p class&#x3D;&quot;description&quot;&gt;Some of the noteworthy projects I have built:&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     
-    &lt;mat-paginator
-      [length]&#x3D;&quot;getProjectsList().length&quot;
-      [pageIndex]&#x3D;&quot;pageIndex&quot;
-      [pageSize]&#x3D;&quot;pageSize&quot;
-      [pageSizeOptions]&#x3D;&quot;[3]&quot;
-      [hidePageSize]&#x3D;&quot;true&quot;
-      (page)&#x3D;&quot;onPageChange($event)&quot;
-      showFirstLastButtons
-      aria-label&#x3D;&quot;Select project page&quot;
-      class&#x3D;&quot;paginator-control&quot;&gt;
-    &lt;/mat-paginator&gt;
-
-    @for (project of getPaginatedProjects(); track project.getId()) {
-      &lt;app-project-card 
-        [project]&#x3D;&quot;project&quot; 
-        [reverseLayout]&#x3D;&quot;$odd&quot;&gt;
-      &lt;/app-project-card&gt;
-    }
-
+    &lt;div class&#x3D;&quot;row paginator-control-row&quot;&gt;
+      &lt;div class&#x3D;&quot;col-auto&quot;&gt;
+        &lt;mat-paginator class&#x3D;&quot;paginator-control&quot;
+          [length]&#x3D;&quot;getProjectsList().length&quot;
+          [pageIndex]&#x3D;&quot;pageIndex&quot;
+          [pageSize]&#x3D;&quot;pageSize&quot;
+          [pageSizeOptions]&#x3D;&quot;[3]&quot;
+          [hidePageSize]&#x3D;&quot;true&quot;
+          (page)&#x3D;&quot;onPageChange($event)&quot;
+          showFirstLastButtons
+          aria-label&#x3D;&quot;Select project page&quot;&gt;
+        &lt;/mat-paginator&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;row project-cards-row&quot;&gt;
+      @for (project of getPaginatedProjects(); track project.getId()) {
+        &lt;div class&#x3D;&quot;col-auto&quot;&gt;
+          &lt;app-project-card 
+            [project]&#x3D;&quot;project&quot; 
+            [reverseLayout]&#x3D;&quot;$odd&quot;&gt;
+          &lt;/app-project-card&gt;
+        &lt;/div&gt;
+      }
+    &lt;/div&gt;
+    
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
     </div>
@@ -704,8 +711,8 @@ export class Projects {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="projects-body">  <div class="projects-container">    <div class="projects-header">      <div class="page-title">          <app-section-title title="Projects" />      </div>      <div class="page-description">       <p>Some of the noteworthy projects I have built:</p>      </div>    </div>        <mat-paginator      [length]="getProjectsList().length"      [pageIndex]="pageIndex"      [pageSize]="pageSize"      [pageSizeOptions]="[3]"      [hidePageSize]="true"      (page)="onPageChange($event)"      showFirstLastButtons      aria-label="Select project page"      class="paginator-control">    </mat-paginator>    @for (project of getPaginatedProjects(); track project.getId()) {      <app-project-card         [project]="project"         [reverseLayout]="$odd">      </app-project-card>    }  </div></div></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><div class="projects-section">  <div class="container projects-container">    <div class="row header-row">      <div class="col title-row">          <app-section-title title="Projects" />      </div>      <div class="col description-row">       <p class="description">Some of the noteworthy projects I have built:</p>      </div>    </div>        <div class="row paginator-control-row">      <div class="col-auto">        <mat-paginator class="paginator-control"          [length]="getProjectsList().length"          [pageIndex]="pageIndex"          [pageSize]="pageSize"          [pageSizeOptions]="[3]"          [hidePageSize]="true"          (page)="onPageChange($event)"          showFirstLastButtons          aria-label="Select project page">        </mat-paginator>      </div>    </div>        <div class="row project-cards-row">      @for (project of getPaginatedProjects(); track project.getId()) {        <div class="col-auto">          <app-project-card             [project]="project"             [reverseLayout]="$odd">          </app-project-card>        </div>      }    </div>      </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Projects'};
 </script>

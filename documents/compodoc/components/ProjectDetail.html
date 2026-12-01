@@ -159,6 +159,16 @@ in a reactive signal for use in the template.</p>
             </tr>
 
 
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>TranslatePipe</code>
+                            <code>MatIconModule</code>
+                            <code>MatButtonModule</code>
+                                <code><a href="../components/TechChip.html" target="_self" >TechChip</a></code>
+                                <code><a href="../components/MediaGallery.html" target="_self" >MediaGallery</a></code>
+                </td>
+            </tr>
 
 
 
@@ -215,6 +225,10 @@ in a reactive signal for use in the template.</p>
                                     <span class="modifier">Public</span>
                                 <a href="#getCurrentProject" >getCurrentProject</a>
                             </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#openProjectUrl" >openProjectUrl</a>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -238,7 +252,7 @@ in a reactive signal for use in the template.</p>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:35</a></div>
                             </td>
                         </tr>
 
@@ -336,8 +350,8 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="53"
-                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:53</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:58</a></div>
                         </td>
                     </tr>
 
@@ -354,6 +368,84 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
                             <div class="io-description">
                                 <p>The currently selected project.</p>
 
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openProjectUrl"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>openProjectUrl</b></span>
+                        <a href="#openProjectUrl"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>openProjectUrl(url: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Opens the given project URL in a new browser tab.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>url</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The external URL of the project to open.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
                             </div>
                 </td>
             </tr>
@@ -384,7 +476,7 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:35</a></div>
                         </td>
                     </tr>
 
@@ -410,6 +502,11 @@ the signal is updated, and the template automatically re-renders.</p>
 import { ActivatedRoute } from &#x27;@angular/router&#x27;;
 import { ProjectsService } from &#x27;../../../core/projects/projects.service&#x27;;
 import { Project } from &#x27;../../../core/projects/project.model&#x27;;
+import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { TechChip } from &#x27;../../../shared/components/tech-chip/tech-chip&#x27;;
+import { MediaGallery } from &#x27;../../../shared/components/media-gallery/media-gallery&#x27;;
 
 /**
  * The ProjectDetail component displays details for a specific project.
@@ -418,7 +515,7 @@ import { Project } from &#x27;../../../core/projects/project.model&#x27;;
  */
 @Component({
   selector: &#x27;app-project-detail&#x27;,
-  imports: [],
+  imports: [TranslatePipe, MatIconModule, MatButtonModule, TechChip, MediaGallery],
   templateUrl: &#x27;./project-detail.html&#x27;,
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: &#x27;./project-detail.scss&#x27;
@@ -462,13 +559,66 @@ export class ProjectDetail {
     return this.currentProject()!;
   }
 
+  /**
+   * Opens the given project URL in a new browser tab.
+   *
+   * @param {string} url - The external URL of the project to open.
+   * @returns {void}
+   */
+  public openProjectUrl(url: string): void {
+    window.open(url, &#x27;_blank&#x27;, &#x27;noopener&#x27;);
+  }
+
 }</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;p&gt;project-detail works!&lt;/p&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;project-detail-section&quot;&gt;
 
-&lt;h2&gt;{{ getCurrentProject().getName()}}&lt;/h2&gt;</code></pre>
+  &lt;div class&#x3D;&quot;container project-detail-container&quot;&gt;
+
+    &lt;div class&#x3D;&quot;row header-row&quot;&gt;
+
+      &lt;div class&#x3D;&quot;col project-name-column&quot;&gt;
+        &lt;p class&#x3D;&quot;project-name&quot;&gt;{{ getCurrentProject().getName() | translate}}&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;col-auto actions-column&quot;&gt;
+        &lt;div class&#x3D;&quot;actions&quot;&gt;
+          @if(getCurrentProject().getProjectUrl()) {
+            &lt;button matIconButton class&#x3D;&quot;link-icon&quot; (click)&#x3D;&quot;openProjectUrl(getCurrentProject().getProjectUrl()!)&quot;&gt;
+              &lt;mat-icon&gt;open_in_new&lt;/mat-icon&gt;
+            &lt;/button&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;row description-row&quot;&gt;
+      &lt;div class&#x3D;&quot;col-12&quot;&gt;
+        &lt;p class&#x3D;&quot;description&quot;&gt;{{ getCurrentProject().getSummary() | translate }}&lt;/p&gt;
+        &lt;p class&#x3D;&quot;description&quot;&gt;{{ getCurrentProject().getDescription() | translate }}&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;row gallery-row&quot;&gt;
+      &lt;app-media-gallery [media]&#x3D;&quot;getCurrentProject().getMedia()&quot; [carouselId]&#x3D;&quot;&#x27;projectImages&#x27;&quot;/&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;row technologies-row&quot;&gt;
+
+      &lt;p class&#x3D;&quot;technology-name&quot;&gt;Technologies:&lt;/p&gt;
+
+      &lt;div class&#x3D;&quot;technologies&quot;&gt;
+        @for (tech of getCurrentProject().getTechnologies(); track tech) {
+          &lt;app-tech-chip [technology]&#x3D;&quot;tech&quot;/&gt;
+        }
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
     </div>
 
 
@@ -497,8 +647,8 @@ export class ProjectDetail {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><p>project-detail works!</p><h2>{{ getCurrentProject().getName()}}</h2></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><div class="project-detail-section">  <div class="container project-detail-container">    <div class="row header-row">      <div class="col project-name-column">        <p class="project-name">{{ getCurrentProject().getName() | translate}}</p>      </div>      <div class="col-auto actions-column">        <div class="actions">          @if(getCurrentProject().getProjectUrl()) {            <button matIconButton class="link-icon" (click)="openProjectUrl(getCurrentProject().getProjectUrl()!)">              <mat-icon>open_in_new</mat-icon>            </button>          }        </div>      </div>    </div>    <div class="row description-row">      <div class="col-12">        <p class="description">{{ getCurrentProject().getSummary() | translate }}</p>        <p class="description">{{ getCurrentProject().getDescription() | translate }}</p>      </div>    </div>        <div class="row gallery-row">      <app-media-gallery [media]="getCurrentProject().getMedia()" [carouselId]="\'projectImages\'"/>    </div>    <div class="row technologies-row">      <p class="technology-name">Technologies:</p>      <div class="technologies">        @for (tech of getCurrentProject().getTechnologies(); track tech) {          <app-tech-chip [technology]="tech"/>        }      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'ProjectDetail'};
 </script>

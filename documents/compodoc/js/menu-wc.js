@@ -75,6 +75,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/LanguageSwitcher.html" data-type="entity-link" >LanguageSwitcher</a>
                             </li>
                             <li class="link">
+                                <a href="components/MediaGallery.html" data-type="entity-link" >MediaGallery</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/ProjectCard.html" data-type="entity-link" >ProjectCard</a>
                             </li>
                             <li class="link">
@@ -85,6 +88,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             </li>
                             <li class="link">
                                 <a href="components/SectionTitle.html" data-type="entity-link" >SectionTitle</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/TechChip.html" data-type="entity-link" >TechChip</a>
                             </li>
                             <li class="link">
                                 <a href="components/ThemeSwitcher.html" data-type="entity-link" >ThemeSwitcher</a>

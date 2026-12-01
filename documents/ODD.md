@@ -1,6 +1,6 @@
 ## Object Design Document (ODD) for Software Engineer Portfolio
-Version: 1.7  
-Date: 2026-09-23  
+Version: 1.8  
+Date: 2026-11-30  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -72,6 +72,14 @@ This section outlines the decomposition of the application into packages and the
 - **shared:** Contains reusable UI components and styling shared across multiple features:
   - **header, footer:** Layout components used throughout the application.
   - **components:** Reusable interactive elements including:
+     - **media-gallery**
+      - `media-gallery.ts`: Defines a reusable media gallery component and accepts an array of media items and a unique carousel ID as inputs.
+      - `media-gallery.html`: Template for displaying media items using a Bootstrap carousel, including navigation buttons and indicators.
+      - `media-gallery.scss`: Provides consistent styling for the media gallery, including image sizing, aspect ratio, navigation controls, and responsive layout.
+    - **tech-chip**
+      - `tech-chip.ts`: Defines a reusable technology chip component and accepts the technology name as an input.
+      - `tech-chip.html`: Template for displaying the technology name.
+      - `tech-chip.scss`: Provides consistent styling for technology chips across the application.
     - **section-title**
       - `section-title.ts`: Defines a reusable section title component and accepts the section title as an input.
       - `section-title.html`: Template for displaying the section title.

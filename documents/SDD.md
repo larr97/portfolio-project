@@ -108,21 +108,20 @@ Outside the UI, there are four independent top-level subsystems: Resume, Theming
 - **Theming Subsystem**
 - **Language Subsystem**
 
-| **Subsystem**                | **Description**                                                                                                                                                           |
-|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **User Interface Subsystem** | The UserInterfaceSubsystem is the main entry point of the application, composed of several feature-specific subsystems including Home, Projects, Blog, and Docs. It is responsible for rendering the user-facing parts of the software.                                                                                                                                           |
-| **Shared UI Subsystem** | The SharedUISubsystem provides reusable user interface components shared across multiple areas of the application. It includes site-wide structural components, such as the Header and Footer, as well as smaller reusable presentation and interaction components. Individual shared components are documented in the Object Design Document (ODD). |
-| **Header Subsystem**         | The HeaderSubsystem is responsible for rendering the top navigation bar, including branding, navigation links, and global controls.                                       |
-| **Footer Subsystem**         | The FooterSubsystem handles the display of site-wide footer content including contact info, links, and copyright.                                                         |
-| **Home Subsystem**           | The HomeSubsystem is responsible for displaying the landing page of the portfolio, welcoming users and introducing the site.                                              |
-| **Blog Subsystem**           | The BlogSubsystem is responsible for presenting blog entries authored by the user, including technical posts, career reflections, and tutorials.                          |
-| **Docs Subsystem**           | The DocsSubsystem is responsible for providing structured documentation, such as API references, usage guides, or design documents.                                       |
-| **Projects Subsystem**       | The ProjectsSubsystem showcases various software engineering projects, including details, technologies used, and links to source code or demos.                           |
-| **Routing Subsystem**        | The RoutingSubsystem is responsible for handling page navigation and URL routing throughout the application, enabling users to move between subsystems seamlessly.        |
-| **Resume Subsystem**         | The ResumeSubsystem is responsible for hosting and allowing users to download the user’s professional resume in various formats.                                          |
-| **Theming Subsystem**        | The ThemingSubsystem manages the visual theme of the application, such as light and dark mode toggling.                                                                   |
-| **Language Subsystem**       | The LanguageSubsystem handles internationalization by allowing users to switch between supported languages.                                                               |
-|                              |                                                                                                                                                                           |
+| **Subsystem**                | **Description**                                                                                                                                                        |
+|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **User Interface Subsystem** | The UserInterfaceSubsystem is the main entry point of the application, composed of several feature-specific subsystems including Home, Projects, Blog, and Docs. It is responsible for rendering the user-facing parts of the software.                                                                                                                                        |
+| **Shared UI Subsystem**      | The SharedUISubsystem provides reusable user interface components shared across multiple areas of the application. It includes site-wide structural components, such as the Header and Footer, as well as smaller reusable presentation and interaction components. Individual shared components are documented in the Object Design Document (ODD).                            |
+| **Header Subsystem**         | The HeaderSubsystem is responsible for rendering the top navigation bar, including branding, navigation links, and global controls.                                    |
+| **Footer Subsystem**         | The FooterSubsystem handles the display of site-wide footer content including contact info, links, and copyright.                                                      |
+| **Home Subsystem**           | The HomeSubsystem is responsible for displaying the landing page of the portfolio, welcoming users and introducing the site.                                           |
+| **Blog Subsystem**           | The BlogSubsystem is responsible for presenting blog entries authored by the user, including technical posts, career reflections, and tutorials.                       |
+| **Docs Subsystem**           | The DocsSubsystem is responsible for providing structured documentation, such as API references, usage guides, or design documents.                                    |
+| **Projects Subsystem**       | The ProjectsSubsystem showcases various software engineering projects, including details, technologies used, and links to source code or demos.                        |
+| **Routing Subsystem**        | The RoutingSubsystem is responsible for handling page navigation and URL routing throughout the application, enabling users to move between subsystems seamlessly.     |
+| **Resume Subsystem**         | The ResumeSubsystem is responsible for hosting and allowing users to download the user’s professional resume in various formats.                                       |
+| **Theming Subsystem**        | The ThemingSubsystem manages the visual theme of the application, such as light and dark mode toggling.                                                                |
+| **Language Subsystem**       | The LanguageSubsystem handles internationalization by allowing users to switch between supported languages.                                                            |
 
 #### 3.3 Hardware/software mapping
 
@@ -183,11 +182,10 @@ This system requires consideration of key boundary conditions such as configurat
 
 There are no server-side services or databases that require initialization or configuration at runtime. All application content (projects, blog posts, documents) is embedded as static files or JSON data. However, the following configuration-related decisions apply:
 
-| Configuration Use Case     | Description                                                                                                                                                                 |
-|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| PreSeploymentSetup         | Developers configure site settings, language files, and content (e.g., projects, blogs) before deployment. This involves organizing static files and defining the structure used by the application.                                                                                                                                                                                   |
-| AssetUpdateAndDeployment   | Changes to content, assets, or structure require a manual rebuild and re-upload to the hosting provider.                                                                    |
-|                            |                                                                                                                                                                             |
+| Configuration Use Case     | Description                                                                                                                                                              |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| PreSeploymentSetup         | Developers configure site settings, language files, and content (e.g., projects, blogs) before deployment. This involves organizing static files and defining the structure used by the application.                                                                                                                                                                                |
+| AssetUpdateAndDeployment   | Changes to content, assets, or structure require a manual rebuild and re-upload to the hosting provider.                                                                 |
 
 These actions are not user-facing but can be considered part of developer administration.
 
@@ -195,23 +193,21 @@ These actions are not user-facing but can be considered part of developer admini
 
 There are no active startup or shutdown processes at runtime. The portfolio initializes automatically when accessed via a web browser:
 
-| Start-Up/Shutdown Use Case | Description                                                                                                                                                                 |
-|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| StartClientApp             | Triggered when a user navigates to the site URL. The browser downloads and runs the application, initializing subsystems like routing and theming.                          |
-| ShutdownClientApp          | Occurs when the browser tab is closed or reloaded. No state is saved except for preferences (e.g., theme, language) stored in `localStorage`.                               |
-|                            |                                                                                                                                                                             |
+| Start-Up/Shutdown Use Case | Description                                                                                                                                                              |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| StartClientApp             | Triggered when a user navigates to the site URL. The browser downloads and runs the application, initializing subsystems like routing and theming.                       |
+| ShutdownClientApp          | Occurs when the browser tab is closed or reloaded. No state is saved except for preferences (e.g., theme, language) stored in `localStorage`.                            |
 
 **Exception Use Cases**
 
 Although the system avoids most failure scenarios typical of dynamic systems, several exceptions are still possible and must be accounted for:
 
-| Exception Use Case        | Description                                                                                                                                                                  |
-|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| NetworkFailure            | If a user loses internet connectivity while accessing the site, previously loaded pages may still function (due to browser caching), but dynamic content such as resume downloads or JSON-based sections (e.g., blog entries) may fail to load. The UI should handle this failure by displaying a fallback message or "Content unavailable" notice and offering retry mechanisms where appropriate (e.g., for downloadable files).                                                                                                                                                          |
-| BrowserIncompatibility    | If a user accesses the site using an outdated or unsupported browser, some UI features may not behave as intended. The system includes minimal polyfills and avoids bleeding-edge APIs to ensure wide compatibility. However, fallback messages should still be provided to inform users of potential issues.                                                                  |
-| StorageFailures           | In the rare case that `localStorage` is unavailable (e.g., disabled in the browser), theme and language preferences may not persist. The system should handle this by falling back to default settings and informing users that their preferences won’t be saved if relevant.                                                                                                            |
-| CorruptedFilesOrAssets    | If a static file (e.g., a resume PDF or JSON content) becomes corrupted or fails to load, the system will catch the error via JavaScript and present a meaningful message to the user. Additionally, errors can optionally be logged to a developer console during development for troubleshooting.                                                                                     |
-|                           |                                                                                                                                                                              |
+| Exception Use Case        | Description                                                                                                                                                               |
+|---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| NetworkFailure            | If a user loses internet connectivity while accessing the site, previously loaded pages may still function (due to browser caching), but dynamic content such as resume downloads or JSON-based sections (e.g., blog entries) may fail to load. The UI should handle this failure by displaying a fallback message or "Content unavailable" notice and offering retry mechanisms where appropriate (e.g., for downloadable files).                                                                                                                                                       |
+| BrowserIncompatibility    | If a user accesses the site using an outdated or unsupported browser, some UI features may not behave as intended. The system includes minimal polyfills and avoids bleeding-edge APIs to ensure wide compatibility. However, fallback messages should still be provided to inform users of potential issues.                                                               |
+| StorageFailures           | In the rare case that `localStorage` is unavailable (e.g., disabled in the browser), theme and language preferences may not persist. The system should handle this by falling back to default settings and informing users that their preferences won’t be saved if relevant.                                                                                                 |
+| CorruptedFilesOrAssets    | If a static file (e.g., a resume PDF or JSON content) becomes corrupted or fails to load, the system will catch the error via JavaScript and present a meaningful message to the user. Additionally, errors can optionally be logged to a developer console during development for troubleshooting.                                                                                  |
 
 ### 4. Subsystem services
 

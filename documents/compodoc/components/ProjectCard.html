@@ -168,6 +168,7 @@ or open the project URL externally.</p>
                             <code>MatIconModule</code>
                             <code>MatButtonModule</code>
                             <code>TranslatePipe</code>
+                                <code><a href="../components/TechChip.html" target="_self" >TechChip</a></code>
                 </td>
             </tr>
 
@@ -255,7 +256,7 @@ or open the project URL externally.</p>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:43</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:44</a></div>
                             </td>
                         </tr>
 
@@ -323,7 +324,7 @@ or open the project URL externally.</p>
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:35</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:36</a></div>
                             </td>
                         </tr>
                 <tr>
@@ -356,7 +357,7 @@ This input is required.</p>
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:43</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:44</a></div>
                             </td>
                         </tr>
                 <tr>
@@ -399,8 +400,8 @@ Optional; defaults to false.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="58"
-                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:58</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:59</a></div>
                         </td>
                     </tr>
 
@@ -477,8 +478,8 @@ Optional; defaults to false.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:69</a></div>
                         </td>
                     </tr>
 
@@ -547,6 +548,7 @@ import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { Router } from &#x27;@angular/router&#x27;;
 import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
+import { TechChip } from &#x27;../tech-chip/tech-chip&#x27;;
 
 /**
  * Component to display a single project as a card.
@@ -560,7 +562,7 @@ import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
  */
 @Component({
   selector: &#x27;app-project-card&#x27;,
-  imports: [MatCardModule, MatChipsModule, MatIconModule, MatButtonModule, TranslatePipe],
+  imports: [MatCardModule, MatChipsModule, MatIconModule, MatButtonModule, TranslatePipe, TechChip],
   templateUrl: &#x27;./project-card.html&#x27;,
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: &#x27;./project-card.scss&#x27;
@@ -622,6 +624,7 @@ export class ProjectCard {
       &lt;div class&#x3D;&quot;image&quot; &gt;
         &lt;img 
           [src]&#x3D;&quot;project.getMediaCover()&quot;
+          [alt]&#x3D;&quot;project.getName() | translate&quot;
           class&#x3D;&quot;img-fluid&quot;
           (click)&#x3D;&quot;navigateToProjectDetail(project.getSlug())&quot;
         &gt;
@@ -636,14 +639,14 @@ export class ProjectCard {
       &lt;/div&gt;
       &lt;div class&#x3D;&quot;project-technologies&quot;&gt;
         @for (tech of project.getTechnologies(); track tech) {
-          &lt;div class&#x3D;&quot;tech-chip&quot;&gt;{{ tech }}&lt;/div&gt;
+          &lt;app-tech-chip [technology]&#x3D;&quot;tech&quot;/&gt;
         }
       &lt;/div&gt;
       &lt;div class&#x3D;&quot;actions&quot;&gt;
         @if(project.getProjectUrl()) {
           &lt;button matIconButton class&#x3D;&quot;link-icon&quot; (click)&#x3D;&quot;openProjectUrl(project.getProjectUrl()!)&quot;&gt;
-          &lt;mat-icon&gt;open_in_new&lt;/mat-icon&gt;
-        &lt;/button&gt;
+            &lt;mat-icon&gt;open_in_new&lt;/mat-icon&gt;
+          &lt;/button&gt;
         } 
       &lt;/div&gt;
     &lt;/div&gt;
@@ -679,8 +682,8 @@ export class ProjectCard {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="container project-card-container">  <div class="row row-reverse" [class.reverse]="reverseLayout">    <div class="col-12 col-lg-6 image-column">      <div class="image" >        <img           [src]="project.getMediaCover()"          class="img-fluid"          (click)="navigateToProjectDetail(project.getSlug())"        >      </div>    </div>    <div class="col-12 col-lg-6 description-column">      <p class="project-name">{{ project.getName() | translate }}</p>      <div class="project-description">        <p class="project-summary">{{ project.getSummary() | translate }}</p>        <button mat-button (click)="navigateToProjectDetail(project.getSlug())">{{ \'shared.project-card.learn-more\' | translate }}</button>      </div>      <div class="project-technologies">        @for (tech of project.getTechnologies(); track tech) {          <div class="tech-chip">{{ tech }}</div>        }      </div>      <div class="actions">        @if(project.getProjectUrl()) {          <button matIconButton class="link-icon" (click)="openProjectUrl(project.getProjectUrl()!)">          <mat-icon>open_in_new</mat-icon>        </button>        }       </div>    </div>  </div></div></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><div class="container project-card-container">  <div class="row row-reverse" [class.reverse]="reverseLayout">    <div class="col-12 col-lg-6 image-column">      <div class="image" >        <img           [src]="project.getMediaCover()"          [alt]="project.getName() | translate"          class="img-fluid"          (click)="navigateToProjectDetail(project.getSlug())"        >      </div>    </div>    <div class="col-12 col-lg-6 description-column">      <p class="project-name">{{ project.getName() | translate }}</p>      <div class="project-description">        <p class="project-summary">{{ project.getSummary() | translate }}</p>        <button mat-button (click)="navigateToProjectDetail(project.getSlug())">{{ \'shared.project-card.learn-more\' | translate }}</button>      </div>      <div class="project-technologies">        @for (tech of project.getTechnologies(); track tech) {          <app-tech-chip [technology]="tech"/>        }      </div>      <div class="actions">        @if(project.getProjectUrl()) {          <button matIconButton class="link-icon" (click)="openProjectUrl(project.getProjectUrl()!)">            <mat-icon>open_in_new</mat-icon>          </button>        }       </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'ProjectCard'};
 </script>
