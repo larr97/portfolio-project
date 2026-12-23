@@ -122,7 +122,7 @@ git push origin --tags
 ### Semantic Versioning for Code  
 For the Angular project, I plan to use full [semantic versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
-| Number  | When to Update                      | Example            |
+| Number  | When to Update                       | Example            |
 |---------|--------------------------------------|--------------------|
 | MAJOR   | Breaking changes or large updates    | `v1.0.0 → v2.0.0`  |
 | MINOR   | New features (non-breaking)          | `v2.1.0 → v2.2.0`  |

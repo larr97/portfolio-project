@@ -177,3 +177,11 @@ This week, I focused on refining the **routing subsystem**. I defined a clear lo
 
 ## Next Steps  
 - I will start development on the **Projects subsystem**.
+
+## Retrospective Notes
+
+*Added during Week 15.*
+
+- The project detail route was later updated from `:name` to `:slug` to support URL-friendly project identifiers.
+- Route titles were updated to use translation keys instead of hardcoded strings.
+- Project Detail and Blog Post explicitly reuse their respective section title keys because Angular does not automatically inherit titles between sibling routes.
