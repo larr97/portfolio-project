@@ -123,13 +123,9 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Control Object: &quot;Themes Control&quot; (model domain)</p>
-<p>Service to manage application theme</p>
-<p>This service handles:</p>
-<ul>
-<li>Managing the list of available themes.</li>
-<li>Persisting the user&#39;s theme choice in localStorage.</li>
-</ul>
+                <p>Manages the available themes and the active theme for the application.</p>
+<p>Updates the theme class on the document body and stores the selected
+theme code in <code>localStorage</code> when available.</p>
 
             </p>
 
@@ -150,6 +146,11 @@
                             <li>
                                     <span class="modifier">Private</span>
                                 <a href="#currentTheme" >currentTheme</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#document" >document</a>
                             </li>
                             <li>
                                     <span class="modifier">Private</span>
@@ -201,52 +202,21 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(document: Document)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/core/theming/theme.service.ts:45</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/core/theming/theme.service.ts:47</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Initializes the <code>ThemeService</code>.</p>
-<p>Loads the saved theme from localStorage if available and applies it
-by delegating to <code>changeTheme()</code>.</p>
+                            <div class="io-description"><p>Creates an instance of ThemeService.</p>
+<p>Restores the saved theme from <code>localStorage</code> when available. If the
+code is missing, empty, or unknown, applies the first configured theme.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>document</td>
-                                                  
-                                                        <td>
-                                                                    <code>Document</code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <p>Injected reference to the DOM <code>document</code> object.</p>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -280,17 +250,18 @@ by delegating to <code>changeTheme()</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="106"
-                                    class="link-to-prism">src/app/core/theming/theme.service.ts:106</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="108"
+                                    class="link-to-prism">src/app/core/theming/theme.service.ts:108</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Changes the active theme of the application.</p>
-<p>Handles updating the DOM body class, internal state, and saving
-the selected theme to localStorage.</p>
+                        <div class="io-description"><p>Applies the selected theme to the document body and updates the active
+theme signal. Saves the theme code in <code>localStorage</code> when available.</p>
+<p>Reapplies the body class even when the signal already holds the selected
+theme so the default class is applied during initialization.</p>
 </div>
 
                             <div class="io-description">
@@ -318,7 +289,9 @@ the selected theme to localStorage.</p>
 
 
                                             <td>
-                                                    <p>The new <code>Theme</code> to apply. An instance of the Entity Object &quot;Theme&quot; (model domain), mapped to the &quot;theme.model&quot; (source code domain).</p>
+                                                    <ul>
+<li>The theme to apply.</li>
+</ul>
 
                                             </td>
                                         </tr>
@@ -358,8 +331,8 @@ the selected theme to localStorage.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="70"
-                                    class="link-to-prism">src/app/core/theming/theme.service.ts:70</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="72"
+                                    class="link-to-prism">src/app/core/theming/theme.service.ts:72</a></div>
                         </td>
                     </tr>
 
@@ -411,9 +384,8 @@ the selected theme to localStorage.</p>
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Finds a theme by its unique string code.</p>
-<p>Assumes a matching theme code is always available.
-If no match is found, this method will throw at runtime.</p>
+                        <div class="io-description"><p>Finds a theme by its code.</p>
+<p>if no code matches.</p>
 </div>
 
                             <div class="io-description">
@@ -441,7 +413,9 @@ If no match is found, this method will throw at runtime.</p>
 
 
                                             <td>
-                                                    <p>The code of the theme to retrieve.</p>
+                                                    <ul>
+<li>The theme code to look up.</li>
+</ul>
 
                                             </td>
                                         </tr>
@@ -453,7 +427,8 @@ If no match is found, this method will throw at runtime.</p>
 
                         </div>
                             <div class="io-description">
-                                <p>The <code>Theme</code> matching the code.</p>
+                                <p>The matching theme or the first configured theme
+if no code matches.</p>
 
                             </div>
                 </td>
@@ -482,8 +457,8 @@ If no match is found, this method will throw at runtime.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="79"
-                                    class="link-to-prism">src/app/core/theming/theme.service.ts:79</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/app/core/theming/theme.service.ts:82</a></div>
                         </td>
                     </tr>
 
@@ -491,6 +466,7 @@ If no match is found, this method will throw at runtime.</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Gets the list of all available themes.</p>
+<p>serves as the default theme.</p>
 </div>
 
                         <div class="io-description">
@@ -498,7 +474,8 @@ If no match is found, this method will throw at runtime.</p>
 
                         </div>
                             <div class="io-description">
-                                <p>A list of all available themes configured in the application.</p>
+                                <p>The service&#39;s original theme array. Its first element
+serves as the default theme.</p>
 
                             </div>
                 </td>
@@ -525,18 +502,53 @@ If no match is found, this method will throw at runtime.</p>
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>this.themes[0]</code>
+                        <i>Default value : </i><code>signal&lt;Theme&gt;(this.themes[0])</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/core/theming/theme.service.ts:45</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/core/theming/theme.service.ts:47</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>The currently active theme as a Theme object.</p>
+                    <div class="io-description"><p>Writable signal holding the selected theme.</p>
+<p>Initializes with the first configured theme (<code>light</code>).
+The <code>changeTheme()</code> method updates the signal after applying the body class.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="document"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>document</b></span>
+                        <a href="#document"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(DOCUMENT)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/core/theming/theme.service.ts:24</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Document whose body receives the theme class.</p>
 </div>
                 </td>
             </tr>
@@ -573,15 +585,13 @@ If no match is found, this method will throw at runtime.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/core/theming/theme.service.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/core/theming/theme.service.ts:31</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>The attribute of the Control Object &quot;Themes Control&quot; (model domain),
-which holds a list of available themes as Entity Objects &quot;Theme&quot; (model domain).</p>
-<p>List of available themes for the application.</p>
+                    <div class="io-description"><p>List of available <a href="../classes/Theme.html">Theme</a> entities.</p>
 </div>
                 </td>
             </tr>
@@ -594,18 +604,15 @@ which holds a list of available themes as Entity Objects &quot;Theme&quot; (mode
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, Inject } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject, signal } from &#x27;@angular/core&#x27;;
 import { Theme } from &#x27;./theme.model&#x27;;
 import { DOCUMENT } from &#x27;@angular/common&#x27;;
 
 /**
- * Control Object: &quot;Themes Control&quot; (model domain)
- * 
- * Service to manage application theme
+ * Manages the available themes and the active theme for the application.
  *
- * This service handles:
- * - Managing the list of available themes.
- * - Persisting the user&#x27;s theme choice in localStorage.
+ * Updates the theme class on the document body and stores the selected
+ * theme code in &#x60;localStorage&#x60; when available.
  *
  * @export
  * @class ThemeService
@@ -616,14 +623,16 @@ import { DOCUMENT } from &#x27;@angular/common&#x27;;
 export class ThemeService {
 
   /**
-   * The attribute of the Control Object &quot;Themes Control&quot; (model domain),
-   * which holds a list of available themes as Entity Objects &quot;Theme&quot; (model domain).
-   *
-   * List of available themes for the application.
-   * 
+   * Document whose body receives the theme class.
+   * @private
+   * @type {Document}
+   */
+  private readonly document &#x3D; inject(DOCUMENT);
+
+  /**
+   * List of available {@link Theme} entities.
    * @private
    * @type {Theme[]}
-   * 
    */
   private themes: Theme[] &#x3D; [
     new Theme(1, &#x27;Light&#x27;, &#x27;light&#x27;, &#x27;flare&#x27;),
@@ -633,26 +642,29 @@ export class ThemeService {
   ];
 
   /**
-   * The currently active theme as a Theme object.
+   * Writable signal holding the selected theme.
+   *
+   * Initializes with the first configured theme (&#x60;light&#x60;).
+   * The &#x60;changeTheme()&#x60; method updates the signal after applying the body class.
    *
    * @private
-   * @type {Theme}
+   * @type {WritableSignal&lt;Theme&gt;}
    */
-  private currentTheme &#x3D; this.themes[0];
+  private currentTheme &#x3D; signal&lt;Theme&gt;(this.themes[0]);
 
   /**
-   * Initializes the &#x60;ThemeService&#x60;.
-   * 
-   * Loads the saved theme from localStorage if available and applies it
-   * by delegating to &#x60;changeTheme()&#x60;.
+   * Creates an instance of ThemeService.
    *
-   * @param document Injected reference to the DOM &#x60;document&#x60; object.
+   * Restores the saved theme from &#x60;localStorage&#x60; when available. If the
+   * code is missing, empty, or unknown, applies the first configured theme.
    */
-  constructor(@Inject(DOCUMENT) private document: Document) {
+  constructor() {
 
-    let storedTheme &#x3D; this.currentTheme.getCode();
+    let storedTheme &#x3D; this.currentTheme().getCode();
+
     if (typeof window !&#x3D;&#x3D; &#x27;undefined&#x27; &amp;&amp; window.localStorage) {
-      storedTheme &#x3D; localStorage.getItem(&#x27;theme&#x27;) || this.currentTheme.getCode();
+      storedTheme &#x3D; localStorage.getItem(&#x27;theme&#x27;) 
+      ?? this.themes[0].getCode();
     }
 
     this.changeTheme(this.getThemeByCode(storedTheme));
@@ -664,50 +676,48 @@ export class ThemeService {
    * @returns {Theme} The currently selected &#x60;Theme&#x60; object.
    */
   public getCurrentTheme(): Theme {
-    return this.currentTheme;
+    return this.currentTheme();
   } 
 
   /**
    * Gets the list of all available themes.
    * 
-   * @returns {Theme[]} A list of all available themes configured in the application.
+   * @returns {Theme[]} The service&#x27;s original theme array. Its first element
+   * serves as the default theme.
    */
   public getThemes(): Theme[] {
     return this.themes;
   }
 
   /**
-   * Finds a theme by its unique string code.
-   * 
-   * @param {string} code The code of the theme to retrieve.
-   * @returns {Theme} The &#x60;Theme&#x60; matching the code.
-   * 
-   * @remarks
-   * Assumes a matching theme code is always available.
-   * If no match is found, this method will throw at runtime.
+   * Finds a theme by its code.
+   *
+   * @param {string} code - The theme code to look up.
+   * @returns {Theme} The matching theme or the first configured theme
+   * if no code matches.
    */
   public getThemeByCode(code: string): Theme {
-    return this.themes.find(theme &#x3D;&gt; theme.getCode() &#x3D;&#x3D;&#x3D; code)!;
+    return this.themes.find(theme &#x3D;&gt; theme.getCode() &#x3D;&#x3D;&#x3D; code) 
+    ?? this.themes[0];
   }
 
   /**
-   * Changes the active theme of the application.
-   * 
-   * Handles updating the DOM body class, internal state, and saving
-   * the selected theme to localStorage.
+   * Applies the selected theme to the document body and updates the active
+   * theme signal. Saves the theme code in &#x60;localStorage&#x60; when available.
    *
-   * @param {Theme} theme The new &#x60;Theme&#x60; to apply. An instance of the Entity Object &quot;Theme&quot; (model domain), mapped to the &quot;theme.model&quot; (source code domain).
-   * @returns {void}
+   * @param {Theme} theme - The theme to apply.
+   *
+   * @remarks
+   * Reapplies the body class even when the signal already holds the selected
+   * theme so the default class is applied during initialization.
    */
   public changeTheme(theme: Theme): void {
-    if (this.currentTheme &#x3D;&#x3D;&#x3D; theme) return;
-
     // Remove old theme class and apply new one
-    this.document.body.classList.remove(this.currentTheme.getCode());
+    this.document.body.classList.remove(this.currentTheme().getCode());
     this.document.body.classList.add(theme.getCode());
 
     // Update current theme state
-    this.currentTheme &#x3D; theme;
+    this.currentTheme.set(theme);
 
     // Persist to localStorage
     if (typeof window !&#x3D;&#x3D; &#x27;undefined&#x27; &amp;&amp; window.localStorage) {

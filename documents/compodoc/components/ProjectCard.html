@@ -124,10 +124,9 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Component to display a single project as a card.</p>
-<p>Shows project information such as title, summary, technologies, and media.
-Supports layout reversal and provides actions to navigate to project detail
-or open the project URL externally.</p>
+        <p>Displays a project&#39;s title, summary, technologies, and media in a card.</p>
+<p>Supports a reversed layout and lets users navigate to the project
+detail page or open the project&#39;s external URL.</p>
 
     </p>
 
@@ -199,6 +198,32 @@ or open the project URL externally.</p>
     <h3 id="index">Index</h3>
     <table class="table table-sm table-bordered index-table">
         <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#project" >project</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#reverseLayout" >reverseLayout</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
 
                 <tr>
                     <td class="col-md-4">
@@ -251,50 +276,19 @@ or open the project URL externally.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(router: Router)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:44</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:39</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Creates an instance of ProjectCard.</p>
+                            <div class="io-description"><p>Creates an instance of the ProjectCard component.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>router</td>
-                                                  
-                                                        <td>
-                                                                    <code>Router</code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <p>Angular Router for navigation.</p>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -313,24 +307,17 @@ or open the project URL externally.</p>
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="../classes/Project.html" target="_self" >Project</a></code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
                         <i>Required : </i>&nbsp;<b>true</b>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:36</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:32</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>The project to display in this card.
-This input is required.</p>
+                        <div class="io-description"><p>Required signal input containing the project displayed in the card.</p>
 </div>
                     </td>
                 </tr>
@@ -346,24 +333,17 @@ This input is required.</p>
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
                         <i>Default value : </i><code>false</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:44</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:39</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>Whether to reverse the layout of the card (e.g., image on left/right).
-Optional; defaults to false.</p>
+                        <div class="io-description"><p>Reverses the card layout when set to <code>true</code>.</p>
 </div>
                     </td>
                 </tr>
@@ -400,15 +380,15 @@ Optional; defaults to false.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="59"
-                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:59</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="51"
+                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:51</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Navigates to the detail page of a specific project within the app.</p>
+                        <div class="io-description"><p>Navigates to the project detail page at <code>/projects/:slug</code>.</p>
 </div>
 
                             <div class="io-description">
@@ -437,7 +417,7 @@ Optional; defaults to false.</p>
 
                                             <td>
                                                     <ul>
-<li>The unique identifier (slug) of the project to display.</li>
+<li>The URL slug of the project to display.</li>
 </ul>
 
                                             </td>
@@ -478,15 +458,15 @@ Optional; defaults to false.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="69"
-                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:69</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/shared/components/project-card/project-card.ts:60</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Opens the given project URL in a new browser tab.</p>
+                        <div class="io-description"><p>Requests a new browser tab or window for the project URL using <code>noopener</code>.</p>
 </div>
 
                             <div class="io-description">
@@ -535,12 +515,112 @@ Optional; defaults to false.</p>
         </tbody>
     </table>
 </section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="project"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>project</b></span>
+                        <a href="#project"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Required signal input containing the project displayed in the card.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reverseLayout"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>reverseLayout</b></span>
+                        <a href="#reverseLayout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reverses the card layout when set to <code>true</code>.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/shared/components/project-card/project-card.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Angular router used to navigate to project details.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
 
 </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input, ChangeDetectionStrategy } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, input, ChangeDetectionStrategy, inject } from &#x27;@angular/core&#x27;;
 import { Project } from &#x27;../../../core/projects/project.model&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatChipsModule } from &#x27;@angular/material/chips&#x27;;
@@ -551,14 +631,10 @@ import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 import { TechChip } from &#x27;../tech-chip/tech-chip&#x27;;
 
 /**
- * Component to display a single project as a card.
+ * Displays a project&#x27;s title, summary, technologies, and media in a card.
  *
- * Shows project information such as title, summary, technologies, and media.
- * Supports layout reversal and provides actions to navigate to project detail
- * or open the project URL externally.
- *
- * @export
- * @class ProjectCard
+ * Supports a reversed layout and lets users navigate to the project
+ * detail page or open the project&#x27;s external URL.
  */
 @Component({
   selector: &#x27;app-project-card&#x27;,
@@ -568,45 +644,40 @@ import { TechChip } from &#x27;../tech-chip/tech-chip&#x27;;
   styleUrl: &#x27;./project-card.scss&#x27;
 })
 export class ProjectCard {
+
+  /** Angular router used to navigate to project details. */
+  private readonly router &#x3D; inject(Router);
   
   /**
-   * The project to display in this card.
-   * This input is required.
-   * 
-   * @type {Project}
+   * Required signal input containing the project displayed in the card.
    */
-  @Input({ required: true }) public project!: Project;
+  public readonly project &#x3D; input.required&lt;Project&gt;();
 
   /**
-   * Whether to reverse the layout of the card (e.g., image on left/right).
-   * Optional; defaults to false.
-   * 
-   * @type {boolean}
-   */
-  @Input() reverseLayout &#x3D; false;
-
-  /**
-   * Creates an instance of ProjectCard.
+   * Reverses the card layout when set to &#x60;true&#x60;.
    *
-   * @param {Router} router Angular Router for navigation.
+   * @default false
    */
-  constructor(private router: Router) {}
+  public readonly reverseLayout &#x3D; input(false);
 
   /**
-   * Navigates to the detail page of a specific project within the app.
+   * Creates an instance of the ProjectCard component.
+   */
+  constructor() {}
+
+  /**
+   * Navigates to the project detail page at &#x60;/projects/:slug&#x60;.
    *
-   * @param {string} slug - The unique identifier (slug) of the project to display.
-   * @returns {void}
+   * @param {string} slug - The URL slug of the project to display.
    */
   public navigateToProjectDetail(slug: string): void {
     this.router.navigate([&#x27;/projects&#x27;, slug]);
   }
 
   /**
-   * Opens the given project URL in a new browser tab.
+   * Requests a new browser tab or window for the project URL using &#x60;noopener&#x60;.
    *
    * @param {string} url - The external URL of the project to open.
-   * @returns {void}
    */
   public openProjectUrl(url: string): void {
     window.open(url, &#x27;_blank&#x27;, &#x27;noopener&#x27;);
@@ -618,33 +689,35 @@ export class ProjectCard {
     <div class="tab-pane fade " id="templateData">
         <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;container project-card-container&quot;&gt;
 
-  &lt;div class&#x3D;&quot;row row-reverse&quot; [class.reverse]&#x3D;&quot;reverseLayout&quot;&gt;
+  &lt;div class&#x3D;&quot;row row-reverse&quot; [class.reverse]&#x3D;&quot;reverseLayout()&quot;&gt;
 
-    &lt;div class&#x3D;&quot;col-12 col-lg-6 image-column&quot;&gt;
-      &lt;div class&#x3D;&quot;image&quot; &gt;
-        &lt;img 
-          [src]&#x3D;&quot;project.getMediaCover()&quot;
-          [alt]&#x3D;&quot;project.getName() | translate&quot;
-          class&#x3D;&quot;img-fluid&quot;
-          (click)&#x3D;&quot;navigateToProjectDetail(project.getSlug())&quot;
-        &gt;
+    @if (project().getMediaCover(); as cover) {
+      &lt;div class&#x3D;&quot;col-12 col-lg-6 image-column&quot;&gt;
+        &lt;div class&#x3D;&quot;image&quot;&gt;
+          &lt;img 
+            [src]&#x3D;&quot;cover&quot;
+            [alt]&#x3D;&quot;project().getName() | translate&quot;
+            class&#x3D;&quot;img-fluid&quot;
+            (click)&#x3D;&quot;navigateToProjectDetail(project().getSlug())&quot;
+          &gt;
+        &lt;/div&gt;
       &lt;/div&gt;
-    &lt;/div&gt;
+    }
 
-    &lt;div class&#x3D;&quot;col-12 col-lg-6 description-column&quot;&gt;
-      &lt;p class&#x3D;&quot;project-name&quot;&gt;{{ project.getName() | translate }}&lt;/p&gt;
+    &lt;div class&#x3D;&quot;col-12 description-column&quot; [class.col-lg-6]&#x3D;&quot;!!project().getMediaCover()&quot;&gt;
+      &lt;p class&#x3D;&quot;project-name&quot;&gt;{{ project().getName() | translate }}&lt;/p&gt;
       &lt;div class&#x3D;&quot;project-description&quot;&gt;
-        &lt;p class&#x3D;&quot;project-summary&quot;&gt;{{ project.getSummary() | translate }}&lt;/p&gt;
-        &lt;button mat-button (click)&#x3D;&quot;navigateToProjectDetail(project.getSlug())&quot;&gt;{{ &#x27;shared.project-card.learn-more&#x27; | translate }}&lt;/button&gt;
+        &lt;p class&#x3D;&quot;project-summary&quot;&gt;{{ project().getSummary() | translate }}&lt;/p&gt;
+        &lt;button mat-button (click)&#x3D;&quot;navigateToProjectDetail(project().getSlug())&quot;&gt;{{ &#x27;shared.project-card.learn-more&#x27; | translate }}&lt;/button&gt;
       &lt;/div&gt;
       &lt;div class&#x3D;&quot;project-technologies&quot;&gt;
-        @for (tech of project.getTechnologies(); track tech) {
+        @for (tech of project().getTechnologies(); track tech) {
           &lt;app-tech-chip [technology]&#x3D;&quot;tech&quot;/&gt;
         }
       &lt;/div&gt;
       &lt;div class&#x3D;&quot;actions&quot;&gt;
-        @if(project.getProjectUrl()) {
-          &lt;button matIconButton class&#x3D;&quot;link-icon&quot; (click)&#x3D;&quot;openProjectUrl(project.getProjectUrl()!)&quot;&gt;
+        @if(project().getProjectUrl(); as url) {
+          &lt;button matIconButton class&#x3D;&quot;link-icon&quot; (click)&#x3D;&quot;openProjectUrl(url)&quot;&gt;
             &lt;mat-icon&gt;open_in_new&lt;/mat-icon&gt;
           &lt;/button&gt;
         } 
@@ -682,8 +755,8 @@ export class ProjectCard {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="container project-card-container">  <div class="row row-reverse" [class.reverse]="reverseLayout">    <div class="col-12 col-lg-6 image-column">      <div class="image" >        <img           [src]="project.getMediaCover()"          [alt]="project.getName() | translate"          class="img-fluid"          (click)="navigateToProjectDetail(project.getSlug())"        >      </div>    </div>    <div class="col-12 col-lg-6 description-column">      <p class="project-name">{{ project.getName() | translate }}</p>      <div class="project-description">        <p class="project-summary">{{ project.getSummary() | translate }}</p>        <button mat-button (click)="navigateToProjectDetail(project.getSlug())">{{ \'shared.project-card.learn-more\' | translate }}</button>      </div>      <div class="project-technologies">        @for (tech of project.getTechnologies(); track tech) {          <app-tech-chip [technology]="tech"/>        }      </div>      <div class="actions">        @if(project.getProjectUrl()) {          <button matIconButton class="link-icon" (click)="openProjectUrl(project.getProjectUrl()!)">            <mat-icon>open_in_new</mat-icon>          </button>        }       </div>    </div>  </div></div></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><div class="container project-card-container">  <div class="row row-reverse" [class.reverse]="reverseLayout()">    @if (project().getMediaCover(); as cover) {      <div class="col-12 col-lg-6 image-column">        <div class="image">          <img             [src]="cover"            [alt]="project().getName() | translate"            class="img-fluid"            (click)="navigateToProjectDetail(project().getSlug())"          >        </div>      </div>    }    <div class="col-12 description-column" [class.col-lg-6]="!!project().getMediaCover()">      <p class="project-name">{{ project().getName() | translate }}</p>      <div class="project-description">        <p class="project-summary">{{ project().getSummary() | translate }}</p>        <button mat-button (click)="navigateToProjectDetail(project().getSlug())">{{ \'shared.project-card.learn-more\' | translate }}</button>      </div>      <div class="project-technologies">        @for (tech of project().getTechnologies(); track tech) {          <app-tech-chip [technology]="tech"/>        }      </div>      <div class="actions">        @if(project().getProjectUrl(); as url) {          <button matIconButton class="link-icon" (click)="openProjectUrl(url)">            <mat-icon>open_in_new</mat-icon>          </button>        }       </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'ProjectCard'};
 </script>

@@ -124,9 +124,9 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Component that provides a UI button for downloading the resume PDF.</p>
-<p>When clicked, it downloads the version of the resume that matches the
-user&#39;s current language preference.</p>
+        <p>Displays a button for downloading the resume PDF.</p>
+<p>Delegates the selection and download of the resume for the active
+language to <a href="../injectables/ResumeService.html">ResumeService</a>.</p>
 
     </p>
 
@@ -194,6 +194,22 @@ user&#39;s current language preference.</p>
     <h3 id="index">Index</h3>
     <table class="table table-sm table-bordered index-table">
         <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#resumeService" >resumeService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
 
                 <tr>
                     <td class="col-md-4">
@@ -225,7 +241,7 @@ user&#39;s current language preference.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(resumeService: <a href="../injectables/ResumeService.html" target="_self">ResumeService</a>)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
@@ -236,39 +252,8 @@ user&#39;s current language preference.</p>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Creates an instance of DownloadResumeButton.</p>
+                            <div class="io-description"><p>Creates an instance of the DownloadResumeButton component.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>resumeService</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="../injectables/ResumeService.html" target="_self" >ResumeService</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <p>Used internally to handle the resume download.</p>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -306,26 +291,62 @@ user&#39;s current language preference.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="36"
-                                    class="link-to-prism">src/app/shared/components/download-resume-button/download-resume-button.ts:36</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/app/shared/components/download-resume-button/download-resume-button.ts:32</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Initiates the download of the resume PDF.</p>
+                        <div class="io-description"><p>Requests a resume download through <a href="../injectables/ResumeService.html">ResumeService</a>.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
-                            <div class="io-description">
-                                
-                            </div>
                 </td>
             </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resumeService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>resumeService</b></span>
+                        <a href="#resumeService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ResumeService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/shared/components/download-resume-button/download-resume-button.ts:22</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service that selects and downloads the resume.</p>
+</div>
+                </td>
+            </tr>
+
         </tbody>
     </table>
 </section>
@@ -334,19 +355,16 @@ user&#39;s current language preference.</p>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectionStrategy } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectionStrategy, inject } from &#x27;@angular/core&#x27;;
 import { ResumeService } from &#x27;../../../core/resume/resume.service&#x27;;
 import { MatButton } from &#x27;@angular/material/button&#x27;;
-import { TranslatePipe } from &quot;@ngx-translate/core&quot;;
+import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 
 /**
- * Component that provides a UI button for downloading the resume PDF.
- * 
- * When clicked, it downloads the version of the resume that matches the 
- * user&#x27;s current language preference.
+ * Displays a button for downloading the resume PDF.
  *
- * @export
- * @component
+ * Delegates the selection and download of the resume for the active
+ * language to {@link ResumeService}.
  */
 @Component({
   selector: &#x27;app-download-resume-button&#x27;,
@@ -357,21 +375,21 @@ import { TranslatePipe } from &quot;@ngx-translate/core&quot;;
 })
 export class DownloadResumeButton {
 
-  /**
-   * Creates an instance of DownloadResumeButton.
-   * 
-   * @param {ResumeService} resumeService Used internally to handle the resume download.
-   */
-  constructor(private resumeService: ResumeService) {}
+  /** Service that selects and downloads the resume. */
+  private readonly resumeService &#x3D; inject(ResumeService);
 
   /**
-   * Initiates the download of the resume PDF.
-   * 
-   * @returns {void}
+   * Creates an instance of the DownloadResumeButton component.
+   */
+  constructor() {}
+
+  /**
+   * Requests a resume download through {@link ResumeService}.
    */
   public requestResume(): void {
     this.resumeService.downloadResume();
   }
+
 }</code></pre>
     </div>
 
@@ -407,7 +425,7 @@ export class DownloadResumeButton {
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
         var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Download Resume Button" (model domain) --><button matButton="filled" (click)="requestResume()">{{ \'shared.download-resume-button\' | translate }}</button></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'DownloadResumeButton'};
 </script>

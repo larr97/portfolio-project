@@ -124,9 +124,9 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>The ProjectDetail component displays details for a specific project.
-It reads the project <code>:name</code> parameter from the route and stores it
-in a reactive signal for use in the template.</p>
+        <p>Displays details for the project identified by the <code>slug</code> route parameter.</p>
+<p>Retrieves the project from <a href="../injectables/ProjectsService.html">ProjectsService</a> and stores it in
+the <code>currentProject</code> signal for the template.</p>
 
     </p>
 
@@ -207,7 +207,17 @@ in a reactive signal for use in the template.</p>
                         <ul class="index-list">
                             <li>
                                     <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#activatedRoute" >activatedRoute</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
                                 <a href="#currentProject" >currentProject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#projectsService" >projectsService</a>
                             </li>
                         </ul>
                     </td>
@@ -247,12 +257,12 @@ in a reactive signal for use in the template.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(projectsService: <a href="../injectables/ProjectsService.html" target="_self">ProjectsService</a>, activatedRoute: ActivatedRoute)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:48</a></div>
                             </td>
                         </tr>
 
@@ -262,57 +272,6 @@ in a reactive signal for use in the template.</p>
 <p>Subscribes to changes in the route parameters and updates
 the <code>currentProject</code> signal whenever the <code>slug</code> parameter changes.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>projectsService</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="../injectables/ProjectsService.html" target="_self" >ProjectsService</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <ul>
-<li>Service used to retrieve project data.</li>
-</ul>
-
-                                                        </td>
-                                                </tr>
-                                                <tr>
-                                                        <td>activatedRoute</td>
-                                                  
-                                                        <td>
-                                                                    <code>ActivatedRoute</code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <ul>
-<li>Provides access to the current route and its parameters.</li>
-</ul>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -350,8 +309,8 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="58"
-                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:58</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:69</a></div>
                         </td>
                     </tr>
 
@@ -359,14 +318,16 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Retrieves the current project stored in the reactive signal.</p>
+<p>before the first lookup or when no project matches the slug.</p>
 </div>
 
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="../classes/Project.html" target="_self" >Project</a></code>
+                            <b>Returns : </b>        <code><a href="../classes/Project.html" target="_self" >Project | undefined</a></code>
 
                         </div>
                             <div class="io-description">
-                                <p>The currently selected project.</p>
+                                <p>The selected project, or <code>undefined</code>
+before the first lookup or when no project matches the slug.</p>
 
                             </div>
                 </td>
@@ -395,15 +356,15 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="78"
+                                    class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:78</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Opens the given project URL in a new browser tab.</p>
+                        <div class="io-description"><p>Requests a new browser tab or window for the project URL using <code>noopener</code>.</p>
 </div>
 
                             <div class="io-description">
@@ -461,6 +422,39 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="activatedRoute"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>activatedRoute</b></span>
+                        <a href="#activatedRoute"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Active route that provides the project slug.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="currentProject"></a>
                     <span class="name">
                             <span class="modifier">Private</span>
@@ -476,16 +470,48 @@ the <code>currentProject</code> signal whenever the <code>slug</code> parameter 
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:48</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
                     <div class="io-description"><p>Reactive signal holding the currently selected project.</p>
-<p>Initially undefined until the route parameter (<code>slug</code>) is resolved.
-Once the corresponding project is found via <a href="../injectables/ProjectsService.html">ProjectsService</a>,
-the signal is updated, and the template automatically re-renders.</p>
+<p>Starts as <code>undefined</code>. Each time the route parameters change, the signal
+receives the result of looking up the current <code>slug</code>.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="projectsService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>projectsService</b></span>
+                        <a href="#projectsService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ProjectsService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/pages/projects/project-detail/project-detail.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to find a project by its slug.</p>
 </div>
                 </td>
             </tr>
@@ -498,7 +524,7 @@ the signal is updated, and the template automatically re-renders.</p>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject, signal, ChangeDetectionStrategy } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, signal, ChangeDetectionStrategy, inject } from &#x27;@angular/core&#x27;;
 import { ActivatedRoute } from &#x27;@angular/router&#x27;;
 import { ProjectsService } from &#x27;../../../core/projects/projects.service&#x27;;
 import { Project } from &#x27;../../../core/projects/project.model&#x27;;
@@ -509,9 +535,10 @@ import { TechChip } from &#x27;../../../shared/components/tech-chip/tech-chip&#x
 import { MediaGallery } from &#x27;../../../shared/components/media-gallery/media-gallery&#x27;;
 
 /**
- * The ProjectDetail component displays details for a specific project.
- * It reads the project &#x60;:name&#x60; parameter from the route and stores it
- * in a reactive signal for use in the template.
+ * Displays details for the project identified by the &#x60;slug&#x60; route parameter.
+ *
+ * Retrieves the project from {@link ProjectsService} and stores it in
+ * the &#x60;currentProject&#x60; signal for the template.
  */
 @Component({
   selector: &#x27;app-project-detail&#x27;,
@@ -521,13 +548,25 @@ import { MediaGallery } from &#x27;../../../shared/components/media-gallery/medi
   styleUrl: &#x27;./project-detail.scss&#x27;
 })
 export class ProjectDetail {
+
+  /**
+   * Service used to find a project by its slug.
+   * @private
+   * @type {ProjectsService}
+   */
+  private readonly projectsService &#x3D; inject(ProjectsService);
+
+  /**
+   * Active route that provides the project slug.
+   * @private
+   * @type {ActivatedRoute}
+   */  private readonly activatedRoute &#x3D; inject(ActivatedRoute);
   
   /**
    * Reactive signal holding the currently selected project.
-   * 
-   * Initially undefined until the route parameter (&#x60;slug&#x60;) is resolved.
-   * Once the corresponding project is found via {@link ProjectsService},
-   * the signal is updated, and the template automatically re-renders.
+   *
+   * Starts as &#x60;undefined&#x60;. Each time the route parameters change, the signal
+   * receives the result of looking up the current &#x60;slug&#x60;.
    *
    * @private
    * @type {WritableSignal&lt;Project | undefined&gt;}
@@ -539,11 +578,8 @@ export class ProjectDetail {
    *
    * Subscribes to changes in the route parameters and updates
    * the &#x60;currentProject&#x60; signal whenever the &#x60;slug&#x60; parameter changes.
-   *
-   * @param {ProjectsService} projectsService - Service used to retrieve project data.
-   * @param {ActivatedRoute} activatedRoute - Provides access to the current route and its parameters.
    */
-  constructor(private projectsService: ProjectsService, private activatedRoute: ActivatedRoute) {
+  constructor() {
     // Access route parameters
     this.activatedRoute.params.subscribe((params) &#x3D;&gt; {
       this.currentProject.set(this.projectsService.getProjectBySlug(params[&#x27;slug&#x27;]));
@@ -553,17 +589,17 @@ export class ProjectDetail {
   /**
    * Retrieves the current project stored in the reactive signal.
    *
-   * @returns {Project} The currently selected project.
+   * @returns {Project | undefined} The selected project, or &#x60;undefined&#x60;
+   * before the first lookup or when no project matches the slug.
    */
-  public getCurrentProject(): Project {
-    return this.currentProject()!;
+  public getCurrentProject(): Project | undefined {
+    return this.currentProject();
   }
 
   /**
-   * Opens the given project URL in a new browser tab.
+   * Requests a new browser tab or window for the project URL using &#x60;noopener&#x60;.
    *
    * @param {string} url - The external URL of the project to open.
-   * @returns {void}
    */
   public openProjectUrl(url: string): void {
     window.open(url, &#x27;_blank&#x27;, &#x27;noopener&#x27;);
@@ -573,52 +609,57 @@ export class ProjectDetail {
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;project-detail-section&quot;&gt;
+        <pre class="line-numbers"><code class="language-html">@if (getCurrentProject(); as project) {
+  &lt;div class&#x3D;&quot;project-detail-section&quot;&gt;
 
-  &lt;div class&#x3D;&quot;container project-detail-container&quot;&gt;
+    &lt;div class&#x3D;&quot;container project-detail-container&quot;&gt;
 
-    &lt;div class&#x3D;&quot;row header-row&quot;&gt;
+      &lt;div class&#x3D;&quot;row header-row&quot;&gt;
 
-      &lt;div class&#x3D;&quot;col project-name-column&quot;&gt;
-        &lt;p class&#x3D;&quot;project-name&quot;&gt;{{ getCurrentProject().getName() | translate}}&lt;/p&gt;
-      &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col project-name-column&quot;&gt;
+          &lt;p class&#x3D;&quot;project-name&quot;&gt;{{ project.getName() | translate }}&lt;/p&gt;
+        &lt;/div&gt;
 
-      &lt;div class&#x3D;&quot;col-auto actions-column&quot;&gt;
-        &lt;div class&#x3D;&quot;actions&quot;&gt;
-          @if(getCurrentProject().getProjectUrl()) {
-            &lt;button matIconButton class&#x3D;&quot;link-icon&quot; (click)&#x3D;&quot;openProjectUrl(getCurrentProject().getProjectUrl()!)&quot;&gt;
-              &lt;mat-icon&gt;open_in_new&lt;/mat-icon&gt;
-            &lt;/button&gt;
-          }
+        &lt;div class&#x3D;&quot;col-auto actions-column&quot;&gt;
+          &lt;div class&#x3D;&quot;actions&quot;&gt;
+            @if (project.getProjectUrl(); as url) {
+              &lt;button matIconButton class&#x3D;&quot;link-icon&quot; (click)&#x3D;&quot;openProjectUrl(url)&quot;&gt;
+                &lt;mat-icon&gt;open_in_new&lt;/mat-icon&gt;
+              &lt;/button&gt;
+            }
+          &lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
-    &lt;/div&gt;
 
-    &lt;div class&#x3D;&quot;row description-row&quot;&gt;
-      &lt;div class&#x3D;&quot;col-12&quot;&gt;
-        &lt;p class&#x3D;&quot;description&quot;&gt;{{ getCurrentProject().getSummary() | translate }}&lt;/p&gt;
-        &lt;p class&#x3D;&quot;description&quot;&gt;{{ getCurrentProject().getDescription() | translate }}&lt;/p&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    
-    &lt;div class&#x3D;&quot;row gallery-row&quot;&gt;
-      &lt;app-media-gallery [media]&#x3D;&quot;getCurrentProject().getMedia()&quot; [carouselId]&#x3D;&quot;&#x27;projectImages&#x27;&quot;/&gt;
-    &lt;/div&gt;
-
-    &lt;div class&#x3D;&quot;row technologies-row&quot;&gt;
-
-      &lt;p class&#x3D;&quot;technology-name&quot;&gt;Technologies:&lt;/p&gt;
-
-      &lt;div class&#x3D;&quot;technologies&quot;&gt;
-        @for (tech of getCurrentProject().getTechnologies(); track tech) {
-          &lt;app-tech-chip [technology]&#x3D;&quot;tech&quot;/&gt;
-        }
+      &lt;div class&#x3D;&quot;row description-row&quot;&gt;
+        &lt;div class&#x3D;&quot;col-12&quot;&gt;
+          &lt;p class&#x3D;&quot;description&quot;&gt;{{ project.getSummary() | translate }}&lt;/p&gt;
+          &lt;p class&#x3D;&quot;description&quot;&gt;{{ project.getDescription() | translate }}&lt;/p&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
 
-    &lt;/div&gt;
+      &lt;div class&#x3D;&quot;row gallery-row&quot;&gt;
+        &lt;app-media-gallery
+          [media]&#x3D;&quot;project.getMedia()&quot;
+          [carouselId]&#x3D;&quot;&#x27;projectImages&#x27;&quot;
+        /&gt;
+      &lt;/div&gt;
 
+      &lt;div class&#x3D;&quot;row technologies-row&quot;&gt;
+
+        &lt;p class&#x3D;&quot;technology-name&quot;&gt;Technologies:&lt;/p&gt;
+
+        &lt;div class&#x3D;&quot;technologies&quot;&gt;
+          @for (tech of project.getTechnologies(); track tech) {
+            &lt;app-tech-chip [technology]&#x3D;&quot;tech&quot;/&gt;
+          }
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+}</code></pre>
     </div>
 
 
@@ -647,8 +688,8 @@ export class ProjectDetail {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="project-detail-section">  <div class="container project-detail-container">    <div class="row header-row">      <div class="col project-name-column">        <p class="project-name">{{ getCurrentProject().getName() | translate}}</p>      </div>      <div class="col-auto actions-column">        <div class="actions">          @if(getCurrentProject().getProjectUrl()) {            <button matIconButton class="link-icon" (click)="openProjectUrl(getCurrentProject().getProjectUrl()!)">              <mat-icon>open_in_new</mat-icon>            </button>          }        </div>      </div>    </div>    <div class="row description-row">      <div class="col-12">        <p class="description">{{ getCurrentProject().getSummary() | translate }}</p>        <p class="description">{{ getCurrentProject().getDescription() | translate }}</p>      </div>    </div>        <div class="row gallery-row">      <app-media-gallery [media]="getCurrentProject().getMedia()" [carouselId]="\'projectImages\'"/>    </div>    <div class="row technologies-row">      <p class="technology-name">Technologies:</p>      <div class="technologies">        @for (tech of getCurrentProject().getTechnologies(); track tech) {          <app-tech-chip [technology]="tech"/>        }      </div>    </div>  </div></div></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div>@if (getCurrentProject(); as project) {  <div class="project-detail-section">    <div class="container project-detail-container">      <div class="row header-row">        <div class="col project-name-column">          <p class="project-name">{{ project.getName() | translate }}</p>        </div>        <div class="col-auto actions-column">          <div class="actions">            @if (project.getProjectUrl(); as url) {              <button matIconButton class="link-icon" (click)="openProjectUrl(url)">                <mat-icon>open_in_new</mat-icon>              </button>            }          </div>        </div>      </div>      <div class="row description-row">        <div class="col-12">          <p class="description">{{ project.getSummary() | translate }}</p>          <p class="description">{{ project.getDescription() | translate }}</p>        </div>      </div>      <div class="row gallery-row">        <app-media-gallery          [media]="project.getMedia()"          [carouselId]="\'projectImages\'"        />      </div>      <div class="row technologies-row">        <p class="technology-name">Technologies:</p>        <div class="technologies">          @for (tech of project.getTechnologies(); track tech) {            <app-tech-chip [technology]="tech"/>          }        </div>      </div>    </div>  </div>}</div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'ProjectDetail'};
 </script>

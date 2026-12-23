@@ -124,9 +124,8 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Component that provides a UI for switching the application&#39;s themes.</p>
-<p>Displays the current theme and allows the user to select a different one
-from the list of available themes.</p>
+        <p>Displays the current theme and allows the user to select a different one
+from the themes provided by <a href="../injectables/ThemeService.html">ThemeService</a>.</p>
 
     </p>
 
@@ -205,8 +204,17 @@ from the list of available themes.</p>
                     <td class="col-md-4">
                         <ul class="index-list">
                             <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#icon" >icon</a>
+                            </li>
+                            <li>
                                     <span class="modifier">Protected</span>
                                 <a href="#label" >label</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#themeService" >themeService</a>
                             </li>
                         </ul>
                     </td>
@@ -236,6 +244,20 @@ from the list of available themes.</p>
                     </td>
                 </tr>
 
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#icon" >icon</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
 
 
 
@@ -250,60 +272,57 @@ from the list of available themes.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(themeService: <a href="../injectables/ThemeService.html" target="_self">ThemeService</a>)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:42</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Constructs the theme switcher component.</p>
-<p>Initializes the display label using the currently active theme.</p>
+                            <div class="io-description"><p>Creates an instance of the ThemeSwitcher component.</p>
+<p>Initializes <code>label</code> with the active theme&#39;s icon name.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>themeService</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="../injectables/ThemeService.html" target="_self" >ThemeService</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <ul>
-<li>Service that manages theme state and switching logic.</li>
-</ul>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
         </table>
 </section>
 
-
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="icon"></a>
+                        <b>icon</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:33</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Input signal that controls which theme icon is displayed.</p>
+<p>Defaults to <code>true</code> for the fixed icon. When set to <code>false</code>, the
+switcher displays the active theme&#39;s icon.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
 
 
 
@@ -334,8 +353,8 @@ from the list of available themes.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="50"
-                                    class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:50</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:58</a></div>
                         </td>
                     </tr>
 
@@ -379,8 +398,8 @@ from the list of available themes.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="59"
-                                    class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:59</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="67"
+                                    class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:67</a></div>
                         </td>
                     </tr>
 
@@ -424,15 +443,15 @@ from the list of available themes.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="69"
-                                    class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:69</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="76"
+                                    class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:76</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Applies the selected theme and updates the label to reflect the new active theme.</p>
+                        <div class="io-description"><p>Applies the selected theme and updates <code>label</code> with its icon name.</p>
 </div>
 
                             <div class="io-description">
@@ -460,7 +479,9 @@ from the list of available themes.</p>
 
 
                                             <td>
-                                                    <p>The selected theme.</p>
+                                                    <ul>
+<li>The theme selected by the user.</li>
+</ul>
 
                                             </td>
                                         </tr>
@@ -488,6 +509,40 @@ from the list of available themes.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="icon"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>icon</b></span>
+                        <a href="#icon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Input signal that controls which theme icon is displayed.</p>
+<p>Defaults to <code>true</code> for the fixed icon. When set to <code>false</code>, the
+switcher displays the active theme&#39;s icon.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="label"></a>
                     <span class="name">
                             <span class="modifier">Protected</span>
@@ -504,13 +559,47 @@ from the list of available themes.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:42</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Label used to display the currently active theme.</p>
+                    <div class="io-description"><p>Icon name retrieved from the active theme during initialization
+and updated by <code>setTheme()</code>.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="themeService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>themeService</b></span>
+                        <a href="#themeService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ThemeService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/shared/components/theme-switcher/theme-switcher.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to retrieve and change themes.</p>
 </div>
                 </td>
             </tr>
@@ -523,7 +612,7 @@ from the list of available themes.</p>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectionStrategy } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectionStrategy, input, inject } from &#x27;@angular/core&#x27;;
 import { Theme } from &#x27;../../../core/theming/theme.model&#x27;;
 import { ThemeService } from &#x27;../../../core/theming/theme.service&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
@@ -532,13 +621,8 @@ import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 
 /**
- * Component that provides a UI for switching the application&#x27;s themes.
- * 
  * Displays the current theme and allows the user to select a different one
- * from the list of available themes.
- *
- * @export
- * @component
+ * from the themes provided by {@link ThemeService}.
  */
 @Component({
   selector: &#x27;app-theme-switcher&#x27;,
@@ -549,21 +633,34 @@ import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 })
 export class ThemeSwitcher {
 
+  /** Service used to retrieve and change themes. */
+  private readonly themeService &#x3D; inject(ThemeService);
+
   /**
-   * Label used to display the currently active theme.
+   * Input signal that controls which theme icon is displayed.
+   *
+   * Defaults to &#x60;true&#x60; for the fixed icon. When set to &#x60;false&#x60;, the
+   * switcher displays the active theme&#x27;s icon.
+   *
+   * @type {InputSignal&lt;boolean&gt;}
+   */
+  public icon &#x3D; input&lt;boolean&gt;(true);
+
+  /**
+   * Icon name retrieved from the active theme during initialization
+   * and updated by &#x60;setTheme()&#x60;.
+   *
    * @protected
    * @type {string}
    */
   protected label: string;
 
   /**
-   * Constructs the theme switcher component.
-   * 
-   * Initializes the display label using the currently active theme.
-   * 
-   * @param {ThemeService} themeService - Service that manages theme state and switching logic.
+   * Creates an instance of the ThemeSwitcher component.
+   *
+   * Initializes &#x60;label&#x60; with the active theme&#x27;s icon name.
    */
-  constructor(private themeService: ThemeService) {
+  constructor() {
     this.label &#x3D; this.themeService.getCurrentTheme().getIcon();
   }
 
@@ -586,10 +683,9 @@ export class ThemeSwitcher {
   }
 
   /**
-   * Applies the selected theme and updates the label to reflect the new active theme.
-   * 
-   * @param {Theme} theme The selected theme.
-   * @returns {void}
+   * Applies the selected theme and updates &#x60;label&#x60; with its icon name.
+   *
+   * @param {Theme} theme - The theme selected by the user.
    */
   public setTheme(theme: Theme): void {
     this.themeService.changeTheme(theme);
@@ -603,7 +699,11 @@ export class ThemeSwitcher {
         <pre class="line-numbers"><code class="language-html">&lt;!-- This corresponds the Boundary Object: &quot;Light/DarkMode Button&quot; (model domain) --&gt;
 &lt;!-- Theme Menu Trigger --&gt;
 &lt;button mat-icon-button [matMenuTriggerFor]&#x3D;&quot;menu&quot;&gt;
-  &lt;mat-icon fontIcon&#x3D;&#x27;format_color_fill&#x27; aria-hidden&#x3D;&quot;false&quot; aria-label&#x3D;&quot;theme icon&quot;&gt;&lt;/mat-icon&gt;
+  &lt;mat-icon
+    [fontIcon]&#x3D;&quot;icon() ? &#x27;format_color_fill&#x27; : getActiveTheme().getIcon()&quot;
+    aria-hidden&#x3D;&quot;false&quot;
+    aria-label&#x3D;&quot;theme icon&quot;&gt;
+  &lt;/mat-icon&gt;
 &lt;/button&gt;
 &lt;!-- Menu --&gt;
 &lt;mat-menu #menu&#x3D;&quot;matMenu&quot;&gt;
@@ -646,8 +746,8 @@ export class ThemeSwitcher {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Light/DarkMode Button" (model domain) --><!-- Theme Menu Trigger --><button mat-icon-button [matMenuTriggerFor]="menu">  <mat-icon fontIcon=\'format_color_fill\' aria-hidden="false" aria-label="theme icon"></mat-icon></button><!-- Menu --><mat-menu #menu="matMenu">  @for (theme of getThemesList(); track theme.getId()) {    <button mat-menu-item      (click)="setTheme(theme)"      [disabled]="getActiveTheme() === theme" >      <mat-icon aria-hidden="false" aria-label="theme icon" fontIcon="{{ theme.getIcon() }}"></mat-icon>      <span>{{ \'shared.theme.\' + theme.getCode() | translate }}</span>    </button>  } @empty {    <button mat-menu-item disabled>No themes available</button>}</mat-menu></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Light/DarkMode Button" (model domain) --><!-- Theme Menu Trigger --><button mat-icon-button [matMenuTriggerFor]="menu">  <mat-icon    [fontIcon]="icon() ? \'format_color_fill\' : getActiveTheme().getIcon()"    aria-hidden="false"    aria-label="theme icon">  </mat-icon></button><!-- Menu --><mat-menu #menu="matMenu">  @for (theme of getThemesList(); track theme.getId()) {    <button mat-menu-item      (click)="setTheme(theme)"      [disabled]="getActiveTheme() === theme" >      <mat-icon aria-hidden="false" aria-label="theme icon" fontIcon="{{ theme.getIcon() }}"></mat-icon>      <span>{{ \'shared.theme.\' + theme.getCode() | translate }}</span>    </button>  } @empty {    <button mat-menu-item disabled>No themes available</button>}</mat-menu></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'ThemeSwitcher'};
 </script>

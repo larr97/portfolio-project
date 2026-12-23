@@ -123,11 +123,8 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Control Object: &quot;Resumes Control&quot; (model domain)</p>
-<p>Service for handling multilingual resume file access and downloads.</p>
-<p>This service provides logic to manage multiple versions of a resume
-in different languages. It integrates with the LanguageService to
-serve the resume matching the user&#39;s current language.</p>
+                <p>Selects a resume using the active language from <a href="../injectables/LanguageService.html">LanguageService</a>
+and requests a PDF download in the browser.</p>
 
             </p>
 
@@ -148,6 +145,11 @@ serve the resume matching the user&#39;s current language.</p>
                             <li>
                                     <span class="modifier">Private</span>
                                 <a href="#currentResume" >currentResume</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#languageService" >languageService</a>
                             </li>
                             <li>
                                     <span class="modifier">Private</span>
@@ -186,52 +188,21 @@ serve the resume matching the user&#39;s current language.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(languageService: <a href="../injectables/LanguageService.html" target="_self">LanguageService</a>)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/core/resume/resume.service.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/core/resume/resume.service.ts:41</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Constructs the ResumeService.</p>
-<p>Initializes the current resume based on the language code provided by
-the LanguageService. Falls back to the first resume if no match is found.</p>
+                            <div class="io-description"><p>Creates an instance of ResumeService.</p>
+<p>Selects the resume for the active language or falls back to the
+first available resume if no language code matches.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>languageService</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="../injectables/LanguageService.html" target="_self" >LanguageService</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <p>Service that provides the current language code.</p>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -263,26 +234,24 @@ the LanguageService. Falls back to the first resume if no match is found.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="62"
-                                    class="link-to-prism">src/app/core/resume/resume.service.ts:62</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/core/resume/resume.service.ts:61</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Downloads the resume PDF corresponding to the user&#39;s current language.</p>
-<p>This method re-checks the user&#39;s current language, selects the matching
-resume, and triggers a download using a temporary anchor element.</p>
+                        <div class="io-description"><p>Requests a PDF download for the currently active language.</p>
+<p>Checks the language again on each request and falls back to the
+first available resume if no language code matches. Clicks a temporary
+anchor using the selected resume&#39;s file path and suggested filename.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
-                            <div class="io-description">
-                                
-                            </div>
                 </td>
             </tr>
         </tbody>
@@ -313,13 +282,46 @@ resume, and triggers a download using a temporary anchor element.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/core/resume/resume.service.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/core/resume/resume.service.ts:41</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>The resume currently selected based on the user&#39;s language preference.</p>
+                    <div class="io-description"><p>Resume selected at initialization or at the most recent download request.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="languageService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>languageService</b></span>
+                        <a href="#languageService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(LanguageService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/resume/resume.service.ts:22</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to retrieve the active language.</p>
 </div>
                 </td>
             </tr>
@@ -354,7 +356,7 @@ resume, and triggers a download using a temporary anchor element.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/core/resume/resume.service.ts:28</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/core/resume/resume.service.ts:30</a></div>
                         </td>
                     </tr>
 
@@ -373,18 +375,13 @@ resume, and triggers a download using a temporary anchor element.</p>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject } from &#x27;@angular/core&#x27;;
 import { Resume } from &#x27;./resume.model&#x27;;
 import { LanguageService } from &#x27;../language/language.service&#x27;;
 
 /**
- * Control Object: &quot;Resumes Control&quot; (model domain)
- *
- * Service for handling multilingual resume file access and downloads.
- * 
- * This service provides logic to manage multiple versions of a resume
- * in different languages. It integrates with the LanguageService to 
- * serve the resume matching the user&#x27;s current language.
+ * Selects a resume using the active language from {@link LanguageService}
+ * and requests a PDF download in the browser.
  *
  * @export
  * @class ResumeService
@@ -393,6 +390,13 @@ import { LanguageService } from &#x27;../language/language.service&#x27;;
   providedIn: &#x27;root&#x27;
 })
 export class ResumeService {
+
+  /**
+   * Service used to retrieve the active language.
+   * @private
+   * @type {LanguageService}
+   */
+  private readonly languageService &#x3D; inject(LanguageService);
 
   /**
    * Array of available resumes, each associated with a language code.
@@ -406,33 +410,30 @@ export class ResumeService {
   ];
 
   /**
-   * The resume currently selected based on the user&#x27;s language preference.
-   * 
+   * Resume selected at initialization or at the most recent download request.
+   *
    * @private
    * @type {Resume}
    */
   private currentResume: Resume;
 
   /**
-   * Constructs the ResumeService.
-   * 
-   * Initializes the current resume based on the language code provided by
-   * the LanguageService. Falls back to the first resume if no match is found.
-   * 
-   * @param {LanguageService} languageService Service that provides the current language code.
+   * Creates an instance of ResumeService.
+   *
+   * Selects the resume for the active language or falls back to the
+   * first available resume if no language code matches.
    */
-  constructor(private languageService: LanguageService) { 
+  constructor() { 
     const lang &#x3D; this.languageService.getCurrentLanguage().getCode(); // get current language
     this.currentResume &#x3D; this.resumes.find(resume &#x3D;&gt; resume.getLanguageCode() &#x3D;&#x3D;&#x3D; lang) || this.resumes[0];
   }
 
   /**
-   * Downloads the resume PDF corresponding to the user&#x27;s current language.
-   * 
-   * This method re-checks the user&#x27;s current language, selects the matching
-   * resume, and triggers a download using a temporary anchor element.
-   * 
-   * @returns {void}
+   * Requests a PDF download for the currently active language.
+   *
+   * Checks the language again on each request and falls back to the
+   * first available resume if no language code matches. Clicks a temporary
+   * anchor using the selected resume&#x27;s file path and suggested filename.
    */
   downloadResume(): void {
     const lang &#x3D; this.languageService.getCurrentLanguage().getCode(); // get current language

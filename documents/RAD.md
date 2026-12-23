@@ -1,6 +1,6 @@
 ## Requirements Analysis Document (RAD) for Software Engineer Portfolio
-Version: 3.10  
-Date: 2026-11-30  
+Version: 3.11  
+Date: 2026-12-23  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -336,22 +336,22 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 | **Boundary Object Name**     | **Description**                                                                                                                           | **Angular Name**           |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| **Media Gallery** | A reusable user interface component that displays project images in a carousel format, allowing users to navigate between media items using navigation buttons and indicators. The media items are provided to the component as an input, allowing it to display different project media with consistent styling and functionality across the application.    | `media-gallery`            |
+| **Media Gallery**            | A reusable user interface component that displays project images in a carousel format, allowing users to navigate between media items using navigation buttons and indicators. The media items are provided to the component as an input, allowing it to display different project media with consistent styling and functionality across the application.                                                                                                                                                               | `media-gallery`            |
 | **Tech Chip**                | A reusable user interface element that displays the name of a technology, programming language, framework, or tool associated with a project. The technology name is provided to the component as an input, allowing it to display different technologies using consistent styling across the application.                                      | `tech-chip`                |
-| **Section Title** | A reusable user interface element that displays the title of a section using consistent styling across the application. The displayed title is provided to the component as an input, allowing the component to be reused by different sections.                                                                                                          | `section-title`            |
+| **Section Title**            | A reusable user interface element that displays the title of a section using consistent styling across the application. The displayed title is provided to the component as an input, allowing the component to be reused by different sections.                                                                                                    | `section-title`            |
 | **Projects Page**            | Page that displays a list of all projects in the portfolio.                                                                               | `projects`                 |
 | **Project Detail Page**      | Page that displays detailed information about a single project.                                                                           | `project-detail`           |
 | **Project Card**             | A card that displays a single project’s information, including title, summary, technologies used, and media. Clicking on the card or its buttons can navigate to the project’s detail page or open the project’s external URL in a new tab.                                                                                                     | `project-card`.            |
 | **Navigation Button**        | A user interface button that allows users to navigate between different views of the application, such as Home, Projects, Docs, and Blog, by triggering route changes.                                                                                                                                                                   | [`mat-button`](https://material.angular.dev/components/button/overview) with [`RouterLink`](https://angular.dev/api/router/RouterLink)                                                                                         |
 | **Download Resume Button**   | A clickable interface element that allows visitors to download the developer's resume in PDF format. Includes a label and triggers the download action when clicked.                                                                                                                                                                   | `download-resume-button`   |
-| **Light/Dark Mode Button**   | A toggle that enables users to switch the portfolio’s theme between light and dark modes. Changes the website’s appearance without reloading the page.                                                                                                                                                                      | `theme-switcher`           |
+| **Theme Button**             | A toggle that enables users to switch the portfolio’s theme between light and dark modes. Changes the website’s appearance without reloading the page.                                                                                                                                                                      | `theme-switcher`           |
 | **Language Button**          | A toggle or dropdown allowing users to switch the language of the portfolio (e.g., English to Spanish). Stores the selected language preference.                                                                                                                                                                | `language-switcher`        |
 
 ---
 
 | **Control Object Name**     | **Description**                                                                                                                            | **Angular Name**           |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
-| **Projects Control**        | Handles the logic and interactions related to project data within the application. Responsible for retrieving, filtering, and organizing project entries, and coordinating updates between the user interface and internal logic.                                                                                                                     | `projects.service`         |
+| **Projects Control**        | Handles the logic and interactions related to project data within the application. Responsible for retrieving, filtering, and organizing project entries, and coordinating updates between the user interface and internal logic.                                                                                                        | `projects.service`         |
 | **Routing Control**         | Handles the application’s navigation logic. When triggered by a NavigationButton, it updates the current route and loads the corresponding view or component.                                                                                                                                                                 | `app.routes.ts`            |
 | **Resume Control**          | Processes the request to download the resume file. Ensures the file exists and triggers the file download process for the user.            | `resume.service`           |
 | **Themes Control**          | Manages the theme toggling functionality. Adjusts the portfolio’s visual style between light and dark modes and stores the user's preference.                                                                                                                                                                | `theme.service`            |
@@ -364,6 +364,13 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 ###### 3.4.3.3 Object Associations diagram
 
 ![Diagram](ObjectAssociationsDiagram.svg)
+
+> **UML Stereotypes**
+>
+> - **«boundary»** — Represents an element responsible for user interaction and presentation.
+> - **«control»** — Represents an element responsible for application logic and coordination.
+> - **«entity»** — Represents an element containing domain data and information.
+> - **«framework»** — A custom stereotype representing an element provided by the underlying software framework that supports application functionality.
 
 ##### 3.4.4 Dynamic models
 
@@ -428,7 +435,6 @@ While creating the user interface for this project, inspiration was drawn from v
 - **Language**: Represents the language setting selected by the user.  
 - **Language Button**: A UI element that allows visitors to toggle between different languages. 
 - **Languages Control**: The function responsible for switching the portfolio’s language dynamically.  
-- **Light/Dark Mode Button**: A UI control that lets users switch between light and dark themes.  
 
 #### M
 - **Material Design 3**: A design language developed by Google that guides UI/UX design.  
@@ -476,6 +482,7 @@ While creating the user interface for this project, inspiration was drawn from v
 - **Technology Stack**: The set of programming languages, frameworks, and tools used to develop the portfolio.
 - **Tech Chip**: A reusable user interface component that displays the name of a technology, programming language, framework, or tool associated with a project. The technology name is provided to the component as an input, allowing different technologies to be displayed using consistent styling across the application.
 - **Theme**: Represents the visual style preference selected by the user, such as light or dark mode.
+- **Theme Button**: A UI control that lets users switch between light and dark themes.  
 - **Themes Control**: A system component that manages light and dark mode switching.  
 - **TypeScript**: A strongly typed programming language that builds on JavaScript.  
 

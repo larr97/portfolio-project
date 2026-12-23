@@ -124,9 +124,8 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Component that provides a UI for switching the application&#39;s language.</p>
-<p>Displays the current language and allows the user to select a different one
-from the list of available languages.</p>
+        <p>Displays the current language and allows the user to select a different one
+from the languages provided by <a href="../injectables/LanguageService.html">LanguageService</a>.</p>
 
     </p>
 
@@ -205,8 +204,17 @@ from the list of available languages.</p>
                     <td class="col-md-4">
                         <ul class="index-list">
                             <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#icon" >icon</a>
+                            </li>
+                            <li>
                                     <span class="modifier">Protected</span>
                                 <a href="#label" >label</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#languageService" >languageService</a>
                             </li>
                         </ul>
                     </td>
@@ -236,6 +244,20 @@ from the list of available languages.</p>
                     </td>
                 </tr>
 
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#icon" >icon</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
 
 
 
@@ -250,59 +272,55 @@ from the list of available languages.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(languageService: <a href="../injectables/LanguageService.html" target="_self">LanguageService</a>)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:40</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Creates an instance of LanguageSwitcher.</p>
+                            <div class="io-description"><p>Creates an instance of the LanguageSwitcher component.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>languageService</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="../injectables/LanguageService.html" target="_self" >LanguageService</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <ul>
-<li>Service to manage languages.</li>
-</ul>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
         </table>
 </section>
 
-
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="icon"></a>
+                        <b>icon</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:31</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Input signal that controls whether the language icon is displayed.
+Defaults to <code>true</code>.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
 
 
 
@@ -333,8 +351,8 @@ from the list of available languages.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:53</a></div>
                         </td>
                     </tr>
 
@@ -378,8 +396,8 @@ from the list of available languages.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="57"
-                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:57</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="62"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:62</a></div>
                         </td>
                     </tr>
 
@@ -423,16 +441,15 @@ from the list of available languages.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="71"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:71</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Handler invoked when a language is selected from the UI.
-Updates the language in the service and updates the label.</p>
+                        <div class="io-description"><p>Passes the selected language to <a href="../injectables/LanguageService.html">LanguageService</a>.</p>
 </div>
 
                             <div class="io-description">
@@ -460,7 +477,9 @@ Updates the language in the service and updates the label.</p>
 
 
                                             <td>
-                                                    <p>The selected language.</p>
+                                                    <ul>
+<li>The language selected by the user.</li>
+</ul>
 
                                             </td>
                                         </tr>
@@ -488,6 +507,39 @@ Updates the language in the service and updates the label.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="icon"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>icon</b></span>
+                        <a href="#icon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Input signal that controls whether the language icon is displayed.
+Defaults to <code>true</code>.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="label"></a>
                     <span class="name">
                             <span class="modifier">Protected</span>
@@ -503,14 +555,47 @@ Updates the language in the service and updates the label.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:40</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Label showing the name of the currently selected language.
-Automatically updates when the language changes.</p>
+                    <div class="io-description"><p>Read-only signal that derives the selected language&#39;s name from
+<code>currentLanguageSignal</code> in <a href="../injectables/LanguageService.html">LanguageService</a>.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="languageService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>languageService</b></span>
+                        <a href="#languageService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(LanguageService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to retrieve and change languages.</p>
 </div>
                 </td>
             </tr>
@@ -523,7 +608,7 @@ Automatically updates when the language changes.</p>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, signal, ChangeDetectionStrategy } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, input, ChangeDetectionStrategy, inject } from &#x27;@angular/core&#x27;;
 import { LanguageService } from &#x27;../../../core/language/language.service&#x27;;
 import { Language } from &#x27;../../../core/language/language.model&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
@@ -532,13 +617,8 @@ import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatGridListModule } from &#x27;@angular/material/grid-list&#x27;;
 
 /**
- * Component that provides a UI for switching the application&#x27;s language.
- * 
  * Displays the current language and allows the user to select a different one
- * from the list of available languages.
- *
- * @export
- * @component
+ * from the languages provided by {@link LanguageService}.
  */
 @Component({
   selector: &#x27;app-language-switcher&#x27;,
@@ -549,20 +629,30 @@ import { MatGridListModule } from &#x27;@angular/material/grid-list&#x27;;
 })
 export class LanguageSwitcher {
 
+  /** Service used to retrieve and change languages. */
+  private readonly languageService &#x3D; inject(LanguageService);
+
   /**
-   * Label showing the name of the currently selected language.
-   * Automatically updates when the language changes.
+   * Input signal that controls whether the language icon is displayed.
+   * Defaults to &#x60;true&#x60;.
+   *
+   * @type {InputSignal&lt;boolean&gt;}
+   */
+  public icon &#x3D; input&lt;boolean&gt;(true);
+
+  /**
+   * Read-only signal that derives the selected language&#x27;s name from
+   * &#x60;currentLanguageSignal&#x60; in {@link LanguageService}.
+   *
    * @protected
    * @type {Signal&lt;string&gt;}
    */
   protected label &#x3D; computed(() &#x3D;&gt; this.languageService.currentLanguageSignal().getName());
 
   /**
-   * Creates an instance of LanguageSwitcher.
-   *
-   * @param {LanguageService} languageService - Service to manage languages.
-   */
-  constructor(private languageService: LanguageService) {
+   * Creates an instance of the LanguageSwitcher component.
+    */
+  constructor() {
   }
   
   /**
@@ -584,11 +674,9 @@ export class LanguageSwitcher {
   }
 
   /**
-   * Handler invoked when a language is selected from the UI.
-   * Updates the language in the service and updates the label.
+   * Passes the selected language to {@link LanguageService}.
    *
-   * @param {Language} lang The selected language.
-   * @returns {void}
+   * @param {Language} lang - The language selected by the user.
    */
   public setLanguage(lang: Language): void {
     this.languageService.changeLanguage(lang);
@@ -601,7 +689,9 @@ export class LanguageSwitcher {
         <pre class="line-numbers"><code class="language-html">&lt;!-- This corresponds the Boundary Object: &quot;Language Button&quot; (model domain) --&gt;
 &lt;!-- Language Menu Trigger --&gt;
 &lt;button matButton [matMenuTriggerFor]&#x3D;&quot;menu&quot;&gt;
-  &lt;mat-icon aria-hidden&#x3D;&quot;false&quot; aria-label&#x3D;&quot;language icon&quot; fontIcon&#x3D;&quot;language&quot;&gt;&lt;/mat-icon&gt;
+  @if (icon()) {
+    &lt;mat-icon aria-hidden&#x3D;&quot;true&quot; fontIcon&#x3D;&quot;translate&quot;&gt;&lt;/mat-icon&gt;
+  }
   {{ label() }}
 &lt;/button&gt;
 &lt;!-- Menu --&gt;
@@ -609,14 +699,14 @@ export class LanguageSwitcher {
   @for (lang of getLanguagesList(); track lang.getId()) {
     &lt;button mat-menu-item
       (click)&#x3D;&quot;setLanguage(lang)&quot;
-      [disabled]&#x3D;&quot;getActiveLanguage() &#x3D;&#x3D;&#x3D; lang&quot; &gt;
+      [disabled]&#x3D;&quot;getActiveLanguage() &#x3D;&#x3D;&#x3D; lang&quot;&gt;
       &lt;mat-grid-list cols&#x3D;&quot;4&quot;&gt;
         &lt;mat-grid-tile [colspan]&#x3D;&quot;1&quot; [rowspan]&#x3D;&quot;1&quot; class&#x3D;&quot;flag&quot;&gt;{{ lang.getFlag() }}&lt;/mat-grid-tile&gt;
         &lt;mat-grid-tile [colspan]&#x3D;&quot;3&quot; [rowspan]&#x3D;&quot;1&quot;&gt;{{ lang.getName() }}&lt;/mat-grid-tile&gt;
       &lt;/mat-grid-list&gt;
     &lt;/button&gt;
   } @empty {
-    &lt;button mat-menu-item disabled&gt;No languages available&lt;/button&gt;
+  &lt;button mat-menu-item disabled&gt;No languages available&lt;/button&gt;
   }
 &lt;/mat-menu&gt;</code></pre>
     </div>
@@ -647,8 +737,8 @@ export class LanguageSwitcher {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Language Button" (model domain) --><!-- Language Menu Trigger --><button matButton [matMenuTriggerFor]="menu">  <mat-icon aria-hidden="false" aria-label="language icon" fontIcon="language"></mat-icon>  {{ label() }}</button><!-- Menu --><mat-menu #menu="matMenu">  @for (lang of getLanguagesList(); track lang.getId()) {    <button mat-menu-item      (click)="setLanguage(lang)"      [disabled]="getActiveLanguage() === lang" >      <mat-grid-list cols="4">        <mat-grid-tile [colspan]="1" [rowspan]="1" class="flag">{{ lang.getFlag() }}</mat-grid-tile>        <mat-grid-tile [colspan]="3" [rowspan]="1">{{ lang.getName() }}</mat-grid-tile>      </mat-grid-list>    </button>  } @empty {    <button mat-menu-item disabled>No languages available</button>  }</mat-menu></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Language Button" (model domain) --><!-- Language Menu Trigger --><button matButton [matMenuTriggerFor]="menu">  @if (icon()) {    <mat-icon aria-hidden="true" fontIcon="translate"></mat-icon>  }  {{ label() }}</button><!-- Menu --><mat-menu #menu="matMenu">  @for (lang of getLanguagesList(); track lang.getId()) {    <button mat-menu-item      (click)="setLanguage(lang)"      [disabled]="getActiveLanguage() === lang">      <mat-grid-list cols="4">        <mat-grid-tile [colspan]="1" [rowspan]="1" class="flag">{{ lang.getFlag() }}</mat-grid-tile>        <mat-grid-tile [colspan]="3" [rowspan]="1">{{ lang.getName() }}</mat-grid-tile>      </mat-grid-list>    </button>  } @empty {  <button mat-menu-item disabled>No languages available</button>  }</mat-menu></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'LanguageSwitcher'};
 </script>

@@ -124,9 +124,9 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Displays the projects gallery.</p>
-<p>Retrieves the available projects from the ProjectsService and renders
-each project using the ProjectCard component.</p>
+        <p>Displays the paginated projects gallery.</p>
+<p>Retrieves projects from <a href="../injectables/ProjectsService.html">ProjectsService</a> and displays each
+project on the current page using <a href="../components/ProjectCard.html">ProjectCard</a>.</p>
 
     </p>
 
@@ -212,6 +212,11 @@ each project using the ProjectCard component.</p>
                                     <span class="modifier">Public</span>
                                 <a href="#pageSize" >pageSize</a>
                             </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#projectsService" >projectsService</a>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -254,12 +259,12 @@ each project using the ProjectCard component.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(projectsService: <a href="../injectables/ProjectsService.html" target="_self">ProjectsService</a>)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/pages/projects/projects.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/pages/projects/projects.ts:43</a></div>
                             </td>
                         </tr>
 
@@ -267,32 +272,6 @@ each project using the ProjectCard component.</p>
                     <td class="col-md-4">
                             <div class="io-description"><p>Creates an instance of the Projects component.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>projectsService</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="../injectables/ProjectsService.html" target="_self" >ProjectsService</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -330,8 +309,8 @@ each project using the ProjectCard component.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="60"
-                                    class="link-to-prism">src/app/pages/projects/projects.ts:60</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">src/app/pages/projects/projects.ts:64</a></div>
                         </td>
                     </tr>
 
@@ -375,8 +354,8 @@ each project using the ProjectCard component.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="51"
-                                    class="link-to-prism">src/app/pages/projects/projects.ts:51</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="55"
+                                    class="link-to-prism">src/app/pages/projects/projects.ts:55</a></div>
                         </td>
                     </tr>
 
@@ -420,8 +399,8 @@ each project using the ProjectCard component.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="72"
-                                    class="link-to-prism">src/app/pages/projects/projects.ts:72</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="78"
+                                    class="link-to-prism">src/app/pages/projects/projects.ts:78</a></div>
                         </td>
                     </tr>
 
@@ -429,6 +408,7 @@ each project using the ProjectCard component.</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Handles paginator page changes.</p>
+<p>Updates the current page index and page size.</p>
 </div>
 
                             <div class="io-description">
@@ -456,7 +436,9 @@ each project using the ProjectCard component.</p>
 
 
                                             <td>
-                                                    <p>Paginator page event.</p>
+                                                    <ul>
+<li>Paginator event containing the new page index and page size.</li>
+</ul>
 
                                             </td>
                                         </tr>
@@ -505,7 +487,7 @@ each project using the ProjectCard component.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/pages/projects/projects.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/pages/projects/projects.ts:38</a></div>
                         </td>
                     </tr>
 
@@ -543,7 +525,7 @@ each project using the ProjectCard component.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/pages/projects/projects.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/pages/projects/projects.ts:43</a></div>
                         </td>
                     </tr>
 
@@ -556,25 +538,58 @@ each project using the ProjectCard component.</p>
 
         </tbody>
     </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="projectsService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>projectsService</b></span>
+                        <a href="#projectsService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ProjectsService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/pages/projects/projects.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to retrieve the available projects.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
 </section>
 
 </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectionStrategy } from &#x27;@angular/core&#x27;;
-import { TranslatePipe } from &quot;@ngx-translate/core&quot;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectionStrategy, inject } from &#x27;@angular/core&#x27;;
+import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 import { ProjectCard } from &#x27;../../shared/components/project-card/project-card&#x27;;
 import { Project } from &#x27;../../core/projects/project.model&#x27;;
 import { ProjectsService } from &#x27;../../core/projects/projects.service&#x27;;
 import { MatPaginatorModule, PageEvent } from &#x27;@angular/material/paginator&#x27;;
 import { SectionTitle } from &#x27;../../shared/components/section-title/section-title&#x27;;
 
-/** 
- * Displays the projects gallery. 
- * 
- * Retrieves the available projects from the ProjectsService and renders 
- * each project using the ProjectCard component. 
+/**
+ * Displays the paginated projects gallery.
+ *
+ * Retrieves projects from {@link ProjectsService} and displays each
+ * project on the current page using {@link ProjectCard}.
  */
 @Component({
   selector: &#x27;app-projects&#x27;,
@@ -591,6 +606,12 @@ import { SectionTitle } from &#x27;../../shared/components/section-title/section
 export class Projects {
 
   /**
+   * Service used to retrieve the available projects.
+   * @private
+   * @type {ProjectsService}
+   */  private readonly projectsService &#x3D; inject(ProjectsService);
+
+  /**
    * Current page index.
    */
   public pageIndex &#x3D; 0;
@@ -602,10 +623,8 @@ export class Projects {
 
   /**
    * Creates an instance of the Projects component.
-   *
-   * @param router Angular Router used for navigation to project details.
    */
-  constructor(private projectsService: ProjectsService) {}
+  constructor() {}
 
   /**
    * Gets the full list of available projects from the service.
@@ -631,7 +650,9 @@ export class Projects {
   /**
    * Handles paginator page changes.
    *
-   * @param event Paginator page event.
+   * Updates the current page index and page size.
+   *
+   * @param {PageEvent} event - Paginator event containing the new page index and page size.
    */
   public onPageChange(event: PageEvent): void {
     this.pageIndex &#x3D; event.pageIndex;
@@ -712,7 +733,7 @@ export class Projects {
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
         var COMPONENT_TEMPLATE = '<div><div class="projects-section">  <div class="container projects-container">    <div class="row header-row">      <div class="col title-row">          <app-section-title title="Projects" />      </div>      <div class="col description-row">       <p class="description">Some of the noteworthy projects I have built:</p>      </div>    </div>        <div class="row paginator-control-row">      <div class="col-auto">        <mat-paginator class="paginator-control"          [length]="getProjectsList().length"          [pageIndex]="pageIndex"          [pageSize]="pageSize"          [pageSizeOptions]="[3]"          [hidePageSize]="true"          (page)="onPageChange($event)"          showFirstLastButtons          aria-label="Select project page">        </mat-paginator>      </div>    </div>        <div class="row project-cards-row">      @for (project of getPaginatedProjects(); track project.getId()) {        <div class="col-auto">          <app-project-card             [project]="project"             [reverseLayout]="$odd">          </app-project-card>        </div>      }    </div>      </div></div></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Projects'};
 </script>

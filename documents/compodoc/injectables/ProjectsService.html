@@ -193,14 +193,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/projects/projects.service.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/core/projects/projects.service.ts:63</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Creates an instance of ProjectsService.
-Initializes the projects list.</p>
+                            <div class="io-description"><p>Creates an instance of ProjectsService.</p>
 </div>
                     </td>
                 </tr>
@@ -235,8 +234,8 @@ Initializes the projects list.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="95"
-                                    class="link-to-prism">src/app/core/projects/projects.service.ts:95</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="96"
+                                    class="link-to-prism">src/app/core/projects/projects.service.ts:96</a></div>
                         </td>
                     </tr>
 
@@ -244,6 +243,7 @@ Initializes the projects list.</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Finds a project by its slug.</p>
+<p>if no project matches the slug.</p>
 </div>
 
                             <div class="io-description">
@@ -272,7 +272,7 @@ Initializes the projects list.</p>
 
                                             <td>
                                                     <ul>
-<li>The unique slug identifier of the project.</li>
+<li>The URL slug of the project to retrieve.</li>
 </ul>
 
                                             </td>
@@ -281,11 +281,12 @@ Initializes the projects list.</p>
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="../classes/Project.html" target="_self" >Project</a></code>
+                            <b>Returns : </b>        <code><a href="../classes/Project.html" target="_self" >Project | undefined</a></code>
 
                         </div>
                             <div class="io-description">
-                                <p>The matching project.</p>
+                                <p>The first matching project or <code>undefined</code>
+if no project matches the slug.</p>
 
                             </div>
                 </td>
@@ -314,15 +315,16 @@ Initializes the projects list.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="77"
-                                    class="link-to-prism">src/app/core/projects/projects.service.ts:77</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="76"
+                                    class="link-to-prism">src/app/core/projects/projects.service.ts:76</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Returns all projects.</p>
+                        <div class="io-description"><p>Returns all projects in the portfolio.</p>
+<p>affect subsequent calls.</p>
 </div>
 
                         <div class="io-description">
@@ -330,7 +332,8 @@ Initializes the projects list.</p>
 
                         </div>
                             <div class="io-description">
-                                <p>List of projects.</p>
+                                <p>The original project array. Changes to this array
+affect subsequent calls.</p>
 
                             </div>
                 </td>
@@ -375,7 +378,7 @@ Initializes the projects list.</p>
 
                         </div>
                             <div class="io-description">
-                                <p>List of project slugs.</p>
+                                <p>A new array of slugs in project list order.</p>
 
                             </div>
                 </td>
@@ -404,6 +407,52 @@ Initializes the projects list.</p>
                     <td class="col-md-4">
                         <i>Type : </i>        <code><a href="../classes/Project.html" target="_self" >Project[]</a></code>
 
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    new Project(
+      1,
+      &#x27;projects.angularPortfolio.name&#x27;,
+      &#x27;projects.angularPortfolio.description&#x27;,
+      &#x27;projects.angularPortfolio.summary&#x27;,
+      [&#x27;Angular&#x27;, &#x27;TypeScript&#x27;, &#x27;SCSS&#x27;, &#x27;HTML&#x27;, &#x27;Firebase&#x27;, &#x27;GitHub Actions&#x27;, &#x27;Material Design&#x27;, &#x27;Vercel&#x27;],
+      &#x27;https://www.taylorswift.com&#x27;,
+      &#x27;angular-portfolio&#x27;,
+      [&#x27;https://cdn.abcotvs.com/dip/images/17508422_AP25224136692726.jpg&#x27;, &#x27;https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q&#x3D;w_3000,c_fill/f_webp&#x27;]
+    ),
+    new Project(
+      2,
+      &#x27;projects.reactDashboard.name&#x27;,
+      &#x27;projects.reactDashboard.description&#x27;,
+      &#x27;projects.reactDashboard.summary&#x27;,
+      [&#x27;React&#x27;, &#x27;Node.js&#x27;, &#x27;Express&#x27;, &#x27;MongoDB&#x27;, &#x27;Material-UI&#x27;, &#x27;Chart.js&#x27;, &#x27;Heroku&#x27;, &#x27;GitHub&#x27;],
+      &#x27;https://www.taylorswift.com&#x27;,
+      &#x27;react-dashboard&#x27;,
+      [&#x27;https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q&#x3D;w_3000,c_fill/f_webp&#x27;]
+    ),
+    new Project(
+      3,
+      &#x27;projects.vueDashboard.name&#x27;,
+      &#x27;projects.vueDashboard.description&#x27;,
+      &#x27;projects.vueDashboard.summary&#x27;,
+      [&#x27;Vue.js&#x27;, &#x27;Node.js&#x27;, &#x27;Express&#x27;, &#x27;MongoDB&#x27;, &#x27;Material-UI&#x27;, &#x27;Chart.js&#x27;, &#x27;Heroku&#x27;, &#x27;GitHub&#x27;],
+      null,
+      &#x27;vue-dashboard&#x27;,
+      [&#x27;https://www.rollingstone.com/wp-content/uploads/2026/11/taylor-swift-eras-vienna-cancellation-doc.jpg&#x27;]
+    ),
+    new Project(
+      4,
+      &#x27;projects.laravelDatabase.name&#x27;,
+      &#x27;projects.laravelDatabase.description&#x27;,
+      &#x27;projects.laravelDatabase.summary&#x27;,
+      [&#x27;Laravel&#x27;, &#x27;PHP&#x27;, &#x27;MySQL&#x27;, &#x27;Bootstrap&#x27;, &#x27;jQuery&#x27;, &#x27;Git&#x27;, &#x27;Docker&#x27;, &#x27;AWS&#x27;],
+      null,
+      &#x27;laravel-database&#x27;,
+      []
+    ),
+  ]</code>
                     </td>
                 </tr>
                     <tr>
@@ -448,60 +497,59 @@ export class ProjectsService {
    * @private
    * @type {Project[]}
    */
-  private projects: Project[];
+  private projects: Project[] &#x3D; [
+    new Project(
+      1,
+      &#x27;projects.angularPortfolio.name&#x27;,
+      &#x27;projects.angularPortfolio.description&#x27;,
+      &#x27;projects.angularPortfolio.summary&#x27;,
+      [&#x27;Angular&#x27;, &#x27;TypeScript&#x27;, &#x27;SCSS&#x27;, &#x27;HTML&#x27;, &#x27;Firebase&#x27;, &#x27;GitHub Actions&#x27;, &#x27;Material Design&#x27;, &#x27;Vercel&#x27;],
+      &#x27;https://www.taylorswift.com&#x27;,
+      &#x27;angular-portfolio&#x27;,
+      [&#x27;https://cdn.abcotvs.com/dip/images/17508422_AP25224136692726.jpg&#x27;, &#x27;https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q&#x3D;w_3000,c_fill/f_webp&#x27;]
+    ),
+    new Project(
+      2,
+      &#x27;projects.reactDashboard.name&#x27;,
+      &#x27;projects.reactDashboard.description&#x27;,
+      &#x27;projects.reactDashboard.summary&#x27;,
+      [&#x27;React&#x27;, &#x27;Node.js&#x27;, &#x27;Express&#x27;, &#x27;MongoDB&#x27;, &#x27;Material-UI&#x27;, &#x27;Chart.js&#x27;, &#x27;Heroku&#x27;, &#x27;GitHub&#x27;],
+      &#x27;https://www.taylorswift.com&#x27;,
+      &#x27;react-dashboard&#x27;,
+      [&#x27;https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q&#x3D;w_3000,c_fill/f_webp&#x27;]
+    ),
+    new Project(
+      3,
+      &#x27;projects.vueDashboard.name&#x27;,
+      &#x27;projects.vueDashboard.description&#x27;,
+      &#x27;projects.vueDashboard.summary&#x27;,
+      [&#x27;Vue.js&#x27;, &#x27;Node.js&#x27;, &#x27;Express&#x27;, &#x27;MongoDB&#x27;, &#x27;Material-UI&#x27;, &#x27;Chart.js&#x27;, &#x27;Heroku&#x27;, &#x27;GitHub&#x27;],
+      null,
+      &#x27;vue-dashboard&#x27;,
+      [&#x27;https://www.rollingstone.com/wp-content/uploads/2026/11/taylor-swift-eras-vienna-cancellation-doc.jpg&#x27;]
+    ),
+    new Project(
+      4,
+      &#x27;projects.laravelDatabase.name&#x27;,
+      &#x27;projects.laravelDatabase.description&#x27;,
+      &#x27;projects.laravelDatabase.summary&#x27;,
+      [&#x27;Laravel&#x27;, &#x27;PHP&#x27;, &#x27;MySQL&#x27;, &#x27;Bootstrap&#x27;, &#x27;jQuery&#x27;, &#x27;Git&#x27;, &#x27;Docker&#x27;, &#x27;AWS&#x27;],
+      null,
+      &#x27;laravel-database&#x27;,
+      []
+    ),
+  ];
 
   /**
    * Creates an instance of ProjectsService.
-   * Initializes the projects list.
    */
-  constructor() {
-    this.projects &#x3D; [
-      new Project(
-        1,
-        &#x27;projects.angularPortfolio.name&#x27;,
-        &#x27;projects.angularPortfolio.description&#x27;,
-        &#x27;projects.angularPortfolio.summary&#x27;,
-        [&#x27;Angular&#x27;, &#x27;TypeScript&#x27;, &#x27;SCSS&#x27;, &#x27;HTML&#x27;, &#x27;Firebase&#x27;, &#x27;GitHub Actions&#x27;, &#x27;Material Design&#x27;, &#x27;Vercel&#x27;],
-        &#x27;https://www.taylorswift.com&#x27;,
-        &#x27;angular-portfolio&#x27;,
-        [&#x27;https://cdn.abcotvs.com/dip/images/17508422_AP25224136692726.jpg&#x27;, &#x27;https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q&#x3D;w_3000,c_fill/f_webp&#x27;]
-      ),
-      new Project(
-        2,
-        &#x27;projects.reactDashboard.name&#x27;,
-        &#x27;projects.reactDashboard.description&#x27;,
-        &#x27;projects.reactDashboard.summary&#x27;,
-        [&#x27;React&#x27;, &#x27;Node.js&#x27;, &#x27;Express&#x27;, &#x27;MongoDB&#x27;, &#x27;Material-UI&#x27;, &#x27;Chart.js&#x27;, &#x27;Heroku&#x27;, &#x27;GitHub&#x27;],
-        &#x27;https://www.taylorswift.com&#x27;,
-        &#x27;react-dashboard&#x27;,
-        [&#x27;https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2181107453-20241209114519432.jpg?q&#x3D;w_3000,c_fill/f_webp&#x27;]
-      ),
-      new Project(
-        3,
-        &#x27;projects.vueDashboard.name&#x27;,
-        &#x27;projects.vueDashboard.description&#x27;,
-        &#x27;projects.vueDashboard.summary&#x27;,
-        [&#x27;Vue.js&#x27;, &#x27;Node.js&#x27;, &#x27;Express&#x27;, &#x27;MongoDB&#x27;, &#x27;Material-UI&#x27;, &#x27;Chart.js&#x27;, &#x27;Heroku&#x27;, &#x27;GitHub&#x27;],
-        null,
-        &#x27;vue-dashboard&#x27;,
-        [&#x27;https://www.rollingstone.com/wp-content/uploads/2026/11/taylor-swift-eras-vienna-cancellation-doc.jpg&#x27;]
-      ),
-      new Project(
-        4,
-        &#x27;projects.laravelDatabase.name&#x27;,
-        &#x27;projects.laravelDatabase.description&#x27;,
-        &#x27;projects.laravelDatabase.summary&#x27;,
-        [&#x27;Laravel&#x27;, &#x27;PHP&#x27;, &#x27;MySQL&#x27;, &#x27;Bootstrap&#x27;, &#x27;jQuery&#x27;, &#x27;Git&#x27;, &#x27;Docker&#x27;, &#x27;AWS&#x27;],
-        null,
-        &#x27;laravel-database&#x27;,
-        [&#x27;https://cdn.britannica.com/37/252437-050-F21BD210/Taylor-Swift-performs-The-Eras-Tour-Sao-Paulo-Brazil-2023.jpg&#x27;]
-      ),
-    ];
-   }
+  constructor() {}
 
   /**
-   * Returns all projects.
-   * @returns {Project[]} List of projects.
+   * Returns all projects in the portfolio.
+   *
+   * @returns {Project[]} The original project array. Changes to this array
+   * affect subsequent calls.
    */
   public getProjects(): Project[] {
     return this.projects;
@@ -509,7 +557,8 @@ export class ProjectsService {
 
   /**
    * Returns an array of project slugs.
-   * @returns {string[]} List of project slugs.
+   *
+   * @returns {string[]} A new array of slugs in project list order.
    */
   public getProjectsSlugs(): string[] {
     return this.projects.map(p &#x3D;&gt; p.getSlug());
@@ -518,11 +567,12 @@ export class ProjectsService {
   /**
    * Finds a project by its slug.
    *
-   * @param slug - The unique slug identifier of the project.
-   * @returns {Project} The matching project.
+   * @param {string} slug - The URL slug of the project to retrieve.
+   * @returns {Project | undefined} The first matching project or &#x60;undefined&#x60;
+   * if no project matches the slug.
    */
-  public getProjectBySlug(slug: string): Project {
-    return this.projects.find(p &#x3D;&gt; p.getSlug() &#x3D;&#x3D;&#x3D; slug)!;
+  public getProjectBySlug(slug: string): Project | undefined {
+    return this.projects.find(p &#x3D;&gt; p.getSlug() &#x3D;&#x3D;&#x3D; slug);
   }
 
 }</code></pre>

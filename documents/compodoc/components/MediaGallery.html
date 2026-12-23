@@ -124,8 +124,7 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Component that provides a reusable UI for displaying image galleries.</p>
-<p>Uses the Bootstrap Carousel to display project images with navigation controls,
+        <p>Displays project images in a Bootstrap carousel with navigation controls,
 indicators, and slide transitions.</p>
 
     </p>
@@ -183,20 +182,27 @@ indicators, and slide transitions.</p>
     <h3 id="index">Index</h3>
     <table class="table table-sm table-bordered index-table">
         <tbody>
-
-
                 <tr>
                     <td class="col-md-4">
-                        <h6><b>Inputs</b></h6>
+                        <h6><b>Properties</b></h6>
                     </td>
                 </tr>
                 <tr>
                     <td class="col-md-4">
                         <ul class="index-list">
                             <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
                                 <a href="#carouselId" >carouselId</a>
                             </li>
                             <li>
+                                    <span class="modifier">Protected</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#carouselTarget" >carouselTarget</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
                                 <a href="#media" >media</a>
                             </li>
                         </ul>
@@ -206,98 +212,138 @@ indicators, and slide transitions.</p>
 
 
 
+
+
         </tbody>
     </table>
 </section>
 
 
-    <section data-compodoc="block-inputs">
-    <h3 id="inputs">Inputs</h3>
-        <table class="table table-sm table-bordered">
-            <tbody>
-                <tr>
-                    <td class="col-md-4">
-                        <a name="carouselId"></a>
-                        <b>carouselId</b>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>&#x27;carouselMedia&#x27;</code>
-                    </td>
-                </tr>
-                        <tr>
-                            <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/components/media-gallery/media-gallery.ts:33</a></div>
-                            </td>
-                        </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <div class="io-description"><p>Unique identifier assigned to the Bootstrap Carousel.
-Used to associate the carousel with its navigation controls and indicators.</p>
-</div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <table class="table table-sm table-bordered">
-            <tbody>
-                <tr>
-                    <td class="col-md-4">
-                        <a name="media"></a>
-                        <b>media</b>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>    <code>string[]</code>
 
-                    </td>
-                </tr>
+
+
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="carouselId"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>carouselId</b></span>
+                        <a href="#carouselId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>[]</code>
+                        <i>Default value : </i><code>input(&#x27;carouselMedia&#x27;)</code>
                     </td>
                 </tr>
-                        <tr>
-                            <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/shared/components/media-gallery/media-gallery.ts:24</a></div>
-                            </td>
-                        </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <div class="io-description"><p>Array of image paths to be displayed in the carousel.</p>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/shared/components/media-gallery/media-gallery.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifier that links the carousel to its navigation controls and indicators.</p>
+<p>Assign a distinct ID to each gallery when several appear on the same page.</p>
 </div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="carouselTarget"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>carouselTarget</b></span>
+                        <a href="#carouselTarget"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(
+    () &#x3D;&gt; &#x60;#${this.carouselId()}&#x60;
+  )</code>
                     </td>
                 </tr>
-            </tbody>
-        </table>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/shared/components/media-gallery/media-gallery.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>CSS selector used by Bootstrap controls and indicators
+to target the carousel.</p>
+<p>Derived from the current carousel ID.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="media"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>media</b></span>
+                        <a href="#media"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>input&lt;readonly string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/shared/components/media-gallery/media-gallery.ts:19</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Array of image paths to be displayed in the carousel.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
 </section>
-
-
-
-
 
 </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, input, computed } from &#x27;@angular/core&#x27;;
 
 /**
- * Component that provides a reusable UI for displaying image galleries.
- *
- * Uses the Bootstrap Carousel to display project images with navigation controls,
+ * Displays project images in a Bootstrap carousel with navigation controls,
  * indicators, and slide transitions.
- *
- * @export
- * @component
  */
 @Component({
   selector: &#x27;app-media-gallery&#x27;,
@@ -309,73 +355,91 @@ export class MediaGallery {
   /**
    * Array of image paths to be displayed in the carousel.
    *
-   * @type {string[]}
+   * @default []
    */
-  @Input() media: string[] &#x3D; [];
+  public readonly media &#x3D; input&lt;readonly string[]&gt;([]);
 
   /**
-   * Unique identifier assigned to the Bootstrap Carousel.
-   * Used to associate the carousel with its navigation controls and indicators.
+   * Identifier that links the carousel to its navigation controls and indicators.
    *
-   * @type {string}
+   * Assign a distinct ID to each gallery when several appear on the same page.
+   *
    * @default &#x27;carouselMedia&#x27;
    */
-  @Input() carouselId &#x3D; &#x27;carouselMedia&#x27;;
+  public readonly carouselId &#x3D; input(&#x27;carouselMedia&#x27;);
+
+  /**
+   * CSS selector used by Bootstrap controls and indicators
+   * to target the carousel.
+   *
+   * Derived from the current carousel ID.
+   */
+  protected readonly carouselTarget &#x3D; computed(
+    () &#x3D;&gt; &#x60;#${this.carouselId()}&#x60;
+  );
 }</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;!-- Dynamic carousel ID instead of a static ID, allowing the component to be reusable --&gt;
-&lt;div [id]&#x3D;&quot;carouselId&quot; class&#x3D;&quot;carousel slide carousel-fade&quot;&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Skip the carousel when the project has no images. --&gt;
+@if (media().length &gt; 0) {
+  &lt;!-- Each gallery needs a unique ID so its controls target the correct carousel. --&gt;
+  &lt;div [id]&#x3D;&quot;carouselId()&quot; class&#x3D;&quot;carousel slide carousel-fade&quot;&gt;
 
-    &lt;!-- Indicators --&gt;
-    &lt;!-- Replaced manually defined indicator buttons with an Angular @for loop.
-         Indicators are generated dynamically based on the media array.
-         $index assigns each indicator its corresponding slide number,
-         while $first automatically activates the first indicator.
-         The carousel target is dynamically bound to carouselId. --&gt;
-    &lt;div class&#x3D;&quot;carousel-indicators&quot;&gt;
-      @for (image of media; track image; let i &#x3D; $index; let first &#x3D; $first) {
-        &lt;button
-          type&#x3D;&quot;button&quot;
-          [attr.data-bs-target]&#x3D;&quot;&#x27;#&#x27; + carouselId&quot;
-          [attr.data-bs-slide-to]&#x3D;&quot;i&quot;
-          [class.active]&#x3D;&quot;first&quot;
-          [attr.aria-current]&#x3D;&quot;first ? &#x27;true&#x27; : null&quot;
-          [attr.aria-label]&#x3D;&quot;&#x27;Slide &#x27; + (i + 1)&quot;
-        &gt;&lt;/button&gt;
-      }
-    &lt;/div&gt;
+    &lt;!-- Indicators are only needed when there is more than one slide. --&gt;
+    @if (media().length &gt; 1) {
+      &lt;div class&#x3D;&quot;carousel-indicators&quot;&gt;
+        &lt;!-- Bootstrap uses zero-based slide indexes. Accessible labels start at 1. --&gt;
+        @for (image of media(); track image; let i &#x3D; $index; let first &#x3D; $first) {
+          &lt;button
+            type&#x3D;&quot;button&quot;
+            [attr.data-bs-target]&#x3D;&quot;carouselTarget()&quot;
+            [attr.data-bs-slide-to]&#x3D;&quot;i&quot;
+            [class.active]&#x3D;&quot;first&quot;
+            [attr.aria-current]&#x3D;&quot;first ? &#x27;true&#x27; : null&quot;
+            [attr.aria-label]&#x3D;&quot;&#x27;Slide &#x27; + (i + 1)&quot;
+          &gt;&lt;/button&gt;
+        }
+      &lt;/div&gt;
+    }
 
     &lt;!-- Carousel images --&gt;
-    &lt;!-- Replaced manually defined carousel slides with an Angular @for loop.
-         Each slide is generated from the media array, using [src] for dynamic
-         image binding and activating the first slide automatically. --&gt;
+    &lt;!-- Mark the first slide as active to match the initial indicator. --&gt;
     &lt;div class&#x3D;&quot;carousel-inner&quot;&gt;
-      @for (image of media; track image; let first &#x3D; $first) {
+      @for (image of media(); track image; let first &#x3D; $first) {
         &lt;div class&#x3D;&quot;carousel-item&quot; [class.active]&#x3D;&quot;first&quot;&gt;
           &lt;img [src]&#x3D;&quot;image&quot; class&#x3D;&quot;d-block w-100&quot; alt&#x3D;&quot;Project media&quot;&gt;
         &lt;/div&gt;
       }
     &lt;/div&gt;
 
-    &lt;!-- Previous button --&gt;
-    &lt;!-- Replaced the static Bootstrap carousel target with a dynamic
-         Angular attribute binding to support reusable carousel instances. --&gt;
-    &lt;button class&#x3D;&quot;carousel-control-prev&quot; type&#x3D;&quot;button&quot; [attr.data-bs-target]&#x3D;&quot;&#x27;#&#x27; + carouselId&quot; data-bs-slide&#x3D;&quot;prev&quot;&gt;
-      &lt;span class&#x3D;&quot;carousel-control-prev-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
-      &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Previous&lt;/span&gt;
-    &lt;/button&gt;
+    &lt;!-- A single image stays visible without navigation controls. --&gt;
+    @if (media().length &gt; 1) {
+      &lt;!-- Previous button --&gt;
+      &lt;button
+        class&#x3D;&quot;carousel-control-prev&quot;
+        type&#x3D;&quot;button&quot;
+        [attr.data-bs-target]&#x3D;&quot;carouselTarget()&quot;
+        data-bs-slide&#x3D;&quot;prev&quot;
+      &gt;
+        &lt;span class&#x3D;&quot;carousel-control-prev-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Previous&lt;/span&gt;
+      &lt;/button&gt;
 
-    &lt;!-- Next button --&gt;
-    &lt;!-- Replaced the static Bootstrap carousel target with a dynamic
-         Angular attribute binding to support reusable carousel instances. --&gt;
-    &lt;button class&#x3D;&quot;carousel-control-next&quot; type&#x3D;&quot;button&quot; [attr.data-bs-target]&#x3D;&quot;&#x27;#&#x27; + carouselId&quot; data-bs-slide&#x3D;&quot;next&quot;&gt;
-      &lt;span class&#x3D;&quot;carousel-control-next-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
-      &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Next&lt;/span&gt;
-    &lt;/button&gt;
+      &lt;!-- Next button --&gt;
+      &lt;button
+        class&#x3D;&quot;carousel-control-next&quot;
+        type&#x3D;&quot;button&quot;
+        [attr.data-bs-target]&#x3D;&quot;carouselTarget()&quot;
+        data-bs-slide&#x3D;&quot;next&quot;
+      &gt;
+        &lt;span class&#x3D;&quot;carousel-control-next-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Next&lt;/span&gt;
+      &lt;/button&gt;
+    }
 
-&lt;/div&gt;</code></pre>
+  &lt;/div&gt;
+}</code></pre>
     </div>
 
 
@@ -404,8 +468,8 @@ export class MediaGallery {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- Dynamic carousel ID instead of a static ID, allowing the component to be reusable --><div [id]="carouselId" class="carousel slide carousel-fade">    <!-- Indicators -->    <!-- Replaced manually defined indicator buttons with an Angular @for loop.         Indicators are generated dynamically based on the media array.         $index assigns each indicator its corresponding slide number,         while $first automatically activates the first indicator.         The carousel target is dynamically bound to carouselId. -->    <div class="carousel-indicators">      @for (image of media; track image; let i = $index; let first = $first) {        <button          type="button"          [attr.data-bs-target]="\'#\' + carouselId"          [attr.data-bs-slide-to]="i"          [class.active]="first"          [attr.aria-current]="first ? \'true\' : null"          [attr.aria-label]="\'Slide \' + (i + 1)"        ></button>      }    </div>    <!-- Carousel images -->    <!-- Replaced manually defined carousel slides with an Angular @for loop.         Each slide is generated from the media array, using [src] for dynamic         image binding and activating the first slide automatically. -->    <div class="carousel-inner">      @for (image of media; track image; let first = $first) {        <div class="carousel-item" [class.active]="first">          <img [src]="image" class="d-block w-100" alt="Project media">        </div>      }    </div>    <!-- Previous button -->    <!-- Replaced the static Bootstrap carousel target with a dynamic         Angular attribute binding to support reusable carousel instances. -->    <button class="carousel-control-prev" type="button" [attr.data-bs-target]="\'#\' + carouselId" data-bs-slide="prev">      <span class="carousel-control-prev-icon" aria-hidden="true"></span>      <span class="visually-hidden">Previous</span>    </button>    <!-- Next button -->    <!-- Replaced the static Bootstrap carousel target with a dynamic         Angular attribute binding to support reusable carousel instances. -->    <button class="carousel-control-next" type="button" [attr.data-bs-target]="\'#\' + carouselId" data-bs-slide="next">      <span class="carousel-control-next-icon" aria-hidden="true"></span>      <span class="visually-hidden">Next</span>    </button></div></div>'
-    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
+        var COMPONENT_TEMPLATE = '<div><!-- Skip the carousel when the project has no images. -->@if (media().length > 0) {  <!-- Each gallery needs a unique ID so its controls target the correct carousel. -->  <div [id]="carouselId()" class="carousel slide carousel-fade">    <!-- Indicators are only needed when there is more than one slide. -->    @if (media().length > 1) {      <div class="carousel-indicators">        <!-- Bootstrap uses zero-based slide indexes. Accessible labels start at 1. -->        @for (image of media(); track image; let i = $index; let first = $first) {          <button            type="button"            [attr.data-bs-target]="carouselTarget()"            [attr.data-bs-slide-to]="i"            [class.active]="first"            [attr.aria-current]="first ? \'true\' : null"            [attr.aria-label]="\'Slide \' + (i + 1)"          ></button>        }      </div>    }    <!-- Carousel images -->    <!-- Mark the first slide as active to match the initial indicator. -->    <div class="carousel-inner">      @for (image of media(); track image; let first = $first) {        <div class="carousel-item" [class.active]="first">          <img [src]="image" class="d-block w-100" alt="Project media">        </div>      }    </div>    <!-- A single image stays visible without navigation controls. -->    @if (media().length > 1) {      <!-- Previous button -->      <button        class="carousel-control-prev"        type="button"        [attr.data-bs-target]="carouselTarget()"        data-bs-slide="prev"      >        <span class="carousel-control-prev-icon" aria-hidden="true"></span>        <span class="visually-hidden">Previous</span>      </button>      <!-- Next button -->      <button        class="carousel-control-next"        type="button"        [attr.data-bs-target]="carouselTarget()"        data-bs-slide="next"      >        <span class="carousel-control-next-icon" aria-hidden="true"></span>        <span class="visually-hidden">Next</span>      </button>    }  </div>}</div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'MediaGallery'};
 </script>

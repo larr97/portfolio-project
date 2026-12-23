@@ -127,9 +127,7 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Entity Object: &quot;Theme&quot; (model domain)</p>
-<p>Represents a theme option used in the application.
-It encapsulates metadata such as ID, display name, code, and icon used for theming and UI representation.</p>
+                <p>Represents a theme supported by the application.</p>
 
             </p>
 
@@ -221,7 +219,7 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Constructs a new Theme instance.</p>
+                            <div class="io-description"><p>Creates an instance of Theme.</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -247,7 +245,9 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
                                                     </td>
                                                     
                                                         <td>
-                                                                <p>Unique numeric ID for the theme.</p>
+                                                                <ul>
+<li>Unique numeric ID for the theme.</li>
+</ul>
 
                                                         </td>
                                                 </tr>
@@ -263,7 +263,9 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
                                                     </td>
                                                     
                                                         <td>
-                                                                <p>Display name of the theme.</p>
+                                                                <ul>
+<li>Display name of the theme.</li>
+</ul>
 
                                                         </td>
                                                 </tr>
@@ -279,7 +281,9 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
                                                     </td>
                                                     
                                                         <td>
-                                                                <p>Internal code used to identify the theme.</p>
+                                                                <ul>
+<li>Internal code used to identify the theme.</li>
+</ul>
 
                                                         </td>
                                                 </tr>
@@ -295,7 +299,9 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
                                                     </td>
                                                     
                                                         <td>
-                                                                <p>Icon representing the theme (Material icon name or emoji).</p>
+                                                                <ul>
+<li>Icon representing the theme (Material icon name or emoji).</li>
+</ul>
 
                                                         </td>
                                                 </tr>
@@ -474,8 +480,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="72"
-                                    class="link-to-prism">src/app/core/theming/theme.model.ts:72</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="75"
+                                    class="link-to-prism">src/app/core/theming/theme.model.ts:75</a></div>
                         </td>
                     </tr>
 
@@ -519,8 +525,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="80"
-                                    class="link-to-prism">src/app/core/theming/theme.model.ts:80</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="84"
+                                    class="link-to-prism">src/app/core/theming/theme.model.ts:84</a></div>
                         </td>
                     </tr>
 
@@ -564,8 +570,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="56"
-                                    class="link-to-prism">src/app/core/theming/theme.model.ts:56</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/app/core/theming/theme.model.ts:57</a></div>
                         </td>
                     </tr>
 
@@ -609,8 +615,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">src/app/core/theming/theme.model.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/core/theming/theme.model.ts:66</a></div>
                         </td>
                     </tr>
 
@@ -673,12 +679,12 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
   private icon: string;
 
   /**
-   * Constructs a new Theme instance.
+   * Creates an instance of Theme.
    *
-   * @param id Unique numeric ID for the theme.
-   * @param name Display name of the theme.
-   * @param code Internal code used to identify the theme.
-   * @param icon Icon representing the theme (Material icon name or emoji).
+   * @param {number} id - Unique numeric ID for the theme.
+   * @param {string} name - Display name of the theme.
+   * @param {string} code - Internal code used to identify the theme.
+   * @param {string} icon - Icon representing the theme (Material icon name or emoji).
    */
   constructor(id: number, name: string, code: string, icon: string) {
     this.id &#x3D; id;
@@ -689,7 +695,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
   /**
    * Gets the unique ID of the theme.
-   * @returns The theme&#x27;s ID.
+   *
+   * @returns {number} The theme&#x27;s ID.
    */
   public getId(): number {
     return this.id;
@@ -697,7 +704,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
   /**
    * Gets the display name of the theme.
-   * @returns The theme&#x27;s name.
+   *
+   * @returns {string} The theme&#x27;s name.
    */
   public getName(): string {
     return this.name;
@@ -705,7 +713,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
   /**
    * Gets the code identifier of the theme.
-   * @returns The theme&#x27;s code.
+   *
+   * @returns {string} The theme&#x27;s code.
    */
   public getCode(): string {
     return this.code;
@@ -713,7 +722,8 @@ It encapsulates metadata such as ID, display name, code, and icon used for themi
 
   /**
    * Gets the icon associated with the theme.
-   * @returns The theme&#x27;s icon.
+   *
+   * @returns {string} The theme&#x27;s icon.
    */
   public getIcon(): string {
     return this.icon;

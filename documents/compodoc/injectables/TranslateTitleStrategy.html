@@ -123,13 +123,10 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>A custom implementation of Angular&#39;s <a href="TitleStrategy">TitleStrategy</a> that integrates
-with <code>@ngx-translate/core</code> to provide translated page titles.</p>
-<p>This strategy retrieves the <code>title</code> key defined in route data,
-translates it instantly using the provided translation service,
-and updates the browser&#39;s document title accordingly.</p>
-<p>With this strategy, the document title will automatically be translated
-according to the currently active language in <code>TranslateService</code>.</p>
+                <p>Extends Angular&#39;s <a href="TitleStrategy">TitleStrategy</a> to translate page titles
+with <code>@ngx-translate/core</code>.</p>
+<p>Uses the active language when <code>updateTitle()</code> runs. Changing the
+language requires another call to refresh the document title.</p>
 
             </p>
 
@@ -145,6 +142,27 @@ according to the currently active language in <code>TranslateService</code>.</p>
     <h3 id="index">Index</h3>
     <table class="table table-sm table-bordered index-table">
         <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#title" >title</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#translate" >translate</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
 
                 <tr>
                     <td class="col-md-4">
@@ -176,66 +194,19 @@ according to the currently active language in <code>TranslateService</code>.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(translate: TranslateService, title: Title)</code>
+<code>constructor()</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/core/language/translate-title-strategy.service.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/language/translate-title-strategy.service.ts:22</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>Creates an instance of <code>TranslateTitleStrategy</code>.</p>
+                            <div class="io-description"><p>Creates an instance of TranslateTitleStrategy.</p>
 </div>
-                            <div>
-                                    <b>Parameters :</b>
-                                    <table class="params">
-                                        <thead>
-                                            <tr>
-                                                <td>Name</td>
-                                                    <td>Type</td>
-                                                <td>Optional</td>
-                                                    <td>Description</td>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                                <tr>
-                                                        <td>translate</td>
-                                                  
-                                                        <td>
-                                                                    <code>TranslateService</code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <p>The translation service used to fetch localized strings.</p>
-
-                                                        </td>
-                                                </tr>
-                                                <tr>
-                                                        <td>title</td>
-                                                  
-                                                        <td>
-                                                                    <code>Title</code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                        <td>
-                                                                <p>The Angular service used to set the document title.</p>
-
-                                                        </td>
-                                                </tr>
-                                        </tbody>
-                                    </table>
-                            </div>
                     </td>
                 </tr>
             </tbody>
@@ -269,21 +240,18 @@ according to the currently active language in <code>TranslateService</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="46"
-                                    class="link-to-prism">src/app/core/language/translate-title-strategy.service.ts:46</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/app/core/language/translate-title-strategy.service.ts:44</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Overrides the default title update behaviour to apply translation.</p>
-<p>extract the route data and obtain the <code>title</code> key.</p>
-<ul>
-<li>Uses <code>buildTitle(snapshot)</code> to read the route&#39;s <code>title</code> property.</li>
-<li>Translates the retrieved key instantly with <code>translate.instant()</code>.</li>
-<li>Updates the document title via <code>Title.setTitle()</code>.</li>
-</ul>
+                        <div class="io-description"><p>Updates the document title using the route title as a translation key.</p>
+<p>If <code>buildTitle(snapshot)</code> returns an empty or missing key, the document
+title remains unchanged. Otherwise, <code>translate.instant()</code> resolves the
+key synchronously and <code>Title.setTitle()</code> applies the result.</p>
 </div>
 
                             <div class="io-description">
@@ -311,8 +279,9 @@ according to the currently active language in <code>TranslateService</code>.</p>
 
 
                                             <td>
-                                                    <p>The current <a href="RouterStateSnapshot">RouterStateSnapshot</a>, used to
-extract the route data and obtain the <code>title</code> key.</p>
+                                                    <ul>
+<li>Router state used to resolve the title key.</li>
+</ul>
 
                                             </td>
                                         </tr>
@@ -331,55 +300,125 @@ extract the route data and obtain the <code>title</code> key.</p>
         </tbody>
     </table>
 </section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="title"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>title</b></span>
+                        <a href="#title"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Title)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/language/translate-title-strategy.service.ts:22</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Angular service used to set the document title.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="translate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>translate</b></span>
+                        <a href="#translate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(TranslateService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/core/language/translate-title-strategy.service.ts:19</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Service used to translate route title keys.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
 
     </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject } from &#x27;@angular/core&#x27;;
 import { TitleStrategy, RouterStateSnapshot } from &#x27;@angular/router&#x27;;
 import { TranslateService } from &#x27;@ngx-translate/core&#x27;;
 import { Title } from &#x27;@angular/platform-browser&#x27;;
 
 /**
- * A custom implementation of Angular&#x27;s {@link TitleStrategy} that integrates
- * with &#x60;@ngx-translate/core&#x60; to provide translated page titles.
+ * Extends Angular&#x27;s {@link TitleStrategy} to translate page titles
+ * with &#x60;@ngx-translate/core&#x60;.
  *
- * This strategy retrieves the &#x60;title&#x60; key defined in route data,
- * translates it instantly using the provided translation service,
- * and updates the browser&#x27;s document title accordingly.
- *
- * With this strategy, the document title will automatically be translated
- * according to the currently active language in &#x60;TranslateService&#x60;.
+ * Uses the active language when &#x60;updateTitle()&#x60; runs. Changing the
+ * language requires another call to refresh the document title.
  */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class TranslateTitleStrategy extends TitleStrategy {
 
+  /** Service used to translate route title keys. */
+  private readonly translate &#x3D; inject(TranslateService);
+
+  /** Angular service used to set the document title. */
+  private readonly title &#x3D; inject(Title);
+
   /**
-   * Creates an instance of &#x60;TranslateTitleStrategy&#x60;.
+   * Creates an instance of TranslateTitleStrategy.
    *
-   * @param translate The translation service used to fetch localized strings.
-   * @param title The Angular service used to set the document title.
+   * @param {TranslateService} translate - Service used to translate route title keys.
+   * @param {Title} title - Angular service used to set the document title.
    */
-  constructor(
-    private readonly translate: TranslateService,
-    private readonly title: Title
-  ) {
-    super();
+  constructor() {
+    super(); // Initialize the parent TitleStrategy class
   }
 
   /**
-   * Overrides the default title update behaviour to apply translation.
+   * Updates the document title using the route title as a translation key.
    *
-   * @param snapshot The current {@link RouterStateSnapshot}, used to
-   * extract the route data and obtain the &#x60;title&#x60; key.
+   * @param {RouterStateSnapshot} snapshot - Router state used to resolve the title key.
    *
    * @remarks
-   * - Uses &#x60;buildTitle(snapshot)&#x60; to read the route&#x27;s &#x60;title&#x60; property.
-   * - Translates the retrieved key instantly with &#x60;translate.instant()&#x60;.
-   * - Updates the document title via &#x60;Title.setTitle()&#x60;.
+   * If &#x60;buildTitle(snapshot)&#x60; returns an empty or missing key, the document
+   * title remains unchanged. Otherwise, &#x60;translate.instant()&#x60; resolves the
+   * key synchronously and &#x60;Title.setTitle()&#x60; applies the result.
    */
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const titleKey &#x3D; this.buildTitle(snapshot); // Get &#x60;title&#x60; from route data

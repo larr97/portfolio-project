@@ -69,6 +69,12 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/DownloadResumeButton.html" data-type="entity-link" >DownloadResumeButton</a>
                             </li>
                             <li class="link">
+                                <a href="components/Footer.html" data-type="entity-link" >Footer</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/Header.html" data-type="entity-link" >Header</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/Home.html" data-type="entity-link" >Home</a>
                             </li>
                             <li class="link">
