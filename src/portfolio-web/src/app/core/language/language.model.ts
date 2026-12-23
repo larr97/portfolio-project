@@ -1,6 +1,4 @@
 /**
- * Entity Object: "Language" (model domain)
- *
  * Represents a language supported by the application.
  *
  * @export
@@ -39,10 +37,10 @@ export class Language {
   /**
    * Creates an instance of Language.
    *
-   * @param {number} id Unique identifier.
-   * @param {string} name Name of the language.
-   * @param {string} code Language code.
-   * @param {string} flag Flag symbol.
+   * @param {number} id - Unique identifier for the language.
+   * @param {string} name - Display name of the language.
+   * @param {string} code - Language code (e.g., `en` or `es`).
+   * @param {string} flag - Flag emoji or symbol representing the language.
    */
   constructor(id: number, name: string, code: string, flag: string) {
     this.id = id;

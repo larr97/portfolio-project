@@ -1,16 +1,16 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { TranslatePipe } from "@ngx-translate/core";
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ProjectCard } from '../../shared/components/project-card/project-card';
 import { Project } from '../../core/projects/project.model';
 import { ProjectsService } from '../../core/projects/projects.service';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { SectionTitle } from '../../shared/components/section-title/section-title';
 
-/** 
- * Displays the projects gallery. 
- * 
- * Retrieves the available projects from the ProjectsService and renders 
- * each project using the ProjectCard component. 
+/**
+ * Displays the paginated projects gallery.
+ *
+ * Retrieves projects from {@link ProjectsService} and displays each
+ * project on the current page using {@link ProjectCard}.
  */
 @Component({
   selector: 'app-projects',
@@ -27,6 +27,12 @@ import { SectionTitle } from '../../shared/components/section-title/section-titl
 export class Projects {
 
   /**
+   * Service used to retrieve the available projects.
+   * @private
+   * @type {ProjectsService}
+   */  private readonly projectsService = inject(ProjectsService);
+
+  /**
    * Current page index.
    */
   public pageIndex = 0;
@@ -38,10 +44,8 @@ export class Projects {
 
   /**
    * Creates an instance of the Projects component.
-   *
-   * @param router Angular Router used for navigation to project details.
    */
-  constructor(private projectsService: ProjectsService) {}
+  constructor() {}
 
   /**
    * Gets the full list of available projects from the service.
@@ -67,7 +71,9 @@ export class Projects {
   /**
    * Handles paginator page changes.
    *
-   * @param event Paginator page event.
+   * Updates the current page index and page size.
+   *
+   * @param {PageEvent} event - Paginator event containing the new page index and page size.
    */
   public onPageChange(event: PageEvent): void {
     this.pageIndex = event.pageIndex;

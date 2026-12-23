@@ -1,12 +1,7 @@
 import { Component, input } from '@angular/core';
 
 /**
- * Component that provides a reusable UI for displaying section headings.
- *
  * Displays a section title using consistent styling throughout the application.
- *
- * @export
- * @component
  */
 @Component({
   selector: 'app-section-title',
@@ -16,10 +11,11 @@ import { Component, input } from '@angular/core';
 })
 export class SectionTitle {
   /**
-   * Text displayed as the section heading.
+   * Required input signal holding the section heading text.
+   *
+   * Updates when the parent component changes the bound title.
    *
    * @type {InputSignal<string>}
-   * @required
    */
   title = input.required<string>();
 }

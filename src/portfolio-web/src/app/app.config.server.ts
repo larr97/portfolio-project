@@ -6,16 +6,11 @@ import { serverRoutes } from './app.routes.server';
 /**
  * Server-specific Angular application configuration.
  *
- * This configuration enables **server-side rendering (SSR)** and
- * registers route handling defined in `serverRoutes`.
+ * Enables server-side rendering (SSR) and registers the rendering
+ * rules defined in {@link serverRoutes} through {@link withRoutes}.
  *
- * @remarks
- * - Uses {@link provideServerRendering} to set up Angular's SSR infrastructure.
- * - Wraps {@link serverRoutes} with {@link withRoutes} to define
- *   how server routes are handled (e.g. prerendering or dynamic rendering).
- *
- * This configuration is merged with the base `appConfig` to create
- * a unified application configuration that supports both client and server.
+ * @type {ApplicationConfig}
+ * @see {@link provideServerRendering}
  */
 const serverConfig: ApplicationConfig = {
   providers: [
@@ -25,14 +20,11 @@ const serverConfig: ApplicationConfig = {
 };
 
 /**
- * The final merged Angular application configuration.
+ * Application configuration used to bootstrap Angular on the server.
  *
- * Combines the base browser configuration (`appConfig`) with
- * the server-specific configuration (`serverConfig`), producing
- * a complete setup for an Angular Universal application.
+ * Combines the shared providers from {@link appConfig} with the
+ * server-side rendering providers from {@link serverConfig}.
  *
  * @see {@link mergeApplicationConfig}
- * @see {@link appConfig}
- * @see {@link serverConfig}
  */
 export const config = mergeApplicationConfig(appConfig, serverConfig);

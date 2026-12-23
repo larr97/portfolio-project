@@ -1,15 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Resume } from './resume.model';
 import { LanguageService } from '../language/language.service';
 
 /**
- * Control Object: "Resumes Control" (model domain)
- *
- * Service for handling multilingual resume file access and downloads.
- * 
- * This service provides logic to manage multiple versions of a resume
- * in different languages. It integrates with the LanguageService to 
- * serve the resume matching the user's current language.
+ * Selects a resume using the active language from {@link LanguageService}
+ * and requests a PDF download in the browser.
  *
  * @export
  * @class ResumeService
@@ -18,6 +13,13 @@ import { LanguageService } from '../language/language.service';
   providedIn: 'root'
 })
 export class ResumeService {
+
+  /**
+   * Service used to retrieve the active language.
+   * @private
+   * @type {LanguageService}
+   */
+  private readonly languageService = inject(LanguageService);
 
   /**
    * Array of available resumes, each associated with a language code.
@@ -31,33 +33,30 @@ export class ResumeService {
   ];
 
   /**
-   * The resume currently selected based on the user's language preference.
-   * 
+   * Resume selected at initialization or at the most recent download request.
+   *
    * @private
    * @type {Resume}
    */
   private currentResume: Resume;
 
   /**
-   * Constructs the ResumeService.
-   * 
-   * Initializes the current resume based on the language code provided by
-   * the LanguageService. Falls back to the first resume if no match is found.
-   * 
-   * @param {LanguageService} languageService Service that provides the current language code.
+   * Creates an instance of ResumeService.
+   *
+   * Selects the resume for the active language or falls back to the
+   * first available resume if no language code matches.
    */
-  constructor(private languageService: LanguageService) { 
+  constructor() { 
     const lang = this.languageService.getCurrentLanguage().getCode(); // get current language
     this.currentResume = this.resumes.find(resume => resume.getLanguageCode() === lang) || this.resumes[0];
   }
 
   /**
-   * Downloads the resume PDF corresponding to the user's current language.
-   * 
-   * This method re-checks the user's current language, selects the matching
-   * resume, and triggers a download using a temporary anchor element.
-   * 
-   * @returns {void}
+   * Requests a PDF download for the currently active language.
+   *
+   * Checks the language again on each request and falls back to the
+   * first available resume if no language code matches. Clicks a temporary
+   * anchor using the selected resume's file path and suggested filename.
    */
   downloadResume(): void {
     const lang = this.languageService.getCurrentLanguage().getCode(); // get current language

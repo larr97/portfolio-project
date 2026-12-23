@@ -1,0 +1,7 @@
+button[mat-icon-button] {
+  color: var(--mat-sys-on-surface);
+
+  &:hover {
+    background-color: var(--mat-sys-on-surface-container);
+  }
+}

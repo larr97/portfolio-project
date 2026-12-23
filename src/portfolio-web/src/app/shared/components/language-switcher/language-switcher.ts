@@ -1,4 +1,4 @@
-import { Component, computed, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { LanguageService } from '../../../core/language/language.service';
 import { Language } from '../../../core/language/language.model';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,13 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatGridListModule } from '@angular/material/grid-list';
 
 /**
- * Component that provides a UI for switching the application's language.
- * 
  * Displays the current language and allows the user to select a different one
- * from the list of available languages.
- *
- * @export
- * @component
+ * from the languages provided by {@link LanguageService}.
  */
 @Component({
   selector: 'app-language-switcher',
@@ -24,20 +19,30 @@ import { MatGridListModule } from '@angular/material/grid-list';
 })
 export class LanguageSwitcher {
 
+  /** Service used to retrieve and change languages. */
+  private readonly languageService = inject(LanguageService);
+
   /**
-   * Label showing the name of the currently selected language.
-   * Automatically updates when the language changes.
+   * Input signal that controls whether the language icon is displayed.
+   * Defaults to `true`.
+   *
+   * @type {InputSignal<boolean>}
+   */
+  public icon = input<boolean>(true);
+
+  /**
+   * Read-only signal that derives the selected language's name from
+   * `currentLanguageSignal` in {@link LanguageService}.
+   *
    * @protected
    * @type {Signal<string>}
    */
   protected label = computed(() => this.languageService.currentLanguageSignal().getName());
 
   /**
-   * Creates an instance of LanguageSwitcher.
-   *
-   * @param {LanguageService} languageService - Service to manage languages.
-   */
-  constructor(private languageService: LanguageService) {
+   * Creates an instance of the LanguageSwitcher component.
+    */
+  constructor() {
   }
   
   /**
@@ -59,11 +64,9 @@ export class LanguageSwitcher {
   }
 
   /**
-   * Handler invoked when a language is selected from the UI.
-   * Updates the language in the service and updates the label.
+   * Passes the selected language to {@link LanguageService}.
    *
-   * @param {Language} lang The selected language.
-   * @returns {void}
+   * @param {Language} lang - The language selected by the user.
    */
   public setLanguage(lang: Language): void {
     this.languageService.changeLanguage(lang);

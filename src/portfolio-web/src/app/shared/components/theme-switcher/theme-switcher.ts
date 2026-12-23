@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { Theme } from '../../../core/theming/theme.model';
 import { ThemeService } from '../../../core/theming/theme.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,13 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Component that provides a UI for switching the application's themes.
- * 
  * Displays the current theme and allows the user to select a different one
- * from the list of available themes.
- *
- * @export
- * @component
+ * from the themes provided by {@link ThemeService}.
  */
 @Component({
   selector: 'app-theme-switcher',
@@ -24,21 +19,34 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class ThemeSwitcher {
 
+  /** Service used to retrieve and change themes. */
+  private readonly themeService = inject(ThemeService);
+
   /**
-   * Label used to display the currently active theme.
+   * Input signal that controls which theme icon is displayed.
+   *
+   * Defaults to `true` for the fixed icon. When set to `false`, the
+   * switcher displays the active theme's icon.
+   *
+   * @type {InputSignal<boolean>}
+   */
+  public icon = input<boolean>(true);
+
+  /**
+   * Icon name retrieved from the active theme during initialization
+   * and updated by `setTheme()`.
+   *
    * @protected
    * @type {string}
    */
   protected label: string;
 
   /**
-   * Constructs the theme switcher component.
-   * 
-   * Initializes the display label using the currently active theme.
-   * 
-   * @param {ThemeService} themeService - Service that manages theme state and switching logic.
+   * Creates an instance of the ThemeSwitcher component.
+   *
+   * Initializes `label` with the active theme's icon name.
    */
-  constructor(private themeService: ThemeService) {
+  constructor() {
     this.label = this.themeService.getCurrentTheme().getIcon();
   }
 
@@ -61,10 +69,9 @@ export class ThemeSwitcher {
   }
 
   /**
-   * Applies the selected theme and updates the label to reflect the new active theme.
-   * 
-   * @param {Theme} theme The selected theme.
-   * @returns {void}
+   * Applies the selected theme and updates `label` with its icon name.
+   *
+   * @param {Theme} theme - The theme selected by the user.
    */
   public setTheme(theme: Theme): void {
     this.themeService.changeTheme(theme);

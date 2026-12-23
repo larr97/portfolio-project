@@ -1,8 +1,8 @@
 /**
- * Entity Object: "Theme" (model domain)
- * 
- * Represents a theme option used in the application.
- * It encapsulates metadata such as ID, display name, code, and icon used for theming and UI representation.
+ * Represents a theme supported by the application.
+ *
+ * @export
+ * @class Theme
  */
 export class Theme {
 
@@ -35,12 +35,12 @@ export class Theme {
   private icon: string;
 
   /**
-   * Constructs a new Theme instance.
+   * Creates an instance of Theme.
    *
-   * @param id Unique numeric ID for the theme.
-   * @param name Display name of the theme.
-   * @param code Internal code used to identify the theme.
-   * @param icon Icon representing the theme (Material icon name or emoji).
+   * @param {number} id - Unique numeric ID for the theme.
+   * @param {string} name - Display name of the theme.
+   * @param {string} code - Internal code used to identify the theme.
+   * @param {string} icon - Icon representing the theme (Material icon name or emoji).
    */
   constructor(id: number, name: string, code: string, icon: string) {
     this.id = id;
@@ -51,7 +51,8 @@ export class Theme {
 
   /**
    * Gets the unique ID of the theme.
-   * @returns The theme's ID.
+   *
+   * @returns {number} The theme's ID.
    */
   public getId(): number {
     return this.id;
@@ -59,7 +60,8 @@ export class Theme {
 
   /**
    * Gets the display name of the theme.
-   * @returns The theme's name.
+   *
+   * @returns {string} The theme's name.
    */
   public getName(): string {
     return this.name;
@@ -67,7 +69,8 @@ export class Theme {
 
   /**
    * Gets the code identifier of the theme.
-   * @returns The theme's code.
+   *
+   * @returns {string} The theme's code.
    */
   public getCode(): string {
     return this.code;
@@ -75,7 +78,8 @@ export class Theme {
 
   /**
    * Gets the icon associated with the theme.
-   * @returns The theme's icon.
+   *
+   * @returns {string} The theme's icon.
    */
   public getIcon(): string {
     return this.icon;

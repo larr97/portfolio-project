@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Project } from '../../../core/projects/project.model';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -9,14 +9,10 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { TechChip } from '../tech-chip/tech-chip';
 
 /**
- * Component to display a single project as a card.
+ * Displays a project's title, summary, technologies, and media in a card.
  *
- * Shows project information such as title, summary, technologies, and media.
- * Supports layout reversal and provides actions to navigate to project detail
- * or open the project URL externally.
- *
- * @export
- * @class ProjectCard
+ * Supports a reversed layout and lets users navigate to the project
+ * detail page or open the project's external URL.
  */
 @Component({
   selector: 'app-project-card',
@@ -26,45 +22,40 @@ import { TechChip } from '../tech-chip/tech-chip';
   styleUrl: './project-card.scss'
 })
 export class ProjectCard {
+
+  /** Angular router used to navigate to project details. */
+  private readonly router = inject(Router);
   
   /**
-   * The project to display in this card.
-   * This input is required.
-   * 
-   * @type {Project}
+   * Required signal input containing the project displayed in the card.
    */
-  @Input({ required: true }) public project!: Project;
+  public readonly project = input.required<Project>();
 
   /**
-   * Whether to reverse the layout of the card (e.g., image on left/right).
-   * Optional; defaults to false.
-   * 
-   * @type {boolean}
-   */
-  @Input() reverseLayout = false;
-
-  /**
-   * Creates an instance of ProjectCard.
+   * Reverses the card layout when set to `true`.
    *
-   * @param {Router} router Angular Router for navigation.
+   * @default false
    */
-  constructor(private router: Router) {}
+  public readonly reverseLayout = input(false);
 
   /**
-   * Navigates to the detail page of a specific project within the app.
+   * Creates an instance of the ProjectCard component.
+   */
+  constructor() {}
+
+  /**
+   * Navigates to the project detail page at `/projects/:slug`.
    *
-   * @param {string} slug - The unique identifier (slug) of the project to display.
-   * @returns {void}
+   * @param {string} slug - The URL slug of the project to display.
    */
   public navigateToProjectDetail(slug: string): void {
     this.router.navigate(['/projects', slug]);
   }
 
   /**
-   * Opens the given project URL in a new browser tab.
+   * Requests a new browser tab or window for the project URL using `noopener`.
    *
    * @param {string} url - The external URL of the project to open.
-   * @returns {void}
    */
   public openProjectUrl(url: string): void {
     window.open(url, '_blank', 'noopener');

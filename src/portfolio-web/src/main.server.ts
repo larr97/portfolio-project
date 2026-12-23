@@ -1,30 +1,23 @@
-import { provideZoneChangeDetection } from "@angular/core";
+import { provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication, BootstrapContext } from '@angular/platform-browser';
 import { App } from './app/app';
 import { config } from './app/app.config.server';
 
 /**
- * Bootstraps the Angular application in a **server environment**.
+ * Bootstraps the Angular application on the server.
  *
- * This function initializes the root `App` component using the
- * server-specific application configuration (`app.config.server`),
- * which includes server-side rendering (SSR) providers and settings.
+ * Registers Zone.js change detection before the providers in `config`
+ * and passes the supplied context to {@link bootstrapApplication}.
  *
- * @remarks
- * This file serves as the **entry point for Angular Universal**,
- * enabling server-side rendering with `@angular/ssr`.
+ * @param {BootstrapContext} context - Bootstrap context containing the server platform.
+ * @returns {Promise<ApplicationRef>} Resolves to the application reference for
+ * the bootstrapped {@link App} or rejects if initialization fails.
  *
- * @returns A promise that resolves when the Angular application has been bootstrapped.
- *
- * @see {@link bootstrapApplication} — Used to start a standalone Angular app.
- * @see {@link config} — Server configuration merged from app and SSR settings.
+ * @see {@link config} - Server application configuration.
  */
 const bootstrap = (context: BootstrapContext) => bootstrapApplication(App, {...config, providers: [provideZoneChangeDetection(), ...config.providers]}, context);
 
 /**
- * Default export for the Angular server bootstrap function.
- *
- * This export is required by Angular Universal’s server runtime
- * to start the application when handling incoming requests.
+ * Exposes the bootstrap function as the default entry point for server-side rendering.
  */
 export default bootstrap;

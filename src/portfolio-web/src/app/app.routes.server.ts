@@ -1,18 +1,14 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 /**
- * Defines server-side rendering (SSR) routes for the Angular application.
- *
- * This configuration specifies how each route should be rendered
- * by the Angular server, allowing you to choose between:
- * - `RenderMode.Prerender` — generates static HTML at build time.
- * - `RenderMode.Server` — renders HTML dynamically at runtime.
+ * Configures build-time prerendering for the portfolio application.
  *
  * @remarks
- * In this project, all routes (`'**'`) are configured to use
- * **prerendering**, which means the application will generate
- * static pages for all paths during the build process.
+ * The wildcard rule applies to all routes. For parameterized routes,
+ * Angular needs concrete parameter values at build time to generate
+ * the corresponding HTML pages.
  *
+ * @type {ServerRoute[]}
  * @see {@link ServerRoute} for available route configuration options.
  * @see {@link RenderMode} for supported rendering modes.
  */

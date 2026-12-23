@@ -1,31 +1,21 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Header } from './shared/layout/header/header';
 import { RouterOutlet } from '@angular/router';
-import { LanguageSwitcher } from './shared/components/language-switcher/language-switcher';
-import { MatButtonModule } from '@angular/material/button';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { ThemeSwitcher } from './shared/components/theme-switcher/theme-switcher';
-import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { Footer } from './shared/layout/footer/footer';
 
 /**
- * The root component of the application.
+ * Serves as the root component of the portfolio application.
  *
- * Acts as the main container including routing and other application features.
- * 
- * @export
- * @component
+ * Makes the shared {@link Header} and {@link Footer} available to the
+ * template alongside Angular's {@link RouterOutlet} for routed content.
  */
 @Component({
   selector: 'app-root',
   imports: [
+    Header,
     RouterOutlet,
-    MatButtonModule,
-    MatToolbarModule,
-    LanguageSwitcher,
-    ThemeSwitcher,
-    RouterLink,
-    TranslatePipe
-],
+    Footer
+  ],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss'

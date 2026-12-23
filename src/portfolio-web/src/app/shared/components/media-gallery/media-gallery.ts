@@ -1,13 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 
 /**
- * Component that provides a reusable UI for displaying image galleries.
- *
- * Uses the Bootstrap Carousel to display project images with navigation controls,
+ * Displays project images in a Bootstrap carousel with navigation controls,
  * indicators, and slide transitions.
- *
- * @export
- * @component
  */
 @Component({
   selector: 'app-media-gallery',
@@ -19,16 +14,26 @@ export class MediaGallery {
   /**
    * Array of image paths to be displayed in the carousel.
    *
-   * @type {string[]}
+   * @default []
    */
-  @Input() media: string[] = [];
+  public readonly media = input<readonly string[]>([]);
 
   /**
-   * Unique identifier assigned to the Bootstrap Carousel.
-   * Used to associate the carousel with its navigation controls and indicators.
+   * Identifier that links the carousel to its navigation controls and indicators.
    *
-   * @type {string}
+   * Assign a distinct ID to each gallery when several appear on the same page.
+   *
    * @default 'carouselMedia'
    */
-  @Input() carouselId = 'carouselMedia';
+  public readonly carouselId = input('carouselMedia');
+
+  /**
+   * CSS selector used by Bootstrap controls and indicators
+   * to target the carousel.
+   *
+   * Derived from the current carousel ID.
+   */
+  protected readonly carouselTarget = computed(
+    () => `#${this.carouselId()}`
+  );
 }

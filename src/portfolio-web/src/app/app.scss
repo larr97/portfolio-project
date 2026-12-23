@@ -4,11 +4,6 @@
   height: 100%;
 }
 
-/* Optional: create space between items in the future */
-.spacer {
-  flex: 1;
-}
-
 // This is the container for the route outlet. Carefull with the code here cuz it might affect the layout of the entire app. 
 // For example, if you set text-align: center here, it will affect all the text in the app.
 // Remove eventually the .app-main class in app.scss
@@ -22,16 +17,7 @@
   color: var(--mat-sys-on-surface);
 }
 
-.divider {
-  border-left: 1px solid rgba(0,0,0,0.2);
-  height: 24px;
-  margin: 0 12px;
-}
-
-.app-toolbar{
-  display: flex;
-  padding: 1rem 5rem;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.00);
+app-header {
+  position: relative;
+  z-index: 1000;
 }

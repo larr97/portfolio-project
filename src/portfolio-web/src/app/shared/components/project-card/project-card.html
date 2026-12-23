@@ -1,32 +1,34 @@
 <div class="container project-card-container">
 
-  <div class="row row-reverse" [class.reverse]="reverseLayout">
+  <div class="row row-reverse" [class.reverse]="reverseLayout()">
 
-    <div class="col-12 col-lg-6 image-column">
-      <div class="image" >
-        <img 
-          [src]="project.getMediaCover()"
-          [alt]="project.getName() | translate"
-          class="img-fluid"
-          (click)="navigateToProjectDetail(project.getSlug())"
-        >
+    @if (project().getMediaCover(); as cover) {
+      <div class="col-12 col-lg-6 image-column">
+        <div class="image">
+          <img 
+            [src]="cover"
+            [alt]="project().getName() | translate"
+            class="img-fluid"
+            (click)="navigateToProjectDetail(project().getSlug())"
+          >
+        </div>
       </div>
-    </div>
+    }
 
-    <div class="col-12 col-lg-6 description-column">
-      <p class="project-name">{{ project.getName() | translate }}</p>
+    <div class="col-12 description-column" [class.col-lg-6]="!!project().getMediaCover()">
+      <p class="project-name">{{ project().getName() | translate }}</p>
       <div class="project-description">
-        <p class="project-summary">{{ project.getSummary() | translate }}</p>
-        <button mat-button (click)="navigateToProjectDetail(project.getSlug())">{{ 'shared.project-card.learn-more' | translate }}</button>
+        <p class="project-summary">{{ project().getSummary() | translate }}</p>
+        <button mat-button (click)="navigateToProjectDetail(project().getSlug())">{{ 'shared.project-card.learn-more' | translate }}</button>
       </div>
       <div class="project-technologies">
-        @for (tech of project.getTechnologies(); track tech) {
+        @for (tech of project().getTechnologies(); track tech) {
           <app-tech-chip [technology]="tech"/>
         }
       </div>
       <div class="actions">
-        @if(project.getProjectUrl()) {
-          <button matIconButton class="link-icon" (click)="openProjectUrl(project.getProjectUrl()!)">
+        @if(project().getProjectUrl(); as url) {
+          <button matIconButton class="link-icon" (click)="openProjectUrl(url)">
             <mat-icon>open_in_new</mat-icon>
           </button>
         } 

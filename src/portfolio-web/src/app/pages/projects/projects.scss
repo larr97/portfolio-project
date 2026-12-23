@@ -84,7 +84,6 @@
 
             position: sticky;
             top: 1rem; /* Sticks to the very top of the screen/container once reached */
-            z-index: 10; /* Prevents subsequent content from sliding over it */
 
             .paginator-control {
                 @include mat.paginator-overrides((

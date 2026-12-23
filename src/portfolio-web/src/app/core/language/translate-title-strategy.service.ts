@@ -1,47 +1,45 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { TitleStrategy, RouterStateSnapshot } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Title } from '@angular/platform-browser';
 
 /**
- * A custom implementation of Angular's {@link TitleStrategy} that integrates
- * with `@ngx-translate/core` to provide translated page titles.
+ * Extends Angular's {@link TitleStrategy} to translate page titles
+ * with `@ngx-translate/core`.
  *
- * This strategy retrieves the `title` key defined in route data,
- * translates it instantly using the provided translation service,
- * and updates the browser's document title accordingly.
- *
- * With this strategy, the document title will automatically be translated
- * according to the currently active language in `TranslateService`.
+ * Uses the active language when `updateTitle()` runs. Changing the
+ * language requires another call to refresh the document title.
  */
 @Injectable({
   providedIn: 'root'
 })
 export class TranslateTitleStrategy extends TitleStrategy {
 
+  /** Service used to translate route title keys. */
+  private readonly translate = inject(TranslateService);
+
+  /** Angular service used to set the document title. */
+  private readonly title = inject(Title);
+
   /**
-   * Creates an instance of `TranslateTitleStrategy`.
+   * Creates an instance of TranslateTitleStrategy.
    *
-   * @param translate The translation service used to fetch localized strings.
-   * @param title The Angular service used to set the document title.
+   * @param {TranslateService} translate - Service used to translate route title keys.
+   * @param {Title} title - Angular service used to set the document title.
    */
-  constructor(
-    private readonly translate: TranslateService,
-    private readonly title: Title
-  ) {
-    super();
+  constructor() {
+    super(); // Initialize the parent TitleStrategy class
   }
 
   /**
-   * Overrides the default title update behaviour to apply translation.
+   * Updates the document title using the route title as a translation key.
    *
-   * @param snapshot The current {@link RouterStateSnapshot}, used to
-   * extract the route data and obtain the `title` key.
+   * @param {RouterStateSnapshot} snapshot - Router state used to resolve the title key.
    *
    * @remarks
-   * - Uses `buildTitle(snapshot)` to read the route's `title` property.
-   * - Translates the retrieved key instantly with `translate.instant()`.
-   * - Updates the document title via `Title.setTitle()`.
+   * If `buildTitle(snapshot)` returns an empty or missing key, the document
+   * title remains unchanged. Otherwise, `translate.instant()` resolves the
+   * key synchronously and `Title.setTitle()` applies the result.
    */
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const titleKey = this.buildTitle(snapshot); // Get `title` from route data

@@ -3,6 +3,15 @@ import { Home } from './pages/home/home';
 import { Projects } from './pages/projects/projects';
 import { projectDetailGuard } from './core/projects/project-detail-guard';
 
+/**
+ * Defines the routes for the portfolio application.
+ *
+ * Loads Home and Projects eagerly and the remaining pages lazily.
+ * Uses translation keys for page titles where specified and redirects
+ * unmatched URLs to Home.
+ *
+ * @type {Routes}
+ */
 export const routes: Routes = [
   
   // Home (Eager)
@@ -14,7 +23,7 @@ export const routes: Routes = [
   { 
     path: 'projects/:slug', 
     loadComponent: () => import('./pages/projects/project-detail/project-detail').then(m => m.ProjectDetail),
-    // no title here; will inherit parent route title
+    title: 'route.projects',
     canActivate: [projectDetailGuard]
   },
 
@@ -26,8 +35,8 @@ export const routes: Routes = [
   },
   { 
     path: 'blog/post', 
-    loadComponent: () => import('./pages/blog/blog-post/blog-post').then(m => m.BlogPost)
-    // no title here; will inherit parent route title
+    loadComponent: () => import('./pages/blog/blog-post/blog-post').then(m => m.BlogPost),
+    title: 'route.blog' 
   },
 
   // Docs (Lazy, not needed at startup)

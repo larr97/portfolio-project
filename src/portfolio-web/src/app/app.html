@@ -1,19 +1,7 @@
-<mat-toolbar class="app-toolbar">
-
-  <span class="spacer"></span>
-  
-  <button mat-button routerLink="">{{ 'route.home' | translate }}</button>
-  <button mat-button routerLink="/projects">{{ 'route.projects' | translate }}</button>
-  <button mat-button routerLink="/blog">{{ 'route.blog' | translate }}</button>
-  <button mat-button routerLink="/docs">{{ 'route.docs' | translate }}</button>
-
-  <span class="divider"></span>
-
-  <app-language-switcher></app-language-switcher>
-  <app-theme-switcher></app-theme-switcher>
-
-</mat-toolbar>
+<app-header></app-header>
 
 <main class="app-main">
   <router-outlet />
 </main>
+
+<app-footer></app-footer>

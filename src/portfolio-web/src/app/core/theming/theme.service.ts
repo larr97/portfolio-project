@@ -1,15 +1,12 @@
-import { Injectable, Inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { Theme } from './theme.model';
 import { DOCUMENT } from '@angular/common';
 
 /**
- * Control Object: "Themes Control" (model domain)
- * 
- * Service to manage application theme
+ * Manages the available themes and the active theme for the application.
  *
- * This service handles:
- * - Managing the list of available themes.
- * - Persisting the user's theme choice in localStorage.
+ * Updates the theme class on the document body and stores the selected
+ * theme code in `localStorage` when available.
  *
  * @export
  * @class ThemeService
@@ -20,14 +17,16 @@ import { DOCUMENT } from '@angular/common';
 export class ThemeService {
 
   /**
-   * The attribute of the Control Object "Themes Control" (model domain),
-   * which holds a list of available themes as Entity Objects "Theme" (model domain).
-   *
-   * List of available themes for the application.
-   * 
+   * Document whose body receives the theme class.
+   * @private
+   * @type {Document}
+   */
+  private readonly document = inject(DOCUMENT);
+
+  /**
+   * List of available {@link Theme} entities.
    * @private
    * @type {Theme[]}
-   * 
    */
   private themes: Theme[] = [
     new Theme(1, 'Light', 'light', 'flare'),
@@ -37,26 +36,29 @@ export class ThemeService {
   ];
 
   /**
-   * The currently active theme as a Theme object.
+   * Writable signal holding the selected theme.
+   *
+   * Initializes with the first configured theme (`light`).
+   * The `changeTheme()` method updates the signal after applying the body class.
    *
    * @private
-   * @type {Theme}
+   * @type {WritableSignal<Theme>}
    */
-  private currentTheme = this.themes[0];
+  private currentTheme = signal<Theme>(this.themes[0]);
 
   /**
-   * Initializes the `ThemeService`.
-   * 
-   * Loads the saved theme from localStorage if available and applies it
-   * by delegating to `changeTheme()`.
+   * Creates an instance of ThemeService.
    *
-   * @param document Injected reference to the DOM `document` object.
+   * Restores the saved theme from `localStorage` when available. If the
+   * code is missing, empty, or unknown, applies the first configured theme.
    */
-  constructor(@Inject(DOCUMENT) private document: Document) {
+  constructor() {
 
-    let storedTheme = this.currentTheme.getCode();
+    let storedTheme = this.currentTheme().getCode();
+
     if (typeof window !== 'undefined' && window.localStorage) {
-      storedTheme = localStorage.getItem('theme') || this.currentTheme.getCode();
+      storedTheme = localStorage.getItem('theme') 
+      ?? this.themes[0].getCode();
     }
 
     this.changeTheme(this.getThemeByCode(storedTheme));
@@ -68,50 +70,48 @@ export class ThemeService {
    * @returns {Theme} The currently selected `Theme` object.
    */
   public getCurrentTheme(): Theme {
-    return this.currentTheme;
+    return this.currentTheme();
   } 
 
   /**
    * Gets the list of all available themes.
    * 
-   * @returns {Theme[]} A list of all available themes configured in the application.
+   * @returns {Theme[]} The service's original theme array. Its first element
+   * serves as the default theme.
    */
   public getThemes(): Theme[] {
     return this.themes;
   }
 
   /**
-   * Finds a theme by its unique string code.
-   * 
-   * @param {string} code The code of the theme to retrieve.
-   * @returns {Theme} The `Theme` matching the code.
-   * 
-   * @remarks
-   * Assumes a matching theme code is always available.
-   * If no match is found, this method will throw at runtime.
+   * Finds a theme by its code.
+   *
+   * @param {string} code - The theme code to look up.
+   * @returns {Theme} The matching theme or the first configured theme
+   * if no code matches.
    */
   public getThemeByCode(code: string): Theme {
-    return this.themes.find(theme => theme.getCode() === code)!;
+    return this.themes.find(theme => theme.getCode() === code) 
+    ?? this.themes[0];
   }
 
   /**
-   * Changes the active theme of the application.
-   * 
-   * Handles updating the DOM body class, internal state, and saving
-   * the selected theme to localStorage.
+   * Applies the selected theme to the document body and updates the active
+   * theme signal. Saves the theme code in `localStorage` when available.
    *
-   * @param {Theme} theme The new `Theme` to apply. An instance of the Entity Object "Theme" (model domain), mapped to the "theme.model" (source code domain).
-   * @returns {void}
+   * @param {Theme} theme - The theme to apply.
+   *
+   * @remarks
+   * Reapplies the body class even when the signal already holds the selected
+   * theme so the default class is applied during initialization.
    */
   public changeTheme(theme: Theme): void {
-    if (this.currentTheme === theme) return;
-
     // Remove old theme class and apply new one
-    this.document.body.classList.remove(this.currentTheme.getCode());
+    this.document.body.classList.remove(this.currentTheme().getCode());
     this.document.body.classList.add(theme.getCode());
 
     // Update current theme state
-    this.currentTheme = theme;
+    this.currentTheme.set(theme);
 
     // Persist to localStorage
     if (typeof window !== 'undefined' && window.localStorage) {

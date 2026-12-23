@@ -1,16 +1,13 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ResumeService } from '../../../core/resume/resume.service';
 import { MatButton } from '@angular/material/button';
-import { TranslatePipe } from "@ngx-translate/core";
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Component that provides a UI button for downloading the resume PDF.
- * 
- * When clicked, it downloads the version of the resume that matches the 
- * user's current language preference.
+ * Displays a button for downloading the resume PDF.
  *
- * @export
- * @component
+ * Delegates the selection and download of the resume for the active
+ * language to {@link ResumeService}.
  */
 @Component({
   selector: 'app-download-resume-button',
@@ -21,19 +18,19 @@ import { TranslatePipe } from "@ngx-translate/core";
 })
 export class DownloadResumeButton {
 
-  /**
-   * Creates an instance of DownloadResumeButton.
-   * 
-   * @param {ResumeService} resumeService Used internally to handle the resume download.
-   */
-  constructor(private resumeService: ResumeService) {}
+  /** Service that selects and downloads the resume. */
+  private readonly resumeService = inject(ResumeService);
 
   /**
-   * Initiates the download of the resume PDF.
-   * 
-   * @returns {void}
+   * Creates an instance of the DownloadResumeButton component.
+   */
+  constructor() {}
+
+  /**
+   * Requests a resume download through {@link ResumeService}.
    */
   public requestResume(): void {
     this.resumeService.downloadResume();
   }
+
 }

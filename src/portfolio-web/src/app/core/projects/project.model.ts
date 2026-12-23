@@ -1,6 +1,4 @@
 /**
- * Entity Object: "Project" (model domain)
- *
  * Represents a project in the portfolio application.
  *
  * @export
@@ -44,7 +42,7 @@ export class Project {
   private technologies: string[];
 
   /**
-  * URL to the live project or demo or repository.
+   * URL of the live project, demo, or repository, or `null` if unavailable.
    * @private
    * @type {string | null}
    */
@@ -58,7 +56,7 @@ export class Project {
   private slug: string;
 
   /**
-   * Media items (photos, videos, etc.) related to the project.
+   * Media URLs in display order, with the first URL used as the cover.
    * @private
    * @type {string[]}
    */
@@ -67,14 +65,14 @@ export class Project {
   /**
    * Creates an instance of Project.
    *
-   * @param {number} id Unique identifier.
-   * @param {string} name Name of the project.
-   * @param {string} description Description of the project.
-   * @param {string} summary Short description of the project.
-   * @param {string[]} technologies List of technologies used.
-   * @param {string} projectUrl URL to the live project or demo instance.
-   * @param {string} slug Slug for the project.
-   * @param {string[]} media Photos 
+   * @param {number} id - Unique identifier for the project.
+   * @param {string} name - Name of the project.
+   * @param {string} description - Full description of the project.
+   * @param {string} summary - Short description of the project.
+   * @param {string[]} technologies - Technologies used in the project.
+   * @param {string | null} projectUrl - URL of the live project, demo, or repository, or `null` if unavailable.
+   * @param {string} slug - URL-friendly identifier for the project.
+   * @param {string[]} media - Project media URLs, with the cover first.
    */
   constructor(
     id: number,
@@ -97,57 +95,68 @@ export class Project {
   }
 
   /**
-   * Get the unique identifier of the project.
-   * @returns {number} Project ID
+   * Gets the unique identifier of the project.
+   *
+   * @returns {number} The project ID.
    */
   public getId(): number { return this.id; }
 
   /**
-   * Get the name of the project.
-   * @returns {string} Project name
+   * Gets the name of the project.
+   *
+   * @returns {string} The project name.
    */
   public getName(): string { return this.name; }
 
   /**
-   * Get the full description of the project.
-   * @returns {string} Project description
+   * Gets the full description of the project.
+   *
+   * @returns {string} The project description.
    */
   public getDescription(): string { return this.description; }
 
   /**
-   * Get the short summary of the project.
-   * @returns {string} Project summary
+   * Gets the short description of the project.
+   *
+   * @returns {string} The project summary.
    */
   public getSummary(): string { return this.summary; }
 
   /**
-   * Get the list of technologies used in the project.
-   * @returns {string[]} Array of technology names
+   * Returns the technologies used in the project.
+   *
+   * @returns {string[]} The array of technology names.
    */
   public getTechnologies(): string[] { return this.technologies; }
 
   /**
-   * Get the URL to the live project, demo, or repository.
-   * @returns {string | null} Project URL or null if not available
+   * Gets the URL of the live project, demo, or repository.
+   *
+   * @returns {string | null} The project URL or `null` if unavailable.
    */
   public getProjectUrl(): string | null { return this.projectUrl; }
 
   /**
-   * Get the URL-friendly slug of the project.
-   * @returns {string} Project slug
+   * Gets the URL-friendly identifier of the project.
+   *
+   * @returns {string} The project slug.
    */
   public getSlug(): string { return this.slug; }
 
   /**
-   * Get all media assets associated with the project.
-   * @returns {string[]} Array of media URLs
+   * Returns the media associated with the project.
+   *
+   * @returns {string[]} The array of media URLs.
    */
   public getMedia(): string[] { return this.media; }
 
   /**
-   * Get the first media asset as the cover image for the project.
-   * @returns {string} URL of the cover media
+   * Gets the first media URL as the project cover.
+   *
+   * @returns {string | null} The cover URL or `null` if no media is available.
    */
-  public getMediaCover(): string { return this.media[0]; }
+  public getMediaCover(): string | null {
+    return this.media[0] ?? null;
+  }
 
 }

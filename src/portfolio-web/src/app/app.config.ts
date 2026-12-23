@@ -1,44 +1,36 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideHttpClient, withXhr } from "@angular/common/http";
-import { provideTranslateService, TranslateLoader } from "@ngx-translate/core";
+import { provideHttpClient, withXhr, HttpClient } from '@angular/common/http';
+import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { HttpClient } from '@angular/common/http';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { TranslateTitleStrategy } from './core/language/translate-title-strategy.service';
 
 /**
- * Factory function for creating a `TranslateHttpLoader` instance.
+ * Creates an HTTP loader for translation files under `./i18n/`.
  *
- * This loader retrieves translation files from the `/i18n` directory
- * at runtime, using standard HTTP requests.
- *
- * @param http The Angular `HttpClient` instance used to fetch translation files.
- * @returns A configured `TranslateHttpLoader` instance that loads
- * translation JSON files from the `./i18n/` folder.
+ * @param {HttpClient} http - Angular HTTP client used to fetch translations.
+ * @returns {TranslateHttpLoader} A loader configured to request `./i18n/<lang>.json`.
  */
 const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: HttpClient) =>
     new TranslateHttpLoader(http, './i18n/', '.json');
 
 /**
- * The main Angular application configuration for the **browser environment**.
+ * Configures the application providers for the portfolio.
  *
- * This configuration sets up essential Angular providers including:
- * - **Error Handling:** Global browser error listeners.
- * - **Change Detection:** Zone.js configuration for efficient event coalescing.
- * - **HTTP Client:** For API communication and translation loading.
- * - **Internationalization (i18n):** `@ngx-translate` integration with
- *   `TranslateHttpLoader` to load language files dynamically.
- * - **Routing:** Application routes defined in `app.routes`.
- * - **Dynamic Title Management:** `TranslateTitleStrategy` for translated page titles.
- * - **Hydration Support:** Enables reusing server-rendered DOM with event replay
- *   for SSR (Server-Side Rendering) compatibility.
+ * Registers global browser error listeners, enables Zone.js event
+ * coalescing and configures HTTP requests to use XMLHttpRequest.
+ * Uses {@link httpLoaderFactory} to load translations and
+ * {@link TranslateTitleStrategy} to translate route titles.
  *
- * @see {@link ApplicationConfig} — Angular’s top-level app configuration interface.
- * @see {@link provideTranslateService} — Provides translation support.
- * @see {@link TranslateTitleStrategy} — Handles translated page titles.
- * @see {@link provideClientHydration} — Enables client-side hydration after SSR.
+ * @remarks
+ * Client hydration reuses server-rendered content with event replay
+ * enabled and incremental hydration disabled.
+ *
+ * @type {ApplicationConfig}
+ * @see {@link provideTranslateService} - Provides translation support.
+ * @see {@link provideClientHydration} - Enables client-side hydration after SSR.
  */
 export const appConfig: ApplicationConfig = {
   providers: [

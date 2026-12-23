@@ -1,12 +1,7 @@
 import { Component, input } from '@angular/core';
 
 /**
- * Component that provides a reusable UI for displaying technology labels.
- *
- * Displays project technologies using a consistent chip style throughout the application.
- *
- * @export
- * @component
+ * Displays a project's technology name in a reusable chip.
  */
 @Component({
   selector: 'app-tech-chip',
@@ -16,10 +11,10 @@ import { Component, input } from '@angular/core';
 })
 export class TechChip {
   /**
-   * Name of the technology displayed inside the chip.
+   * Required input signal holding the technology name supplied by the
+   * parent component. The chip reflects changes to the bound value.
    *
    * @type {InputSignal<string>}
-   * @required
    */
   technology = input.required<string>();
 }

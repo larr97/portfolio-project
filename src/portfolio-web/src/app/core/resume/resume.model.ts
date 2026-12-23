@@ -1,10 +1,6 @@
 /**
- * Entity Object: "Resume" (model domain)
- * 
- * This class models the properties of a resume, including its ID, name,
- * language code, and file path. It provides public getters to access
- * this information.
- * 
+ * Represents a language-specific version of the resume available for download.
+ *
  * @export
  * @class Resume
  */
@@ -43,12 +39,12 @@ export class Resume {
   private filePath: string;
 
   /**
-   * Creates a new Resume instance.
-   * 
-   * @param {number} id Unique identifier for the resume.
-   * @param {string} name Human-readable name for the resume.
-   * @param {string} languageCode Language code of the resume (ISO format).
-   * @param {string} filePath Path to the PDF file for download.
+   * Creates an instance of Resume.
+   *
+   * @param {number} id - Unique identifier for the resume.
+   * @param {string} name - Display name of the resume.
+   * @param {string} languageCode - Language code of the resume (e.g., `en` or `es`).
+   * @param {string} filePath - Path to the resume PDF for download.
    */
   constructor(id: number, name: string, languageCode: string, filePath: string) {
     this.id = id;

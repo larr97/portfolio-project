@@ -3,24 +3,24 @@ import { inject } from '@angular/core';
 import { ProjectsService } from './projects.service';
 
 /**
- * Guard function to protect the Project Detail route.
+ * Controls navigation to the Project Detail route (`/projects/:slug`).
  *
- * Checks if the project slug in the route exists in the list of available projects.
- * If the slug is valid, navigation is allowed. Otherwise, the user is redirected
- * to the Projects page.
+ * Checks the `slug` route parameter against the project slugs returned
+ * by {@link ProjectsService}.
  *
- * @param {ActivatedRouteSnapshot} route - The activated route snapshot containing route parameters.
- * @returns {boolean | UrlTree} Returns `true` if the project exists, allowing navigation.
- *                              Otherwise, returns a UrlTree to redirect to the Projects page.
+ * @param {ActivatedRouteSnapshot} route - Route snapshot containing the requested slug.
+ * @returns {boolean | UrlTree} Returns `true` if the slug matches an available project.
+ * If the slug is missing, empty, or unknown, returns a {@link UrlTree} that
+ * redirects to `/projects`.
  */
 export const projectDetailGuard: CanActivateFn = ( route: ActivatedRouteSnapshot ): boolean | UrlTree => {
   const projectsService = inject(ProjectsService);
   const router = inject(Router);
 
-  const projectName = route.paramMap.get('slug');
-  const projects = projectsService.getProjectsSlugs();
+  const projectSlug = route.paramMap.get('slug');
+  const projectsSlugs = projectsService.getProjectsSlugs();
 
-  if (projectName && projects.includes(projectName)) {
+  if (projectSlug && projectsSlugs.includes(projectSlug)) {
     return true; // allow navigation
   }
 

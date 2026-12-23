@@ -1,7 +1,9 @@
 <!-- This corresponds the Boundary Object: "Language Button" (model domain) -->
 <!-- Language Menu Trigger -->
 <button matButton [matMenuTriggerFor]="menu">
-  <mat-icon aria-hidden="false" aria-label="language icon" fontIcon="language"></mat-icon>
+  @if (icon()) {
+    <mat-icon aria-hidden="true" fontIcon="translate"></mat-icon>
+  }
   {{ label() }}
 </button>
 <!-- Menu -->
@@ -9,13 +11,13 @@
   @for (lang of getLanguagesList(); track lang.getId()) {
     <button mat-menu-item
       (click)="setLanguage(lang)"
-      [disabled]="getActiveLanguage() === lang" >
+      [disabled]="getActiveLanguage() === lang">
       <mat-grid-list cols="4">
         <mat-grid-tile [colspan]="1" [rowspan]="1" class="flag">{{ lang.getFlag() }}</mat-grid-tile>
         <mat-grid-tile [colspan]="3" [rowspan]="1">{{ lang.getName() }}</mat-grid-tile>
       </mat-grid-list>
     </button>
   } @empty {
-    <button mat-menu-item disabled>No languages available</button>
+  <button mat-menu-item disabled>No languages available</button>
   }
 </mat-menu>

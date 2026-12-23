@@ -1,3 +1,11 @@
 .flag {
   font: var(--mat-sys-title-large);
 }
+
+button[matButton] {
+  color: var(--mat-sys-on-surface);
+
+  &:hover {
+    background-color: var(--mat-sys-on-surface-container);
+  }
+}
