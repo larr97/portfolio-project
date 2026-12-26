@@ -17,7 +17,7 @@ describe('TechChip', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC24: should create', () => {
     expect(component).toBeTruthy();
   });
 });

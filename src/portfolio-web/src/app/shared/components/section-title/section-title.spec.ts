@@ -17,7 +17,7 @@ describe('SectionTitle', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC23: should create', () => {
     expect(component).toBeTruthy();
   });
 });

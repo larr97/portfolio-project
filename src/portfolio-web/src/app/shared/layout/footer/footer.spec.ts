@@ -17,7 +17,7 @@ describe('Footer', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC26: should create', () => {
     expect(component).toBeTruthy();
   });
 });

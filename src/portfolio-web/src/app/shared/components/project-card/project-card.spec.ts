@@ -17,7 +17,7 @@ describe('ProjectCard', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC22: should create', () => {
     expect(component).toBeTruthy();
   });
 });

@@ -10,7 +10,7 @@ describe('ThemeService', () => {
     service = TestBed.inject(ThemeService);
   });
 
-  it('should be created', () => {
+  it('TC12: should be created', () => {
     expect(service).toBeTruthy();
   });
 });

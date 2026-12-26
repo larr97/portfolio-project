@@ -17,7 +17,7 @@ describe('Docs', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC15: should create', () => {
     expect(component).toBeTruthy();
   });
 });

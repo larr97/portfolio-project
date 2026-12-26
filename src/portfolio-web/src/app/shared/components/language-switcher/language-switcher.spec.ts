@@ -17,7 +17,7 @@ describe('LanguageSwitcher', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC20: should create', () => {
     expect(component).toBeTruthy();
   });
 });

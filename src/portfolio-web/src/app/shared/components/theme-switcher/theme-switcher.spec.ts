@@ -17,7 +17,7 @@ describe('ThemeSwitcher', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC25: should create', () => {
     expect(component).toBeTruthy();
   });
 });

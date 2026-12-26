@@ -1,6 +1,6 @@
 ## System Design Document (SDD) for Software Engineer Portfolio
-Version: 2.7  
-Date: 2026-09-23  
+Version: 2.8  
+Date: 2026-12-26  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -12,29 +12,29 @@ The purpose of the system is to provide a personal portfolio website for a softw
 #### 1.2 Design Goals
 
 **Performance Criteria**
-1. **Response Time**: Pages must load within 3 seconds over standard broadband.
-2. **Throughput**: Efficient asset optimization to ensure multiple media-heavy pages can be browsed seamlessly.
-3. **Memory Usage**: Optimized images and resources to minimize bandwidth and memory usage for better responsiveness.
+1. **DG1 Response Time**: Pages must load within 3 seconds over standard broadband.
+2. **DG2 Throughput**: Efficient asset optimization to ensure multiple media-heavy pages can be browsed seamlessly.
+3. **DG3 Memory Usage**: Optimized images and resources to minimize bandwidth and memory usage for better responsiveness.
 
 **Dependability Criteria**
-1. **Availability**: Maintain 99% uptime or higher on a monthly basis.
-2. **Robustness**: Implement error handling to prevent broken links or malfunctioning features.
-3. **Security**: Ensure secure access to downloadable assets and SSL compliance for safe user interaction.
+1. **DG4 Availability**: Maintain 99% uptime or higher on a monthly basis.
+2. **DG5 Robustness**: Implement error handling to prevent broken links or malfunctioning features.
+3. **DG6 Security**: Ensure secure access to downloadable assets and SSL compliance for safe user interaction.
 
 **Cost Criteria**
-1. **Development Cost**: Keep costs low by using open-source and widely supported technologies (Angular).
-2. **Deployment Cost**: Host the portfolio on an affordable, reliable platform (e.g., Namecheap) with backup and SSL support.
-3. **Maintenance Cost**: Modular and static site design minimizes ongoing maintenance and update costs.
+1. **DG7 Development Cost**: Keep costs low by using open-source and widely supported technologies (Angular).
+2. **DG8 Deployment Cost**: Host the portfolio on an affordable, reliable platform (e.g., Namecheap) with backup and SSL support.
+3. **DG9 Maintenance Cost**: Modular and static site design minimizes ongoing maintenance and update costs.
 
 **Maintenance Criteria**
-1. **Extensibility**: Design modular components for easy content and feature updates.
-2. **Portability**: Ensure compatibility across major browsers (Chrome, Firefox, Safari, Edge) and device types.
-3. **Traceability of Requirements**: Maintain a clean repository with version control (Git) to link changes back to specific requirements.
+1. **DG10 Extensibility**: Design modular components for easy content and feature updates.
+2. **DG11 Portability**: Ensure compatibility across major browsers (Chrome, Firefox, Safari, Edge) and device types.
+3. **DG12 Traceability of Requirements**: Maintain a clean repository with version control (Git) to link changes back to specific requirements.
 
 **End User Criteria**
-1. **Usability**: Follow Material Design principles and ensure intuitive navigation even for non-technical users.
-2. **Utility**: Fully responsive design across devices (desktop, tablet, mobile) for consistent user experience.
-3. **Accessibility**: Adhere to WCAG 2.1 AA standards for inclusive access (screen readers, high-contrast mode, keyboard navigation).
+1. **DG13 Usability**: Follow Material Design principles and ensure intuitive navigation even for non-technical users.
+2. **DG14 Utility**: Fully responsive design across devices (desktop, tablet, mobile) for consistent user experience.
+3. **DG15 Accessibility**: Adhere to WCAG 2.1 AA standards for inclusive access (screen readers, high-contrast mode, keyboard navigation).
 
 #### 1.3 Definitions, Acronyms, and Abbreviations
 

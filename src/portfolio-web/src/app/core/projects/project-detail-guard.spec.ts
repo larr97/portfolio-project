@@ -11,7 +11,7 @@ describe('projectDetailGuard', () => {
     TestBed.configureTestingModule({});
   });
 
-  it('should be created', () => {
+  it('TC6: should be created', () => {
     expect(executeGuard).toBeTruthy();
   });
 });

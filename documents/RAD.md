@@ -1,6 +1,6 @@
 ## Requirements Analysis Document (RAD) for Software Engineer Portfolio
-Version: 3.11  
-Date: 2026-12-23  
+Version: 3.12  
+Date: 2026-12-26  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -100,85 +100,85 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 - **Home Page**:
 
-  - Display personal information, including name, background, and professional summary.
-  - Provide an overview of education, certifications, and work experience.
-  - Showcase a summary list of projects with links to detailed pages.
-  - Include links to GitHub, LinkedIn, and Figma.
-  - Implement a button to download the developer resume.
+  - **F1** Display personal information, including name, background, and professional summary.
+  - **F2** Provide an overview of education, certifications, and work experience.
+  - **F3** Showcase a summary list of projects with links to detailed pages.
+  - **F4** Include links to GitHub, LinkedIn, and Figma.
+  - **F5** Implement a button to download the developer resume.
 
 - **Projects Pages**:
 
-  - Display detailed information about each project, including objectives, technologies used, and outcomes.
-  - Include images, videos, or interactive elements demonstrating project features.
+  - **F6** Display detailed information about each project, including objectives, technologies used, and outcomes.
+  - **F7** Include images, videos, or interactive elements demonstrating project features.
 
 - **Blog**:
 
-  - Allow the developer to post articles about their career journey and technical insights.
+  - **F8** Allow the developer to post articles about their career journey and technical insights.
 
 - **Process Documentation**:
 
-  - Detail the steps taken during the portfolio development process.
-  - Include visual elements, such as diagrams or screenshots, to illustrate the process.
+  - **F9** Detail the steps taken during the portfolio development process.
+  - **F10** Include visual elements, such as diagrams or screenshots, to illustrate the process.
 
 - **Navigation**:
 
-  - Provide a consistent and intuitive navigation menu across all pages.
-  - Enable seamless transitions between sections and pages.
-  - Include a button to switch the page language between English and Spanish.
-  - Implement a button to change between light and dark mode.
+  - **F11** Provide a consistent and intuitive navigation menu across all pages.
+  - **F12** Enable seamless transitions between sections and pages.
+  - **F13** Include a button to switch the page language between English and Spanish.
+  - **F14** Implement a button to change between light and dark mode.
 
 #### 3.3 Nonfunctional Requirements
 
 ##### 3.3.1 Usability
 
-- The portfolio must accommodate users with varying levels of technical expertise, ensuring even novice users can navigate intuitively.
-- The User Interface should follow established UI/UX guidelines familiar to most users, such as Material Design principles and it must be responsive to ensure optimal usability across desktop, tablet, and mobile device.
-- The portfolio must maintain a consistent visual style across all pages and sections.
-- Adhere to WCAG 2.1 AA compliance, including support for screen readers, keyboard navigation, and high-contrast modes.
-- A formal documentation is not required as the portfolio will feature highly intuitive navigation.
+- **NF1** The portfolio must accommodate users with varying levels of technical expertise, ensuring even novice users can navigate intuitively.
+- **NF2** The User Interface should follow established UI/UX guidelines familiar to most users, such as Material Design principles and it must be responsive to ensure optimal usability across desktop, tablet, and mobile device.
+- **NF3** The portfolio must maintain a consistent visual style across all pages and sections.
+- **NF4** Adhere to WCAG 2.1 AA compliance, including support for screen readers, keyboard navigation, and high-contrast modes.
+- **NF5** A formal documentation is not required as the portfolio will feature highly intuitive navigation.
 
 ##### 3.3.2 Reliability
 
-- The portfolio must ensure consistent availability, with a downtime of no more than 1% monthly.
-- Error handling mechanisms should be in place to prevent broken links or malfunctioning features.
+- **NF6** The portfolio must ensure consistent availability, with a downtime of no more than 1% monthly.
+- **NF7** Error handling mechanisms should be in place to prevent broken links or malfunctioning features.
 
 ##### 3.3.3 Performance
 
-- The portfolio should load within 3 seconds on standard broadband connections.
-- Media-heavy pages (e.g., project pages) must use optimized assets to reduce load time.
-- Implement best SEO Optimization practices to improve search engine rankings and visibility.
+- **NF8** The portfolio should load within 3 seconds on standard broadband connections.
+- **NF9** Media-heavy pages (e.g., project pages) must use optimized assets to reduce load time.
+- **NF10** Implement best SEO Optimization practices to improve search engine rankings and visibility.
 
 ##### 3.3.4 Supportability
 
-- The system must be modular, allowing for easy updates to content or features.
-- Source code and documentation must be maintained for troubleshooting and future enhancements.
+- **NF11** The system must be modular, allowing for easy updates to content or features.
+- **NF12** Source code and documentation must be maintained for troubleshooting and future enhancements.
 
 ##### 3.3.5 Implementation
 
-- The portfolio will use widely supported technologies, such as HTML, CSS, JavaScript, TypeScript, Angular, and Angular Material.
-- Ensure the solution is compatible with common browsers (Chrome, Firefox, Safari, Edge) and devices (desktop, tablet, mobile).
-- Hosting will be done on a reliable platform like Namecheap or similar reliable platforms with automated backups and SSL support.
+- **NF13** The portfolio will use widely supported technologies, such as HTML, CSS, JavaScript, TypeScript, Angular, and Angular Material.
+- **NF14** Ensure the solution is compatible with common browsers (Chrome, Firefox, Safari, Edge) and devices (desktop, tablet, mobile).
+- **NF15** Hosting will be done on a reliable platform like Namecheap or similar reliable platforms with automated backups and SSL support.
 
 ##### 3.3.6 Interface
 
-- No integration with external systems is required for the portfolio.
-- Allow users to download a stored resume file via a dedicated button. Ensure the file is stored securely and accessible at all times.
+- **NF16** No integration with external systems is required for the portfolio.
+- **NF17** Allow users to download a stored resume file via a dedicated button. Ensure the file is stored securely and accessible at all times.
 
 ##### 3.3.7 Operation 
 
-- The running portfolio will be managed by the website owner or a designated administrator with technical expertise.
-- Use monitoring tools (e.g., uptime monitors, analytics) to track performance, availability, and potential issues.
-- A recovery plan must be in place for unforeseen events.
-- The chosen hosting platform (e.g., Namecheap) must provide support for operational troubleshooting and infrastructure maintenance.
+- **NF18** The running portfolio will be managed by the website owner or a designated administrator with technical expertise.
+- **NF19** Use monitoring tools (e.g., uptime monitors, analytics) to track performance, availability, and potential issues.
+- **NF20** A recovery plan must be in place for unforeseen events.
+- **NF21** The chosen hosting platform (e.g., Namecheap) must provide support for operational troubleshooting and infrastructure maintenance.
 
 ##### 3.3.8 Packaging
 
-- The portfolio will be deployed as a static web application, ensuring compatibility with various hosting platforms.
-- Source code will be packaged and maintained in a version-controlled repository.
+- **NF22** The portfolio will be deployed as a static web application, ensuring compatibility with various hosting platforms.
+- **NF23** Source code will be packaged and maintained in a version-controlled repository.
 
 ##### 3.3.9 Legal
 
-- All content, including images and blog posts, must comply with copyright laws and use proper attribution when necessary.
+- **NF24** All content, including images and blog posts, must comply with copyright laws and use proper attribution when necessary.
 
 #### 3.4 System Models
 
@@ -186,7 +186,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ##### 3.4.1 Scenarios
 
-| **Scenario Name**                 | **employerBrowsesPortfolio**                                                                                                        |
+| **Scenario Name**                 | **SC1 — employerBrowsesPortfolio**                                                                                                        |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actor Instances** | recruiter\:Visitor                                                                                                                  |
 | **Flow of Events**                | 1. A recruiter visits the Home Page of the portfolio to read personal information and a summary of qualifications.                  |
@@ -195,7 +195,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Scenario Name**                 | **peerDeveloperExploresBlog**                                                                                                      |
+| **Scenario Name**                 | **SC2 — peerDeveloperExploresBlog**                                                                                                      |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actor Instances** | peerDeveloper\:Visitor                                                                                                             |
 | **Flow of Events**                | 1. A peerDeveloper visits the Blog section of the portfolio to browse articles about development practices and career experiences. |
@@ -204,7 +204,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Scenario Name**                 | **developerUpdatesPortfolio**                                                               |
+| **Scenario Name**                 | **SC3 — developerUpdatesPortfolio**                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------------- |
 | **Participating Actor Instances** | developer\:Developer                                                                        |
 | **Flow of Events**                | 1. The Developer logs into the system to update project information or add a new blog post. |
@@ -213,7 +213,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Scenario Name**                 | **visitorChangesLanguage**                                                                                         |
+| **Scenario Name**                 | **SC4 — visitorChangesLanguage**                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Participating Actor Instances** | visitor\:Visitor                                                                                                   |
 | **Flow of Events**                | 1. A visitor lands on the portfolio and notices the default language is not their preferred choice.                |
@@ -223,7 +223,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Scenario Name**                 | **visitorDownloadsResume**                                                                                           |
+| **Scenario Name**                 | **SC5 — visitorDownloadsResume**                                                                                           |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- | 
 | **Participating Actor Instances** | visitor\:Visitor                                                                                                     |
 | **Flow of Events**                | 1. A visitor visits the Home Page of the portfolio and notices the "Download Resume" button prominently displayed.   |
@@ -232,7 +232,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Scenario Name**                 | **visitorChangesTheme**                                                                                          |
+| **Scenario Name**                 | **SC6 — visitorChangesTheme**                                                                                          |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Participating Actor Instances** | visitor\:Visitor                                                                                                 |
 | **Flow of Events**                | 1. A visitor lands on the portfolio and notices the default theme is set to light mode.                          |
@@ -245,7 +245,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ![Diagram](UseCases.svg)
 
-| **Use Case Name**                 | **Visitor Browses Portfolio**                                                                                          |
+| **Use Case Name**                 | **UC1 — Visitor Browses Portfolio**                                                                                          |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actors**          | Visitor                                                                                                                |
 | **Flow of Events**                | 1. A visitor visits the Home Page to view personal information and a summary of qualifications.                        |
@@ -257,7 +257,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Use Case Name**                 | **Visitor Navigates Among Pages**                                                                                      |
+| **Use Case Name**                 | **UC2 — Visitor Navigates Among Pages**                                                                                      |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actors**          | Visitor                                                                                                                |
 | **Flow of Events**                | 1. A visitor uses the navigation menu or page links to move between sections like Home, Projects, Blog, or Contact.    |
@@ -269,7 +269,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Use Case Name**                 | **Visitor Changes the Language**                                                                                       |
+| **Use Case Name**                 | **UC3 — Visitor Changes the Language**                                                                                       |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actors**          | Visitor                                                                                                                |
 | **Flow of Events**                | 1. The visitor clicks on the language toggle button in the navigation bar.                                             |
@@ -281,7 +281,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Use Case Name**                 | **Visitor Changes the Theme**                                                                                          |
+| **Use Case Name**                 | **UC4 — Visitor Changes the Theme**                                                                                          |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actors**          | Visitor                                                                                                                |
 | **Flow of Events**                | 1. The visitor clicks on the "Change Theme" button/icon in the navigation bar or footer.                               |
@@ -293,7 +293,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Use Case Name**                 | **Visitor Downloads Resume**                                                                                          |
+| **Use Case Name**                 | **UC5 — Visitor Downloads Resume**                                                                                          |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | **Participating Actors**          | Visitor                                                                                                               |
 | **Flow of Events**                | 1. The visitor clicks on the "Download Resume" button on the Home Page.                                               |
@@ -305,7 +305,7 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 ---
 
-| **Use Case Name**                 | **Developer Updates Portfolio**                                                                                                |
+| **Use Case Name**                 | **UC6 — Developer Updates Portfolio**                                                                                                |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | **Participating Actors**          | Developer                                                                                                                      |
 | **Flow of Events**                | 1. The developer logs in to update project information or add a new blog post.                                                 |

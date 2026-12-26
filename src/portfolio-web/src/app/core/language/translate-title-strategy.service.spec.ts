@@ -10,7 +10,7 @@ describe('TranslateTitleStrategy', () => {
     service = TestBed.inject(TranslateTitleStrategy);
   });
 
-  it('should be created', () => {
+  it('TC5: should be created', () => {
     expect(service).toBeTruthy();
   });
 });

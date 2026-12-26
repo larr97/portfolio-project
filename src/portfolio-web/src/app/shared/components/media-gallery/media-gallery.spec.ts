@@ -17,7 +17,7 @@ describe('MediaGallery', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC21: should create', () => {
     expect(component).toBeTruthy();
   });
 });

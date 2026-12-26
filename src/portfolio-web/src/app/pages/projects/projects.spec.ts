@@ -17,7 +17,7 @@ describe('Projects', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC18: should create', () => {
     expect(component).toBeTruthy();
   });
 });

@@ -17,7 +17,7 @@ describe('Blog', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('TC14: should create', () => {
     expect(component).toBeTruthy();
   });
 });
