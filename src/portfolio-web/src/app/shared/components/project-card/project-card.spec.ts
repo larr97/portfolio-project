@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 
+import { Project } from '../../../core/projects/project.model';
 import { ProjectCard } from './project-card';
 
 describe('ProjectCard', () => {
@@ -8,11 +11,25 @@ describe('ProjectCard', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProjectCard]
+      imports: [ProjectCard],
+      providers: [provideRouter([]), provideTranslateService()]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(ProjectCard);
+    fixture.componentRef.setInput(
+      'project',
+      new Project(
+        1,
+        'Test project',
+        'Full description',
+        'Short summary',
+        ['Angular'],
+        null,
+        'test-project',
+        []
+      )
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

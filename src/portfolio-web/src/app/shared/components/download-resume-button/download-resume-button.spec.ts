@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { DownloadResumeButton } from './download-resume-button';
 
@@ -8,7 +10,8 @@ describe('DownloadResumeButton', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DownloadResumeButton]
+      imports: [DownloadResumeButton],
+      providers: [provideRouter([]), provideTranslateService()]
     })
     .compileComponents();
 

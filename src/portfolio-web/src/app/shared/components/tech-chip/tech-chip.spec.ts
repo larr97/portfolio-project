@@ -13,6 +13,7 @@ describe('TechChip', () => {
     .compileComponents();
 
     fixture = TestBed.createComponent(TechChip);
+    fixture.componentRef.setInput('technology', 'Angular');
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

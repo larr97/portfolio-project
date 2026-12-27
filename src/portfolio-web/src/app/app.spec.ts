@@ -1,10 +1,31 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { provideRouter, Router } from '@angular/router';
+import { TranslateLoader, provideTranslateService } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
 import { App } from './app';
+import { routes } from './app.routes';
+
+const createTranslateLoader = (http: HttpClient): TranslateHttpLoader =>
+  new TranslateHttpLoader(http, './i18n/', '.json');
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [
+        provideHttpClient(),
+        provideRouter(routes),
+        provideTranslateService({
+          defaultLanguage: 'en',
+          loader: {
+            provide: TranslateLoader,
+            useFactory: createTranslateLoader,
+            deps: [HttpClient]
+          }
+        })
+      ]
     }).compileComponents();
   });
 
@@ -14,10 +35,14 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('TC2: should render title', () => {
+  it('TC2: should render title', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio-web');
+    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe("Luis's Portfolio");
   });
 });

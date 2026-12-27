@@ -13,6 +13,7 @@ describe('SectionTitle', () => {
     .compileComponents();
 
     fixture = TestBed.createComponent(SectionTitle);
+    fixture.componentRef.setInput('title', 'Projects');
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

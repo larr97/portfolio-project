@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ThemeSwitcher } from './theme-switcher';
 
@@ -8,7 +9,8 @@ describe('ThemeSwitcher', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ThemeSwitcher]
+      imports: [ThemeSwitcher],
+      providers: [provideTranslateService()]
     })
     .compileComponents();
 
