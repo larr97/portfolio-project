@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
-import { Projects } from './pages/projects/projects';
 import { projectDetailGuard } from './core/projects/project-detail-guard';
 
 /**
  * Defines the routes for the portfolio application.
  *
- * Loads Home and Projects eagerly and the remaining pages lazily.
+ * Loads Home eagerly and the other page components lazily to prioritize
+ * the initial Home page payload.
  * Uses translation keys for page titles where specified and redirects
  * unmatched URLs to Home.
  *
@@ -17,8 +17,12 @@ export const routes: Routes = [
   // Home (Eager)
   { path: '', component: Home, title: 'route.home' },
 
-  // Projects (Eager, since it’s core to the app)
-  { path: 'projects', component: Projects, title: 'route.projects' },
+  // Projects (Lazy, loaded when the Projects route is visited)
+  {
+    path: 'projects',
+    loadComponent: () => import('./pages/projects/projects').then(m => m.Projects),
+    title: 'route.projects'
+  },
   // Project Detail (Lazy, loads only if a specific project is visited)
   { 
     path: 'projects/:slug', 
