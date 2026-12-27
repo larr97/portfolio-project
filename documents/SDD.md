@@ -1,6 +1,6 @@
 ## System Design Document (SDD) for Software Engineer Portfolio
-Version: 2.8  
-Date: 2026-12-26  
+Version: 2.9  
+Date: 2026-12-27  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -12,29 +12,29 @@ The purpose of the system is to provide a personal portfolio website for a softw
 #### 1.2 Design Goals
 
 **Performance Criteria**
-1. **DG1 Response Time**: Pages must load within 3 seconds over standard broadband.
-2. **DG2 Throughput**: Efficient asset optimization to ensure multiple media-heavy pages can be browsed seamlessly.
+1. **DG1 Response Time**: Pages must load within 3 seconds over standard broadband. (NF8)
+2. **DG2 Throughput**: Efficient asset optimization to ensure multiple media-heavy pages can be browsed seamlessly. (NF9)
 3. **DG3 Memory Usage**: Optimized images and resources to minimize bandwidth and memory usage for better responsiveness.
 
 **Dependability Criteria**
-1. **DG4 Availability**: Maintain 99% uptime or higher on a monthly basis.
-2. **DG5 Robustness**: Implement error handling to prevent broken links or malfunctioning features.
-3. **DG6 Security**: Ensure secure access to downloadable assets and SSL compliance for safe user interaction.
+1. **DG4 Availability**: Maintain 99% uptime or higher on a monthly basis. (NF6)
+2. **DG5 Robustness**: Implement error handling to prevent broken links or malfunctioning features. (NF7)
+3. **DG6 Security**: Ensure secure access to downloadable assets and SSL compliance for safe user interaction. (NF17)
 
 **Cost Criteria**
-1. **DG7 Development Cost**: Keep costs low by using open-source and widely supported technologies (Angular).
+1. **DG7 Development Cost**: Keep costs low by using open-source and widely supported technologies (Angular). (NF13)
 2. **DG8 Deployment Cost**: Host the portfolio on an affordable, reliable platform (e.g., Namecheap) with backup and SSL support.
 3. **DG9 Maintenance Cost**: Modular and static site design minimizes ongoing maintenance and update costs.
 
 **Maintenance Criteria**
-1. **DG10 Extensibility**: Design modular components for easy content and feature updates.
-2. **DG11 Portability**: Ensure compatibility across major browsers (Chrome, Firefox, Safari, Edge) and device types.
-3. **DG12 Traceability of Requirements**: Maintain a clean repository with version control (Git) to link changes back to specific requirements.
+1. **DG10 Extensibility**: Design modular components for easy content and feature updates. (NF11)
+2. **DG11 Portability**: Ensure compatibility across major browsers (Chrome, Firefox, Safari, Edge) and device types. (NF14)
+3. **DG12 Traceability of Requirements**: Maintain a clean repository with version control (Git) to link changes back to specific requirements. (NF23)
 
 **End User Criteria**
-1. **DG13 Usability**: Follow Material Design principles and ensure intuitive navigation even for non-technical users.
-2. **DG14 Utility**: Fully responsive design across devices (desktop, tablet, mobile) for consistent user experience.
-3. **DG15 Accessibility**: Adhere to WCAG 2.1 AA standards for inclusive access (screen readers, high-contrast mode, keyboard navigation).
+1. **DG13 Usability**: Follow Material Design principles and ensure intuitive navigation even for non-technical users. (NF1, NF2)
+2. **DG14 Utility**: Fully responsive design across devices (desktop, tablet, mobile) for consistent user experience. (NF2)
+3. **DG15 Accessibility**: Adhere to WCAG 2.1 AA standards for inclusive access (screen readers, high-contrast mode, keyboard navigation). (NF4)
 
 #### 1.3 Definitions, Acronyms, and Abbreviations
 
@@ -220,22 +220,22 @@ Although the system avoids most failure scenarios typical of dynamic systems, se
   This service retrieves a list of all project slugs, providing the unique, URL-friendly identifiers for each project. It is primarily used by the Project-Detail-Guard to validate that a requested project-detail route corresponds to an existing project, ensuring safe navigation and preventing access to invalid URLs.
 
 - **Routing Subsystem – RouterLink**  
-  This subsystem uses Angular’s built-in Router and the [`RouterLink`](https://angular.dev/api/router/RouterLink) directive to manage navigation within the application. [Routes](https://angular.dev/api/router/Route) are declared in `app.routes.ts`, and the RouterLink directive is applied directly in templates to enable smooth, declarative navigation between views. It automatically updates the URL, renders the corresponding component, and handles fallback scenarios (e.g., wildcards for invalid routes).
+  This subsystem uses Angular’s built-in Router and the [`RouterLink`](https://angular.dev/api/router/RouterLink) directive to manage navigation within the application. [Routes](https://angular.dev/api/router/Route) are declared in `app.routes.ts`, and the RouterLink directive is applied directly in templates to enable smooth, declarative navigation between views. It automatically updates the URL, renders the corresponding component, and handles fallback scenarios (e.g., wildcards for invalid routes). (F12)
 
 - **Routing Subsystem – routerState.snapshot**  
   This service accesses the current state of the Angular Router at a given moment. It provides a snapshot of active routes, parameters, and data, allowing other subsystems (e.g., language or title management) to synchronise content and behaviour with the current navigation state.
 
 - **Resume Subsystem – DownloadResume**  
-  This service enables users to download the author's resume in a selected format. It supports straightforward content delivery while handling potential download issues gracefully.
+  This service enables users to download the author's resume in a selected format. It supports straightforward content delivery while handling potential download issues gracefully. (F5)
 
 - **Theming Subsystem – ChangeTheme**  
-  This service handles user requests to switch between visual themes, such as light and dark mode. It updates the interface accordingly and ensures the selection persists across sessions using local storage mechanisms when available.
+  This service handles user requests to switch between visual themes, such as light and dark mode. It updates the interface accordingly and ensures the selection persists across sessions using local storage mechanisms when available. (F14)
 
 - **Language Subsystem – GetCurrentLanguage**  
   This service retrieves the currently active language setting used by the application. It ensures subsystems such as routing, title management, and content rendering always align with the user’s language preference, providing a consistent multilingual experience.
 
 - **Language Subsystem – ChangeLanguage**  
-  This service allows users to switch the interface language. It updates displayed text dynamically and maintains language preferences between visits, defaulting to a primary language if needed.
+  This service allows users to switch the interface language. It updates displayed text dynamically and maintains language preferences between visits, defaulting to a primary language if needed. (F13)
 
 ### 5. Glossary
 

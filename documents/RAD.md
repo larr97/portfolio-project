@@ -1,6 +1,6 @@
 ## Requirements Analysis Document (RAD) for Software Engineer Portfolio
-Version: 3.12  
-Date: 2026-12-26  
+Version: 3.13  
+Date: 2026-12-27  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -100,11 +100,11 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 - **Home Page**:
 
-  - **F1** Display personal information, including name, background, and professional summary.
+  - **F1** Display personal information, including name, background, and professional summary. (SC1, UC1)
   - **F2** Provide an overview of education, certifications, and work experience.
   - **F3** Showcase a summary list of projects with links to detailed pages.
   - **F4** Include links to GitHub, LinkedIn, and Figma.
-  - **F5** Implement a button to download the developer resume.
+  - **F5** Implement a button to download the developer resume. (SC5, UC5)
 
 - **Projects Pages**:
 
@@ -122,10 +122,10 @@ The proposed Software Engineer Portfolio will be a dynamic and interactive platf
 
 - **Navigation**:
 
-  - **F11** Provide a consistent and intuitive navigation menu across all pages.
-  - **F12** Enable seamless transitions between sections and pages.
-  - **F13** Include a button to switch the page language between English and Spanish.
-  - **F14** Implement a button to change between light and dark mode.
+  - **F11** Provide a consistent and intuitive navigation menu across all pages. (UC2)
+  - **F12** Enable seamless transitions between sections and pages. (UC2)
+  - **F13** Include a button to switch the page language between English and Spanish. (SC4, UC3)
+  - **F14** Implement a button to change between light and dark mode. (SC6, UC4)
 
 #### 3.3 Nonfunctional Requirements
 
