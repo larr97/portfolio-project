@@ -124,8 +124,8 @@ Use the `bruegge-dutoit-documentation` skill whenever reviewing or revising thes
 
 | Document | Path               | Version | Git commit                                 |
 | -------- | ------------------ | ------- | ------------------------------------------ |
-| RAD      | `documents/RAD.md` | 3.12    | `ccd3a93e826bba1ce1a861721d938ad5f6e64b9e` |
-| SDD      | `documents/SDD.md` | 2.8     | `ccd3a93e826bba1ce1a861721d938ad5f6e64b9e` |
+| RAD      | `documents/RAD.md` | 3.13    | `679b5a19e465635354e6bb6bb6bcb8cd42d2cd37` |
+| SDD      | `documents/SDD.md` | 2.9     | `679b5a19e465635354e6bb6bb6bcb8cd42d2cd37` |
 | ODD      | `documents/ODD.md` | 1.8     | `5cf7c67ebb9bfc2140cbdce83f0942efd0975405` |
 
 - Preserve each approved document's headings, numbering, levels, order, templates, scenarios, use-case flows, analysis models, and interface descriptions. Obtain explicit user approval before structural, methodological, requirement, or design changes.
