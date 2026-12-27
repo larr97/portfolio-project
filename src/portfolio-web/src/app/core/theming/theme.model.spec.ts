@@ -1,7 +1,7 @@
-import { ThemeModel } from './theme.model';
+import { Theme } from './theme.model';
 
-describe('ThemeModel', () => {
+describe('Theme', () => {
   it('TC11: should create an instance', () => {
-    expect(new ThemeModel()).toBeTruthy();
+    expect(new Theme(1, 'Light', 'light', 'light_mode')).toBeTruthy();
   });
 });

@@ -1,7 +1,7 @@
-import { LanguageModel } from './language.model';
+import { Language } from './language.model';
 
-describe('LanguageModel', () => {
+describe('Language', () => {
   it('TC3: should create an instance', () => {
-    expect(new LanguageModel()).toBeTruthy();
+    expect(new Language(1, 'English', 'en', '🇺🇸')).toBeTruthy();
   });
 });
