@@ -12,7 +12,9 @@ This repository contains a personal software engineering portfolio. The Angular 
 - `src/portfolio-web/src/app/shared/` contains reusable UI components and layout.
 - `src/portfolio-web/public/` contains static resources, including English and Spanish translations and resume files.
 
-Follow any nested `AGENTS.md` instructions that apply to the files being changed. Add subsystem-specific agent instructions only when they are needed. Consult the current source tree when documentation and implementation differ.
+- Follow any nested `AGENTS.md` instructions that apply to the files being changed.
+- Add subsystem-specific agent instructions only when they are needed.
+- Consult the current source tree when documentation and implementation differ.
 
 ## 2. Architecture and subsystem responsibilities
 
@@ -24,18 +26,19 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Use `src/portfolio-web/src/app/app.routes.ts` for application routes.
 - Keep component TypeScript, HTML templates, and SCSS styles together.
 
-Use `documents/SDD.md` and `documents/ODD.md` for intended system and object design. Distinguish those intended designs from the current implementation. Report conflicts among requirements, design documents, and source or configuration; do not choose which is authoritative by assumption.
+- Use `documents/SDD.md` and `documents/ODD.md` for intended system and object design. Distinguish those intended designs from the current implementation.
+- Report conflicts among requirements, design documents, and source or configuration; do not choose which is authoritative by assumption.
 
 ## 3. Angular and TypeScript coding conventions
 
+- Use the official `angular-developer` skill for Angular implementation, review, and framework-specific guidance.
 - Preserve the strict TypeScript and Angular template checks configured in `src/portfolio-web/tsconfig.json`.
 - Follow the existing standalone component approach and component file grouping: `.ts`, `.html`, and `.scss`.
 - Use kebab-case file and directory names, PascalCase class names, and camelCase methods and properties.
 - Use action-oriented method names, especially for event handlers.
 - Follow `src/portfolio-web/.editorconfig`: two-space indentation and single quotes in TypeScript.
 - Use SCSS for component styles, as configured in `src/portfolio-web/angular.json`.
-
-Do not introduce a different architecture, framework, or styling convention without approval.
+- Do not introduce a different architecture, framework, or styling convention without approval.
 
 ## 4. Internationalization, theming, responsiveness, and SSR compatibility
 
@@ -55,23 +58,28 @@ Treat these sources as distinct:
 - Source code and configuration show the current implementation.
 - `journal/` and `notes/` provide development history and supporting references.
 
-Review relevant sources before changing behavior or design. When they conflict, report the conflict and identify the affected sources. Do not silently revise requirements or design documents to match implementation, or implementation to match documentation.
+Before changing behavior or design:
+
+- Review relevant sources.
+- When they conflict, report the conflict and identify the affected sources.
+- Do not silently revise requirements or design documents to match implementation, or implementation to match documentation.
 
 ## 6. UML modeling conventions
 
-Use the `bruegge-dutoit-uml` skill whenever creating, reviewing, or revising UML artifacts.
-
-Keep conceptual analysis models focused on domain concepts and analysis relationships. Keep implementation-oriented models aligned with the source.
-
 UML-style artifacts are in `documents/`, including use-case, class, object-association, sequence, subsystem, and deployment diagrams. No repository-wide diagram authoring tool or source format is documented.
 
-Preserve existing diagram formats and editable sources. Obtain approval before introducing a new modeling tool or migrating existing diagrams.
+- Use the `bruegge-dutoit-uml` skill whenever creating, reviewing, or revising UML artifacts.
+- Keep conceptual analysis models focused on domain concepts and analysis relationships.
+- Keep implementation-oriented models aligned with the source.
+- Preserve existing diagram formats and editable sources.
+- Obtain approval before introducing a new modeling tool or migrating existing diagrams.
 
 ## 7. Source code documentation and Compodoc
 
-Document relevant classes, methods, and interfaces with JSDoc-style TypeScript comments, following the existing source and `documents/ODD.md`.
-
-Compodoc output is generated from source comments. Do not manually edit files under `documents/compodoc/`. From `src/portfolio-web/`, run `npm run compodoc` when generated documentation needs updating. This command writes to `../../documents/compodoc/`.
+- Use the `jsdoc` skill for creating, reviewing, and maintaining source code documentation.
+- Document relevant classes, methods, and interfaces with JSDoc-style TypeScript comments, following the existing source and `documents/ODD.md`.
+- Compodoc output is generated from source comments. Do not manually edit files under `documents/compodoc/`.
+- From `src/portfolio-web/`, run `npm run compodoc` when generated documentation needs updating. This command writes to `../../documents/compodoc/`.
 
 ## 8. Development, build, and testing commands
 
@@ -86,26 +94,22 @@ Run npm commands from `src/portfolio-web/`:
 Choose verification based on the change:
 
 - For an isolated source change, run the relevant targeted unit tests and a build. For example:
-  `npm test -- --include=src/app/core/language/language.service.spec.ts`
-  `npm run build`
+  - `npm test -- --include=src/app/core/language/language.service.spec.ts`
+  - `npm run build`
 - For broader application changes or changes affecting multiple test suites, run the full unit test suite and a build:
-  `npm test`
-  `npm run build`
+  - `npm test`
+  - `npm run build`
 - For documentation-only changes, run applicable documentation checks, such as checking affected links, paths, and diagrams. Regenerate Compodoc only when generated output needs updating.
 
-The project README mentions `ng e2e`, but no E2E framework or package script is configured. Do not treat E2E testing as available unless the repository is deliberately updated.
+- The project README mentions `ng e2e`, but no E2E framework or package script is configured. Do not treat E2E testing as available unless the repository is deliberately updated.
 
 ## 9. Git and version control conventions
 
-Use the `git-commit` skill whenever preparing, reviewing, validating, or creating Git commits or version tags.
-
-Obtain explicit approval before staging changes, creating commits, or creating tags. Obtain separate approval before pushing commits or tags.
-
-Use annotated document-version tags following `rad-v<version>`, `sdd-v<version>`, and `odd-v<version>`. Create approved version tags after committing the corresponding documents and before updating their approved baselines.
-
-Do not run destructive Git commands, modify Git history, or overwrite existing tags.
-
-Do not introduce or modify Git hooks, commit linting, or CI validation without explicit approval.
+- Use the `git-commit` skill whenever preparing, reviewing, validating, or creating Git commits or version tags.
+- Obtain explicit approval before staging changes, creating commits, or creating tags. Obtain separate approval before pushing commits or tags.
+- Use annotated document-version tags following `rad-v<version>`, `sdd-v<version>`, and `odd-v<version>`. Create approved version tags after committing the corresponding documents and before updating their approved baselines.
+- Do not run destructive Git commands, modify Git history, or overwrite existing tags.
+- Do not introduce or modify Git hooks, commit linting, or CI validation without explicit approval.
 
 ## 10. Agent workflow, restrictions, and approval requirements
 
@@ -120,7 +124,7 @@ Do not introduce or modify Git hooks, commit linting, or CI validation without e
 
 ## 11. RAD, SDD, and ODD structure and traceability
 
-Use the `bruegge-dutoit-documentation` skill whenever reviewing or revising these documents.
+- Use the `bruegge-dutoit-documentation` skill whenever reviewing or revising these documents.
 
 ### Approved document baselines
 
@@ -148,4 +152,5 @@ Use independent, stable artifact ID sequences:
 | Design goals               | `DG`   | DG1, DG2 |
 | Test cases                 | `TC`   | TC1, TC2 |
 
-Preserve existing IDs and never recycle or renumber them. Propose and obtain approval for any mapping onto existing unnumbered artifacts before applying IDs; check project history for retired IDs before assigning new ones.
+- Preserve existing IDs and never recycle or renumber them.
+- Propose and obtain approval for any mapping onto existing unnumbered artifacts before applying IDs; check project history for retired IDs before assigning new ones.
