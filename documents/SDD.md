@@ -1,5 +1,5 @@
 ## System Design Document (SDD) for Software Engineer Portfolio
-Version: 2.9  
+Version: 2.10  
 Date: 2026-12-27  
 Author: Luis Rodriguez
 
@@ -79,9 +79,9 @@ The development of this portfolio system will address these challenges by provid
 
 #### 3.1 Overview
 
-This portfolio website is a static, client-side web application designed to showcase professional information, software projects, technical writing, and downloadable resources. Its purpose is to provide visitors with a clear, well-organized view of the author's skills and background through an interactive and responsive interface.
+This portfolio website is a static web application designed to showcase professional information, software projects, technical writing, and downloadable resources. Its purpose is to provide visitors with a clear, well-organized view of the author's skills and background through an interactive and responsive interface.
 
-The system is modular, built from distinct subsystems that manage specific responsibilities, such as rendering user interface pages, handling theme and language preferences, enabling navigation, and offering downloadable content. These components are composed and coordinated through a client-side control flow, ensuring responsiveness and maintainability.
+The system is modular, built from distinct subsystems that manage specific responsibilities, such as rendering user interface pages, handling theme and language preferences, enabling navigation, and offering downloadable content. These components are composed and coordinated through a client-side control flow, ensuring responsiveness and maintainability. Angular prerenders configured routes during the production build; the build-time server bootstrap generates route-specific HTML but is not a production rendering service. In the browser, Angular hydrates the generated HTML and then executes the application for navigation and interactive behavior.
 
 Designed for deployment on a static hosting platform, the architecture avoids backend logic, focusing instead on efficient delivery of prebuilt assets and user-driven behavior. This simplicity reduces security risks, improves performance, and enables easy updates.
 
@@ -127,11 +127,11 @@ Outside the UI, there are four independent top-level subsystems: Resume, Theming
 
 ![Diagram](DeploymentDiagram.svg)
 
-The system follows a classic **client-server architecture** designed for web-based applications. It separates concerns between a **client node**, which handles user interaction and dynamic behavior, and a **server node**, which serves static resources needed by the client.
+The system follows a **client-server architecture** designed for web-based applications. It separates concerns between a **client node**, which handles user interaction and dynamic behavior, and a **static host**, which serves prebuilt resources needed by the client. During the production build, Angular uses its server bootstrap to prerender configured routes into HTML files; this build-time rendering does not require a production rendering service.
 
 ![Diagram](DeploymentDiagram2.svg)
 
-The **client node** is any user device running a web browser. All application logic is executed here, including rendering views, managing navigation, handling user preferences, and triggering content downloads. The following subsystems are allocated to the client:
+The **client node** is any user device running a web browser. After hydration, application logic executes here, including rendering views, managing navigation, handling user preferences, and triggering content downloads. The following subsystems are allocated to the client:
 
 - The **User Interface Subsystem**, including individual page subsystems (Home, Projects, Blog, Docs) and shared components like the Header and Footer.
 - The **Routing Subsystem**, responsible for determining which view to render based on user navigation.
@@ -139,9 +139,9 @@ The **client node** is any user device running a web browser. All application lo
 - The **Theming Subsystem**, which manages the visual mode (e.g., light/dark).
 - The **Language Subsystem**, enabling dynamic content translation.
 
-The **server node** is responsible for hosting and delivering static files such as HTML, JavaScript, stylesheets, media, translation data, and resume documents. It does not execute application logic—its role is purely to respond to HTTP requests with appropriate resources.
+The **static host** is responsible for hosting and delivering generated static files such as HTML, JavaScript, stylesheets, media, translation data, and resume documents. It does not execute application logic or render pages at request time—its role is to respond to HTTP requests with appropriate resources.
 
-**For deployment**, the application will be hosted on **Namecheap’s shared hosting platform**, which serves as the server node. It stores and delivers all necessary static assets but does not run dynamic server-side code. 
+**For deployment**, the application will be hosted on **Namecheap’s shared hosting platform**, which serves as the static host. It stores and delivers the generated static assets; a production Node.js rendering service is not required. Production-host behavior has not been verified.
 
 #### 3.4 Persistent Data Management
 

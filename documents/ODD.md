@@ -1,6 +1,6 @@
 ## Object Design Document (ODD) for Software Engineer Portfolio
-Version: 1.8  
-Date: 2026-11-30  
+Version: 1.9  
+Date: 2026-12-27  
 Author: Luis Rodriguez
 
 ### 1. Introduction
@@ -8,8 +8,8 @@ Author: Luis Rodriguez
 #### 1.1 Object design trade-offs
 
 - **Framework Choice (Build vs. Buy):** The project uses Angular, a well-established framework, rather than building a custom frontend from scratch. This choice leverages existing tools and community support to accelerate development, at the cost of learning curve and some framework-imposed constraints.
-- **Application Architecture (SPA vs. Multi-Page):** The portfolio is implemented as a Single-Page Application (SPA), which loads a single HTML page and dynamically updates the UI as the user interacts. This enhances user experience with faster navigation and smoother transitions without full page reloads.  
-- **Rendering Strategy (Client-side vs. Server-side):** The portfolio uses client-side rendering to simplify deployment and hosting on static servers. This improves scalability and reduces server costs but increases the initial page load time and relies on the client device's processing power.
+- **Application Architecture (SPA vs. Multi-Page):** The portfolio is implemented as a Single-Page Application (SPA). The build generates route-specific HTML files for static hosting, and after Angular hydrates the requested page, in-app navigation dynamically updates the UI without full page reloads. This supports faster navigation and smoother transitions during continued use.
+- **Rendering Strategy (Build-time prerendering vs. Request-time server rendering):** Angular prerenders configured routes during the build, including project-detail routes for known project slugs. The static host serves the generated HTML without rendering requests in production. Angular hydrates that HTML and runs the interactive application in the browser. This retains static hosting and browser-side application execution, while requiring a build and redeployment when route content changes.
 - **Hosting Approach (Static vs. Dynamic):** By opting for static hosting, the project prioritizes security, ease of maintenance, and performance. However, this limits the ability to implement dynamic server-side logic or personalized backend services.
 - **Persistence Mechanism (In-browser Storage vs. Backend Storage):** User preferences (e.g., theme, language) are stored locally using browser storage. This approach offers fast access and reduces server dependencies but limits cross-device synchronization and persistence reliability.
 - **UI Design (Component-based Reusability vs. Custom Styling):** Using CSS Grid, Flexbox, and Angular Material supports UI development and ensures consistency, balancing between customization flexibility and development efficiency.
