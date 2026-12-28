@@ -1,18 +1,28 @@
+import { inject } from '@angular/core';
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { ProjectsService } from './core/projects/projects.service';
 
 /**
- * Configures build-time prerendering for the portfolio application.
+ * Configures build-time prerendering for the static portfolio application.
  *
  * @remarks
- * The wildcard rule applies to all routes. For parameterized routes,
- * Angular needs concrete parameter values at build time to generate
- * the corresponding HTML pages.
+ * Parameterized project routes use the project service's slug list so
+ * each available project receives a generated HTML page.
  *
  * @type {ServerRoute[]}
  * @see {@link ServerRoute} for available route configuration options.
  * @see {@link RenderMode} for supported rendering modes.
  */
 export const serverRoutes: ServerRoute[] = [
+  {
+    /** Matches project detail routes and generates one page per known slug. */
+    path: 'projects/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const projectsService = inject(ProjectsService);
+      return projectsService.getProjectsSlugs().map(slug => ({ slug }));
+    }
+  },
   {
     /** Matches all application routes not explicitly defined elsewhere. */
     path: '**',

@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideHttpClient, withXhr, HttpClient } from '@angular/common/http';
+import { provideHttpClient, HttpClient } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideRouter, TitleStrategy } from '@angular/router';
@@ -20,7 +20,7 @@ const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: Http
  * Configures the application providers for the portfolio.
  *
  * Registers global browser error listeners, enables Zone.js event
- * coalescing and configures HTTP requests to use XMLHttpRequest.
+ * coalescing and configures Angular's default HTTP transport.
  * Uses {@link httpLoaderFactory} to load translations and
  * {@link TranslateTitleStrategy} to translate route titles.
  *
@@ -39,7 +39,7 @@ export const appConfig: ApplicationConfig = {
     // Optimised change detection with event coalescing
     provideZoneChangeDetection({ eventCoalescing: true }),
     // HTTP client provider for API and translation requests
-    provideHttpClient(withXhr()),
+    provideHttpClient(),
     // Translation service setup using ngx-translate and HTTP loader
     provideTranslateService({
       loader: {
