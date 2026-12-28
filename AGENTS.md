@@ -97,11 +97,13 @@ The project README mentions `ng e2e`, but no E2E framework or package script is 
 
 ## 9. Git and version control conventions
 
-Use the `git-commit` skill whenever preparing, reviewing, validating, or creating Git commits.
+Use the `git-commit` skill whenever preparing, reviewing, validating, or creating Git commits or version tags.
 
-Obtain explicit approval before staging changes or creating commits. Obtain separate approval before pushing.
+Obtain explicit approval before staging changes, creating commits, or creating tags. Obtain separate approval before pushing commits or tags.
 
-Do not run destructive Git commands or modify Git history.
+Use annotated document-version tags following `rad-v<version>`, `sdd-v<version>`, and `odd-v<version>`. Create approved version tags after committing the corresponding documents and before updating their approved baselines.
+
+Do not run destructive Git commands, modify Git history, or overwrite existing tags.
 
 Do not introduce or modify Git hooks, commit linting, or CI validation without explicit approval.
 
