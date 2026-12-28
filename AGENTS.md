@@ -43,7 +43,7 @@ Do not introduce a different architecture, framework, or styling convention with
 - Follow the existing language and theme services and their current preference persistence behavior.
 - Preserve responsive layouts and existing accessibility behavior.
 - Keep browser-only APIs, including `localStorage`, safe for server-side rendering. Check browser availability before using them.
-- Report differences between documented rendering or hosting intent and the configured SSR/server build. Do not change rendering or deployment architecture without approval.
+- Report differences between documented rendering or hosting intent and the configured build-time prerendering and static production output. Do not change rendering or deployment architecture without approval.
 
 ## 5. Requirements and design documentation
 
@@ -125,8 +125,8 @@ Use the `bruegge-dutoit-documentation` skill whenever reviewing or revising thes
 | Document | Path               | Version | Git commit                                 |
 | -------- | ------------------ | ------- | ------------------------------------------ |
 | RAD      | `documents/RAD.md` | 3.13    | `679b5a19e465635354e6bb6bb6bcb8cd42d2cd37` |
-| SDD      | `documents/SDD.md` | 2.9     | `679b5a19e465635354e6bb6bb6bcb8cd42d2cd37` |
-| ODD      | `documents/ODD.md` | 1.8     | `5cf7c67ebb9bfc2140cbdce83f0942efd0975405` |
+| SDD      | `documents/SDD.md` | 2.10    | `073e434930ee8d54ab02a329332d85ae34be7cec` |
+| ODD      | `documents/ODD.md` | 1.9     | `073e434930ee8d54ab02a329332d85ae34be7cec` |
 
 - Preserve each approved document's headings, numbering, levels, order, templates, scenarios, use-case flows, analysis models, and interface descriptions. Obtain explicit user approval before structural, methodological, requirement, or design changes.
 - For every revision, resolve the installed skill path, compare each changed document with a read-only copy of its approved Git baseline using the skill's `validate_structure.py compare` command, and review the content diff. A heading check alone does not establish semantic consistency. For an explicitly approved structural change, validate against the approved target as well and report authorized deviations.
