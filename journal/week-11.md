@@ -185,3 +185,12 @@ This week, I focused on refining the **routing subsystem**. I defined a clear lo
 - The project detail route was later updated from `:name` to `:slug` to support URL-friendly project identifiers.
 - Route titles were updated to use translation keys instead of hardcoded strings.
 - Project Detail and Blog Post explicitly reuse their respective section title keys because Angular does not automatically inherit titles between sibling routes.
+
+*Added during Week 17.*
+
+- The Projects route was changed from eager loading to lazy loading during Week 16 to reduce the initial application bundle size. Home remains eagerly loaded, while Projects, Project Detail, Blog, Blog Post, and Docs are lazy loaded.
+- The production rendering strategy was updated to use static hosting with build-time prerendering and client-side hydration, while preserving the existing routing and lazy-loading strategies.
+- Parameterized Project Detail routes are prerendered using `getPrerenderParams()`, which retrieves valid project slugs from `ProjectsService`.
+- Angular's default Fetch-based HTTP backend replaced XMLHttpRequest to support translation loading during prerendering, ensuring generated pages contain translated titles and content.
+- The wildcard route remains a direct redirect to Home. Unlike component routes, it does not require a component-loading strategy.
+- The proposed use of dedicated routes and components for individual blog posts has not yet been implemented. The current `/blog/post` route uses a single `BlogPost` component, and the original design decision remains subject to future review.
