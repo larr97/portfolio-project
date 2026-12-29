@@ -140,6 +140,7 @@
         line-height: var(--mat-sys-title-large-line-height); /* 127.273% */
         letter-spacing: var(--mat-sys-title-large-tracking);
         cursor: pointer;
+        text-decoration: none;
         
         &:hover {
           color: var(--mat-sys-primary);
@@ -216,7 +217,8 @@
     }
   }
  
-  button[mat-button] {
+  button[mat-button],
+  a[mat-button] {
     color: var(--mat-sys-on-surface);
   }
 

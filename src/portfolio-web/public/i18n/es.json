@@ -25,6 +25,16 @@
     "docs": "Documentación"
   },
 
+  "header": {
+    "menu": "Menú",
+    "language": "Idioma",
+    "colorTheme": "Tema de color",
+    "openNavigationMenu": "Abrir menú de navegación",
+    "closeNavigationMenu": "Cerrar menú de navegación",
+    "primaryNavigation": "Navegación principal",
+    "drawerNavigation": "Navegación del menú"
+  },
+
   "projects": {
     "angularPortfolio": {
       "name": "Portafolio en Angular",

@@ -25,6 +25,16 @@
     "docs": "Docs"
   },
 
+  "header": {
+    "menu": "Menu",
+    "language": "Language",
+    "colorTheme": "Color Theme",
+    "openNavigationMenu": "Open navigation menu",
+    "closeNavigationMenu": "Close navigation menu",
+    "primaryNavigation": "Primary navigation",
+    "drawerNavigation": "Menu navigation"
+  },
+
   "projects": {
     "angularPortfolio": {
       "name": "Angular Portfolio",

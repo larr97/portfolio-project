@@ -1,23 +1,24 @@
-<mat-sidenav-container class="header-section">
+<header>
+  <mat-sidenav-container class="header-section">
 
     <!-- Sidebar -->
     <mat-sidenav #sidebarMenu class="sidebar-menu" mode="over" position="end" [fixedInViewport]="true">
 
         <!-- Sidebar header -->
         <div class="sidebar-header">
-            <span class="sidebar-title">Menu</span>
+            <span class="sidebar-title">{{ 'header.menu' | translate }}</span>
 
-            <button mat-icon-button aria-label="Close navigation menu" (click)="sidebarMenu.close()">
-                <mat-icon>close</mat-icon>
+            <button mat-icon-button [attr.aria-label]="'header.closeNavigationMenu' | translate" (click)="sidebarMenu.close()">
+                <mat-icon aria-hidden="true">close</mat-icon>
             </button>
         </div>
 
         <!-- Sidebar navigation links -->
-        <nav class="sidebar-navigation">
-            <button mat-button routerLink="" (click)="sidebarMenu.close()">{{ 'route.home' | translate }}</button>
-            <button mat-button routerLink="/projects" (click)="sidebarMenu.close()">{{ 'route.projects' | translate }}</button>
-            <button mat-button routerLink="/blog" (click)="sidebarMenu.close()">{{ 'route.blog' | translate }}</button>
-            <button mat-button routerLink="/docs" (click)="sidebarMenu.close()">{{ 'route.docs' | translate }}</button>
+        <nav class="sidebar-navigation" [attr.aria-label]="'header.drawerNavigation' | translate">
+            <a mat-button routerLink="" (click)="sidebarMenu.close()">{{ 'route.home' | translate }}</a>
+            <a mat-button routerLink="/projects" (click)="sidebarMenu.close()">{{ 'route.projects' | translate }}</a>
+            <a mat-button routerLink="/blog" (click)="sidebarMenu.close()">{{ 'route.blog' | translate }}</a>
+            <a mat-button routerLink="/docs" (click)="sidebarMenu.close()">{{ 'route.docs' | translate }}</a>
         </nav>
 
         <!-- Sidebar settings -->
@@ -25,14 +26,14 @@
             <div class="language-menu">
                 <div class="language-menu-label">
                     <mat-icon fontIcon='translate'></mat-icon>
-                    <p class="language-label">Language</p>
+                    <p class="language-label">{{ 'header.language' | translate }}</p>
                 </div> 
                 <app-language-switcher [icon]="false"></app-language-switcher>
             </div>
             <div class="theme-menu">
                 <div class="theme-menu-label">
                     <mat-icon fontIcon='format_color_fill'></mat-icon>
-                    <p class="theme-label">Color Theme</p>
+                    <p class="theme-label">{{ 'header.colorTheme' | translate }}</p>
                 </div>
                 <app-theme-switcher [icon]="false"></app-theme-switcher>
             </div>
@@ -46,16 +47,16 @@
         <mat-toolbar class="toolbar-menu">
 
             <!-- Toolbar logo -->
-            <span class="toolbar-logo" routerLink="" aria-label="Go to homepage">&gt;lr_</span>
+            <a class="toolbar-logo" routerLink="" [attr.aria-label]="'route.home' | translate">&gt;lr_</a>
 
             <span class="spacer"></span>
 
             <!-- Toolbar navigation links -->
-            <nav class="toolbar-navigation">
-                <button mat-button routerLink="">{{ 'route.home' | translate }}</button>
-                <button mat-button routerLink="/projects">{{ 'route.projects' | translate }}</button>
-                <button mat-button routerLink="/blog">{{ 'route.blog' | translate }}</button>
-                <button mat-button routerLink="/docs">{{ 'route.docs' | translate }}</button>
+            <nav class="toolbar-navigation" [attr.aria-label]="'header.primaryNavigation' | translate">
+                <a mat-button routerLink="">{{ 'route.home' | translate }}</a>
+                <a mat-button routerLink="/projects">{{ 'route.projects' | translate }}</a>
+                <a mat-button routerLink="/blog">{{ 'route.blog' | translate }}</a>
+                <a mat-button routerLink="/docs">{{ 'route.docs' | translate }}</a>
             </nav>
 
             <div class="toolbar-divider">
@@ -69,12 +70,13 @@
             </div>
 
             <!-- Toolbar menu button -->
-            <button mat-icon-button class="toolbar-menu-button" aria-label="Open navigation menu" (click)="sidebarMenu.toggle()">
-                <mat-icon>menu</mat-icon>
+            <button mat-icon-button class="toolbar-menu-button" [attr.aria-label]="'header.openNavigationMenu' | translate" (click)="sidebarMenu.toggle(undefined, $event.detail === 0 ? 'keyboard' : 'mouse')">
+                <mat-icon aria-hidden="true">menu</mat-icon>
             </button>
 
         </mat-toolbar>
 
     </mat-sidenav-content>
 
-</mat-sidenav-container>
+  </mat-sidenav-container>
+</header>
