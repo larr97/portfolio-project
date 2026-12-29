@@ -25,6 +25,7 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Keep reusable UI components and layout in `shared/`.
 - Use `src/portfolio-web/src/app/app.routes.ts` for application routes.
 - Keep component TypeScript, HTML templates, and SCSS styles together.
+- Preserve Angular Material components, supported theme tokens, and native interaction behavior. Use Bootstrap for responsive page structure and component SCSS for custom layout and styling.
 
 - Use `documents/SDD.md` and `documents/ODD.md` for intended system and object design. Distinguish those intended designs from the current implementation.
 - Report conflicts among requirements, design documents, and source or configuration; do not choose which is authoritative by assumption.
@@ -32,6 +33,8 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 ## 3. Angular and TypeScript coding conventions
 
 - Use the official `angular-developer` skill for Angular implementation, review, and framework-specific guidance.
+- Use the `frontend-design-review` skill for frontend implementation reviews.
+- Use the `figma-design-structure` skill for Figma organization, design handoff, and bidirectional design/code synchronization.
 - Preserve the strict TypeScript and Angular template checks configured in `src/portfolio-web/tsconfig.json`.
 - Follow the existing standalone component approach and component file grouping: `.ts`, `.html`, and `.scss`.
 - Use kebab-case file and directory names, PascalCase class names, and camelCase methods and properties.
@@ -57,10 +60,13 @@ Treat these sources as distinct:
 - `documents/ODD.md` describes intended object and interface design.
 - Source code and configuration show the current implementation.
 - `journal/` and `notes/` provide development history and supporting references.
+- The existing [Figma design](https://www.figma.com/design/BckiGF230fNRprznGKNyZi/Website) is the approved visual reference.
 
 Before changing behavior or design:
 
 - Review relevant sources.
+- Coordinate approved Figma and Angular changes in the same Codex session when both capabilities are available.
+- Obtain explicit approval before changing design intent, shared Figma masters, or affected screen layouts.
 - When they conflict, report the conflict and identify the affected sources.
 - Do not silently revise requirements or design documents to match implementation, or implementation to match documentation.
 
@@ -116,6 +122,7 @@ Choose verification based on the change:
 - Inspect relevant source, configuration, requirements, and design documentation before making changes.
 - Keep changes limited to files needed for the requested task. Do not modify unrelated files.
 - Preserve the existing architecture, technologies, coding conventions, and documentation standards.
+- Keep reusable methodology in the applicable skills instead of duplicating it in `AGENTS.md`.
 - Report inconsistencies among intended requirements, intended design, and current implementation. Do not resolve them by assumption.
 - Obtain explicit approval before architectural changes, dependency upgrades, requirement changes, commits, pushes, or deployments.
 - Do not run destructive Git commands.
