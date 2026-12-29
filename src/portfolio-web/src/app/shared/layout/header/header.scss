@@ -12,8 +12,9 @@
 
   .sidebar-menu {
     display: flex;
-    width: 24.0625rem;
-    height: 59.75rem;
+    width: min(24.0625rem, 100vw);
+    height: min(59.75rem, 100vh);
+    height: min(59.75rem, 100dvh);
     flex-direction: column;
     align-items: flex-start;
 
@@ -217,18 +218,10 @@
  
   button[mat-button] {
     color: var(--mat-sys-on-surface);
-
-    &:hover {
-      background-color: var(--mat-sys-on-surface-container);
-    }
   }
 
   button[mat-icon-button] {
     color: var(--mat-sys-on-surface);
-
-    &:hover {
-      background-color: var(--mat-sys-on-surface-container);
-    }
   }
 
 }
