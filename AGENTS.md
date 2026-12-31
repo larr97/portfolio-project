@@ -27,7 +27,7 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Keep component TypeScript, HTML templates, and SCSS styles together.
 - Maintain meaningful correspondence between Figma layers and semantic HTML.
 - Parents own external layout, placement, surrounding spacing, and contextual styling; reusable components own their internal structure, necessary styles, and behavior.
-- Preserve Angular Material components and native interaction behavior. Keep Material defaults unless an intentional, approved design decision requires otherwise; apply contextual exceptions through supported semantic tokens and scoped theming. The neutral Sidenav Language Switcher foreground is an approved example. Use Bootstrap for responsive page structure and component SCSS for custom layout and styling.
+- Preserve Angular Material components and native interaction behavior. Keep Material defaults unless an intentional, approved design decision requires otherwise; apply contextual exceptions through supported semantic tokens and scoped theming. The neutral Sidenav Language Switcher foreground remains an approved example; see Section 4 for the shared Header and Sidenav On Surface interaction-color convention. Use Bootstrap for responsive page structure and component SCSS for custom layout and styling.
 
 - Use `documents/SDD.md` and `documents/ODD.md` for intended system and object design. Distinguish those intended designs from the current implementation.
 - Report conflicts among requirements, design documents, and source or configuration; do not choose which is authoritative by assumption.
@@ -51,6 +51,10 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Preserve English and Spanish support. When changing user-facing text, keep `src/portfolio-web/public/i18n/en.json` and `src/portfolio-web/public/i18n/es.json` aligned.
 - Follow the existing language and theme services and their current preference persistence behavior.
 - Preserve responsive layouts and existing accessibility behavior.
+- Preserve Angular Material's default semantic roles, interaction opacities, ripple effects, focus indicators, and accessibility behavior unless an explicitly approved design decision requires customization.
+- Centralize approved contextual styling at the responsible parent using supported, scoped Material tokens. The Header and Sidenav's neutral On Surface interaction colors are an approved project convention.
+- When reviewing or changing contextual interaction styling, verify all affected controls across resting, hover, keyboard-focus, pressed, ripple, disabled, and menu-open states in all four implemented themes.
+- Verify actual Figma variable bindings and resolved values against implementation. Distinguish source-level verification from live visual verification.
 - Keep browser-only APIs, including `localStorage`, safe for server-side rendering. Check browser availability before using them.
 - Report differences between documented rendering or hosting intent and the configured build-time prerendering and static production output. Do not change rendering or deployment architecture without approval.
 
