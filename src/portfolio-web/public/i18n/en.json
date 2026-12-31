@@ -41,6 +41,10 @@
     "drawerNavigation": "Menu navigation"
   },
 
+  "footer": {
+    "copyright": "© 2026 | Designed and coded by Luis Rodriguez"
+  },
+
   "projects": {
     "angularPortfolio": {
       "name": "Angular Portfolio",
