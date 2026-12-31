@@ -25,23 +25,26 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Keep reusable UI components and layout in `shared/`.
 - Use `src/portfolio-web/src/app/app.routes.ts` for application routes.
 - Keep component TypeScript, HTML templates, and SCSS styles together.
-- Preserve Angular Material components, supported theme tokens, and native interaction behavior. Use Bootstrap for responsive page structure and component SCSS for custom layout and styling.
+- Maintain meaningful correspondence between Figma layers and semantic HTML.
+- Parents own external layout, placement, surrounding spacing, and contextual styling; reusable components own their internal structure, necessary styles, and behavior.
+- Preserve Angular Material components and native interaction behavior. Keep Material defaults unless an intentional, approved design decision requires otherwise; apply contextual exceptions through supported semantic tokens and scoped theming. The neutral Sidenav Language Switcher foreground is an approved example. Use Bootstrap for responsive page structure and component SCSS for custom layout and styling.
 
 - Use `documents/SDD.md` and `documents/ODD.md` for intended system and object design. Distinguish those intended designs from the current implementation.
 - Report conflicts among requirements, design documents, and source or configuration; do not choose which is authoritative by assumption.
 
 ## 3. Angular and TypeScript coding conventions
 
-- Use the official `angular-developer` skill for Angular implementation, review, and framework-specific guidance.
-- Use the `frontend-design-review` skill for frontend implementation reviews.
-- Use the `figma-design-structure` skill for Figma organization, design handoff, and bidirectional design/code synchronization.
+- Use the `frontend-implementation` skill to create frontend components and pages following established project conventions.
+- Use the `figma-design-structure` skill for Figma organization, design handoff, and bidirectional structural correspondence between Figma and code.
+- Use the `frontend-design-review` skill to review existing components and verify design and implementation consistency.
+- Use the official `angular-developer` skill for Angular development guidance.
 - Preserve the strict TypeScript and Angular template checks configured in `src/portfolio-web/tsconfig.json`.
 - Follow the existing standalone component approach and component file grouping: `.ts`, `.html`, and `.scss`.
 - Use kebab-case file and directory names, PascalCase class names, and camelCase methods and properties.
 - Use action-oriented method names, especially for event handlers.
 - Follow `src/portfolio-web/.editorconfig`: two-space indentation and single quotes in TypeScript.
 - Use SCSS for component styles, as configured in `src/portfolio-web/angular.json`.
-- Do not introduce a different architecture, framework, or styling convention without approval.
+- Follow established HTML and SCSS conventions from reviewed components. Do not introduce a different architecture, framework, or styling convention without approval.
 
 ## 4. Internationalization, theming, responsiveness, and SSR compatibility
 
