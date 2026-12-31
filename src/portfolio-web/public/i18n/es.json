@@ -13,6 +13,10 @@
       "dark": "Oscuro",
       "hc-dark": "Oscuro de Alto Contraste"
     },
+    "language": {
+      "change": "Cambiar idioma. Idioma actual: {{language}}",
+      "noneAvailable": "No hay idiomas disponibles"
+    },
     "project-card": {
       "learn-more": "Aprender más"
     }

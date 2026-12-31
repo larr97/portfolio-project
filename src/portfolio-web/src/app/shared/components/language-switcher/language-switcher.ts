@@ -4,7 +4,7 @@ import { Language } from '../../../core/language/language.model';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
-import { MatGridListModule } from '@angular/material/grid-list';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Displays the current language and allows the user to select a different one
@@ -12,7 +12,7 @@ import { MatGridListModule } from '@angular/material/grid-list';
  */
 @Component({
   selector: 'app-language-switcher',
-  imports: [MatButtonModule, MatMenuModule, MatIconModule, MatGridListModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule, TranslatePipe],
   templateUrl: './language-switcher.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-switcher.scss'
@@ -44,7 +44,7 @@ export class LanguageSwitcher {
     */
   constructor() {
   }
-  
+
   /**
    * Returns the currently selected language.
    *

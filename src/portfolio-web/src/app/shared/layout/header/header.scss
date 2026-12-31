@@ -62,6 +62,12 @@
       gap: 1rem;
       align-self: stretch;
 
+      app-language-switcher {
+        --mat-button-text-label-text-color: var(--mat-sys-on-surface);
+        --mat-button-text-state-layer-color: var(--mat-sys-on-surface);
+        --mat-button-text-ripple-color: var(--mat-sys-on-surface);
+      }
+
       .language-menu {
         display: flex;
         justify-content: space-between;

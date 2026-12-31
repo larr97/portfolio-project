@@ -13,6 +13,10 @@
       "dark": "Dark",
       "hc-dark": "Dark High Contrast"
     },
+    "language": {
+      "change": "Change language. Current language: {{language}}",
+      "noneAvailable": "No languages available"
+    },
     "project-card": {
       "learn-more": "Learn More"
     }

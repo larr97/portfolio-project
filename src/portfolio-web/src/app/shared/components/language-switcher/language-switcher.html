@@ -1,6 +1,9 @@
 <!-- This corresponds the Boundary Object: "Language Button" (model domain) -->
 <!-- Language Menu Trigger -->
-<button matButton [matMenuTriggerFor]="menu">
+<button
+  matButton
+  [matMenuTriggerFor]="menu"
+  [attr.aria-label]="'shared.language.change' | translate: { language: label() }">
   @if (icon()) {
     <mat-icon aria-hidden="true" fontIcon="translate"></mat-icon>
   }
@@ -9,15 +12,16 @@
 <!-- Menu -->
 <mat-menu #menu="matMenu">
   @for (lang of getLanguagesList(); track lang.getId()) {
-    <button mat-menu-item
+    <button
+      mat-menu-item
       (click)="setLanguage(lang)"
       [disabled]="getActiveLanguage() === lang">
-      <mat-grid-list cols="4">
-        <mat-grid-tile [colspan]="1" [rowspan]="1" class="flag">{{ lang.getFlag() }}</mat-grid-tile>
-        <mat-grid-tile [colspan]="3" [rowspan]="1">{{ lang.getName() }}</mat-grid-tile>
-      </mat-grid-list>
+      <span class="language-option">
+        <span class="flag" aria-hidden="true">{{ lang.getFlag() }}</span>
+        <span>{{ lang.getName() }}</span>
+      </span>
     </button>
   } @empty {
-  <button mat-menu-item disabled>No languages available</button>
+    <button mat-menu-item disabled>{{ 'shared.language.noneAvailable' | translate }}</button>
   }
 </mat-menu>

@@ -1,11 +1,9 @@
-.flag {
-  font: var(--mat-sys-title-large);
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-button[matButton] {
-  color: var(--mat-sys-on-surface);
-
-  &:hover {
-    background-color: var(--mat-sys-on-surface-container);
-  }
+.flag {
+  font: var(--mat-sys-title-large);
 }
