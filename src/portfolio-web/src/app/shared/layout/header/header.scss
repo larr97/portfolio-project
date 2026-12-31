@@ -98,6 +98,12 @@
         align-items: center;
         align-self: stretch;
 
+        app-theme-switcher {
+          --mat-icon-button-icon-color: var(--mat-sys-on-surface);
+          --mat-icon-button-state-layer-color: var(--mat-sys-on-surface);
+          --mat-icon-button-ripple-color: var(--mat-sys-on-surface);
+        }
+
         .theme-menu-label {
           display: flex;
           align-items: center;
@@ -201,6 +207,12 @@
         align-items: center;
         gap: 1.5rem;
 
+        app-theme-switcher {
+          --mat-icon-button-icon-color: var(--mat-sys-on-surface);
+          --mat-icon-button-state-layer-color: var(--mat-sys-on-surface);
+          --mat-icon-button-ripple-color: var(--mat-sys-on-surface);
+        }
+
         /* Large screens and up (≥992px) */
         @media (min-width: 992px) {
           display: flex;
@@ -228,7 +240,8 @@
     color: var(--mat-sys-on-surface);
   }
 
-  button[mat-icon-button] {
+  .toolbar-menu-button,
+  .sidebar-header button[mat-icon-button] {
     color: var(--mat-sys-on-surface);
   }
 

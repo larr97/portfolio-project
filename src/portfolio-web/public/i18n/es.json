@@ -8,6 +8,8 @@
   "shared": {
     "download-resume-button": "Descargar CV",
     "theme": {
+      "change": "Cambiar tema de color",
+      "noneAvailable": "No hay temas disponibles",
       "light": "Claro",
       "hc-light": "Claro de Alto Contraste",
       "dark": "Oscuro",

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, input, inject } from '@angular/core';
 import { Theme } from '../../../core/theming/theme.model';
 import { ThemeService } from '../../../core/theming/theme.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -33,22 +33,13 @@ export class ThemeSwitcher {
   public icon = input<boolean>(true);
 
   /**
-   * Icon name retrieved from the active theme during initialization
-   * and updated by `setTheme()`.
+   * Read-only signal that derives the active theme's icon name from
+   * {@link ThemeService}.
    *
    * @protected
-   * @type {string}
+   * @type {Signal<string>}
    */
-  protected label: string;
-
-  /**
-   * Creates an instance of the ThemeSwitcher component.
-   *
-   * Initializes `label` with the active theme's icon name.
-   */
-  constructor() {
-    this.label = this.themeService.getCurrentTheme().getIcon();
-  }
+  protected readonly label = computed(() => this.themeService.getCurrentTheme().getIcon());
 
   /**
    * Gets the currently active theme from the service.
@@ -69,13 +60,12 @@ export class ThemeSwitcher {
   }
 
   /**
-   * Applies the selected theme and updates `label` with its icon name.
+   * Applies the selected theme through {@link ThemeService}.
    *
    * @param {Theme} theme - The theme selected by the user.
    */
   public setTheme(theme: Theme): void {
     this.themeService.changeTheme(theme);
-    this.label = theme.getIcon();
   }
 
 }

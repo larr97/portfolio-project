@@ -1,22 +1,24 @@
 <!-- This corresponds the Boundary Object: "Light/DarkMode Button" (model domain) -->
 <!-- Theme Menu Trigger -->
-<button mat-icon-button [matMenuTriggerFor]="menu">
+<button
+  mat-icon-button
+  [matMenuTriggerFor]="menu"
+  [attr.aria-label]="'shared.theme.change' | translate">
   <mat-icon
-    [fontIcon]="icon() ? 'format_color_fill' : getActiveTheme().getIcon()"
-    aria-hidden="false"
-    aria-label="theme icon">
-  </mat-icon>
+    [fontIcon]="icon() ? 'format_color_fill' : label()"
+    aria-hidden="true"></mat-icon>
 </button>
 <!-- Menu -->
 <mat-menu #menu="matMenu">
   @for (theme of getThemesList(); track theme.getId()) {
-    <button mat-menu-item
+    <button
+      mat-menu-item
       (click)="setTheme(theme)"
-      [disabled]="getActiveTheme() === theme" >
-      <mat-icon aria-hidden="false" aria-label="theme icon" fontIcon="{{ theme.getIcon() }}"></mat-icon>
+      [disabled]="getActiveTheme() === theme">
+      <mat-icon aria-hidden="true" [fontIcon]="theme.getIcon()"></mat-icon>
       <span>{{ 'shared.theme.' + theme.getCode() | translate }}</span>
     </button>
   } @empty {
-    <button mat-menu-item disabled>No themes available</button>
-}
+    <button mat-menu-item disabled>{{ 'shared.theme.noneAvailable' | translate }}</button>
+  }
 </mat-menu>

@@ -8,6 +8,8 @@
   "shared": {
     "download-resume-button": "Download Resume",
     "theme": {
+      "change": "Change color theme",
+      "noneAvailable": "No themes available",
       "light": "Light",
       "hc-light": "Light High Contrast",
       "dark": "Dark",
