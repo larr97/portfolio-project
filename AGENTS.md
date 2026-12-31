@@ -123,6 +123,11 @@ Choose verification based on the change:
 ## 10. Agent workflow, restrictions, and approval requirements
 
 - Inspect relevant source, configuration, requirements, and design documentation before making changes.
+- Preserve existing files and component file associations, including when files become empty. Do not delete, move, or rename files without explicit approval.
+- Preserve the existing object design, including attributes, constructors, methods, types, visibility, interfaces, dependencies, and class responsibilities.
+- Before proposing changes to existing class members or contracts, inspect the approved UML, ODD, relevant requirements, source history, consumers, and tests. An unused member, lint warning, or successful test does not independently justify removing an existing design responsibility.
+- Obtain explicit approval for the exact proposed object-design changes before implementation. Reconcile UML, ODD, and related design artifacts only after separate approval.
+- Inspect the final diff for unauthorized file removals and object-design changes.
 - Keep changes limited to files needed for the requested task. Do not modify unrelated files.
 - Preserve the existing architecture, technologies, coding conventions, and documentation standards.
 - Keep reusable methodology in the applicable skills instead of duplicating it in `AGENTS.md`.
