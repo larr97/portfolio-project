@@ -1,4 +1,19 @@
 .header-section {
+  --mat-button-text-state-layer-color: var(--mat-sys-on-surface);
+  --mat-icon-button-state-layer-color: var(--mat-sys-on-surface);
+  --mat-button-text-ripple-color: color-mix(
+    in srgb,
+    var(--mat-sys-on-surface)
+      calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+    transparent
+  );
+  --mat-icon-button-ripple-color: color-mix(
+    in srgb,
+    var(--mat-sys-on-surface)
+      calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+    transparent
+  );
+
   display: flex;
   padding: 1rem;
   justify-content: space-between;
@@ -64,13 +79,6 @@
 
       app-language-switcher {
         --mat-button-text-label-text-color: var(--mat-sys-on-surface);
-        --mat-button-text-state-layer-color: var(--mat-sys-on-surface);
-        --mat-button-text-ripple-color: color-mix(
-          in srgb,
-          var(--mat-sys-on-surface)
-            calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
-          transparent
-        );
       }
 
       .language-menu {
@@ -105,13 +113,6 @@
 
         app-theme-switcher {
           --mat-icon-button-icon-color: var(--mat-sys-on-surface);
-          --mat-icon-button-state-layer-color: var(--mat-sys-on-surface);
-          --mat-icon-button-ripple-color: color-mix(
-            in srgb,
-            var(--mat-sys-on-surface)
-              calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
-            transparent
-          );
         }
 
         .theme-menu-label {
@@ -219,13 +220,6 @@
 
         app-theme-switcher {
           --mat-icon-button-icon-color: var(--mat-sys-on-surface);
-          --mat-icon-button-state-layer-color: var(--mat-sys-on-surface);
-          --mat-icon-button-ripple-color: color-mix(
-            in srgb,
-            var(--mat-sys-on-surface)
-              calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
-            transparent
-          );
         }
 
         /* Large screens and up (≥992px) */
