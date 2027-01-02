@@ -26,6 +26,7 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Use `src/portfolio-web/src/app/app.routes.ts` for application routes.
 - Keep component TypeScript, HTML templates, and SCSS styles together.
 - Maintain meaningful correspondence between Figma layers and semantic HTML.
+- Preserve the adopted external Material 3 Design Kit and linked instances. Apply project-specific customization through supported instance properties, overrides, project variables or project-owned composition; do not alter upstream masters, detach instances, or create replacements without separate explicit approval of the scope and migration. Follow the figma-design-structure skill to investigate read-only library constraints. Record unresolved design gaps without claiming parity.
 - Parents own external layout, placement, surrounding spacing, and contextual styling; reusable components own their internal structure, necessary styles, and behavior.
 - Preserve Angular Material components and native interaction behavior. Keep Material defaults unless an intentional, approved design decision requires otherwise; apply contextual exceptions through supported semantic tokens and scoped theming. The neutral Sidenav Language Switcher foreground remains an approved example; see Section 4 for the shared Header and Sidenav On Surface interaction-color convention. Use Bootstrap for responsive page structure and component SCSS for custom layout and styling.
 
@@ -51,6 +52,7 @@ Preserve the existing standalone Angular component architecture and the `core/`,
 - Preserve English and Spanish support. When changing user-facing text, keep `src/portfolio-web/public/i18n/en.json` and `src/portfolio-web/public/i18n/es.json` aligned.
 - Follow the existing language and theme services and their current preference persistence behavior.
 - Preserve responsive layouts and existing accessibility behavior.
+- Verify the Header Sidenav as a modal: viewport-wide backdrop, blocked background interaction and scroll, scrollable drawer content, restored document scrolling and scroll position on dismissal, nested Escape and focus restoration to a visible control across the 992px breakpoint. Check browser compatibility against the configured targets and report any untested fallback.
 - Preserve Angular Material's default semantic roles, interaction opacities, ripple effects, focus indicators, and accessibility behavior unless an explicitly approved design decision requires customization.
 - Centralize approved contextual styling at the responsible parent using supported, scoped Material tokens. The Header and Sidenav's neutral On Surface interaction colors are an approved project convention.
 - When reviewing or changing contextual interaction styling, verify all affected controls across resting, hover, keyboard-focus, pressed, ripple, disabled, and menu-open states in all four implemented themes.
@@ -77,14 +79,23 @@ Before changing behavior or design:
 - When they conflict, report the conflict and identify the affected sources.
 - Do not silently revise requirements or design documents to match implementation, or implementation to match documentation.
 
+### Figma version history and change traceability
+
+- Follow the `figma-design-structure` and `frontend-design-review` skills for approved Figma edits. Establish a recoverable baseline using an existing verified named version or a distinctly named before-change checkpoint when supported. Read-only reviews must not modify designs or create version-history entries.
+- Compare the actual approved design changes against the baseline. Report affected Figma node links and IDs, changed layers and properties, before-and-after values, variable bindings and modes, affected instances, verification evidence, and any unexpected differences or limitations.
+- After verifying each approved logical design change, save and verify a descriptive named Figma version with its scope, rationale, and related code task or confirmed Git commit when available. Return the version name, date, and ID or link when available. Do not treat autosaves as verified named versions. If native version-history access is unavailable, report the limitation, provide the actual change record, and identify any manual checkpoint needed.
+- Do not create branches or duplicate designs, restore previous versions, publish shared libraries, or change design access permissions without separate explicit approval.
+
 ## 6. UML modeling conventions
 
-UML-style artifacts are in `documents/`, including use-case, class, object-association, sequence, subsystem, and deployment diagrams. No repository-wide diagram authoring tool or source format is documented.
+UML-style artifacts are in `documents/`, including use-case, class, object-association, sequence, subsystem, and deployment diagrams. The authoritative editable diagrams are maintained in the [original diagrams.net (draw.io) document](https://app.diagrams.net/#G1WvuoaUgIKA50uNPVARLhBu66fc8EOrmc#%7B%22pageId%22%3A%22KX6mP_PGkODtIekbOds6%22%7D). Repository SVG diagrams, including `documents/ClassDiagram.svg` with its embedded editable multi-page model, are synchronized exports, not independent authoring sources.
 
 - Use the `bruegge-dutoit-uml` skill whenever creating, reviewing, or revising UML artifacts.
 - Keep conceptual analysis models focused on domain concepts and analysis relationships.
 - Keep implementation-oriented models aligned with the source.
 - Preserve existing diagram formats and editable sources.
+- Apply approved UML changes to the authoritative draw.io document first. If the original cannot be edited through authorized access, provide the exact change proposal for the owner and request a fresh export. Do not independently edit the repository diagram to bypass unavailable source access.
+- Compare the approved original export with the repository baseline, including every embedded page, cell ID, relationship, geometry and rendered content. Obtain approval for the exact selective synchronization; preserve unrelated model data, verify text fit and overlap, and report editor or rendering limitations.
 - Obtain approval before introducing a new modeling tool or migrating existing diagrams.
 
 ## 7. Source code documentation and Compodoc
@@ -92,7 +103,7 @@ UML-style artifacts are in `documents/`, including use-case, class, object-assoc
 - Use the `jsdoc` skill for creating, reviewing, and maintaining source code documentation.
 - Document relevant classes, methods, and interfaces with JSDoc-style TypeScript comments, following the existing source and `documents/ODD.md`.
 - Compodoc output is generated from source comments. Do not manually edit files under `documents/compodoc/`.
-- From `src/portfolio-web/`, run `npm run compodoc` when generated documentation needs updating. This command writes to `../../documents/compodoc/`.
+- From `src/portfolio-web/`, run `npm run compodoc` only after separate explicit approval of generation. A source or JSDoc change, verification request, or assessment that regeneration is needed does not authorize running it. This command writes to `../../documents/compodoc/`. Report the expected and actual generated diff, including unrelated output and generator-created whitespace; do not hand-edit generated files.
 
 ## 8. Development, build, and testing commands
 
@@ -112,7 +123,9 @@ Choose verification based on the change:
 - For broader application changes or changes affecting multiple test suites, run the full unit test suite and a build:
   - `npm test`
   - `npm run build`
-- For documentation-only changes, run applicable documentation checks, such as checking affected links, paths, and diagrams. Regenerate Compodoc only when generated output needs updating.
+- For documentation-only changes, run applicable documentation checks, such as checking affected links, paths, and diagrams. Regenerate Compodoc only when needed and separately approved as specified in Section 7.
+
+- Keep App and Language Switcher tests independent of browser storage and randomized execution order: establish explicit language preconditions, save and restore the specific persisted `lang` preference changed by each test, and preserve existing assertions and IDs. For test-isolation corrections run affected suites independently and the full suite with multiple recorded seeds; preserve the build requirement.
 
 - The project README mentions `ng e2e`, but no E2E framework or package script is configured. Do not treat E2E testing as available unless the repository is deliberately updated.
 
@@ -135,6 +148,7 @@ Choose verification based on the change:
 - Keep changes limited to files needed for the requested task. Do not modify unrelated files.
 - Preserve the existing architecture, technologies, coding conventions, and documentation standards.
 - Keep reusable methodology in the applicable skills instead of duplicating it in `AGENTS.md`.
+- After an explicit decision is approved, implement it and synchronize affected instructions, skills, designs, implementation and documentation within the authorized scope promptly. Identify blocked artifacts and any separately required approval or verification; do not defer routine synchronization merely as a future follow-up or bypass existing approval requirements.
 - Report inconsistencies among intended requirements, intended design, and current implementation. Do not resolve them by assumption.
 - Obtain explicit approval before architectural changes, dependency upgrades, requirement changes, commits, pushes, or deployments.
 - Do not run destructive Git commands.
