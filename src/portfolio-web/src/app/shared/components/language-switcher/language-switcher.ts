@@ -1,8 +1,8 @@
-import { Component, computed, input, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
 import { LanguageService } from '../../../core/language/language.service';
 import { Language } from '../../../core/language/language.model';
 import { MatButtonModule } from '@angular/material/button';
-import { MatMenuModule } from '@angular/material/menu';
+import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -21,6 +21,9 @@ export class LanguageSwitcher {
 
   /** Service used to retrieve and change languages. */
   private readonly languageService = inject(LanguageService);
+
+  /** References this switcher's Angular Material menu trigger. */
+  private readonly menuTrigger = viewChild(MatMenuTrigger);
 
   /**
    * Input signal that controls whether the language icon is displayed.
@@ -70,6 +73,14 @@ export class LanguageSwitcher {
    */
   public setLanguage(lang: Language): void {
     this.languageService.changeLanguage(lang);
+  }
+
+  /** Closes this switcher's open menu through Angular Material. */
+  public closeMenu(): void {
+    const menuTrigger = this.menuTrigger();
+    if (menuTrigger?.menuOpen) {
+      menuTrigger.closeMenu();
+    }
   }
 
 }

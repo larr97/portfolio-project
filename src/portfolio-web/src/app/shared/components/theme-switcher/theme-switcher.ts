@@ -1,8 +1,8 @@
-import { Component, ChangeDetectionStrategy, computed, input, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, input, inject, viewChild } from '@angular/core';
 import { Theme } from '../../../core/theming/theme.model';
 import { ThemeService } from '../../../core/theming/theme.service';
 import { MatButtonModule } from '@angular/material/button';
-import { MatMenuModule } from '@angular/material/menu';
+import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -21,6 +21,9 @@ export class ThemeSwitcher {
 
   /** Service used to retrieve and change themes. */
   private readonly themeService = inject(ThemeService);
+
+  /** References this switcher's Angular Material menu trigger. */
+  private readonly menuTrigger = viewChild(MatMenuTrigger);
 
   /**
    * Input signal that controls which theme icon is displayed.
@@ -66,6 +69,14 @@ export class ThemeSwitcher {
    */
   public setTheme(theme: Theme): void {
     this.themeService.changeTheme(theme);
+  }
+
+  /** Closes this switcher's open menu through Angular Material. */
+  public closeMenu(): void {
+    const menuTrigger = this.menuTrigger();
+    if (menuTrigger?.menuOpen) {
+      menuTrigger.closeMenu();
+    }
   }
 
 }

@@ -2,7 +2,13 @@
   <mat-sidenav-container class="header-section">
 
     <!-- Sidebar -->
-    <mat-sidenav #sidebarMenu class="sidebar-menu" mode="over" position="end" [fixedInViewport]="true">
+    <mat-sidenav
+      #sidebarMenu
+      class="sidebar-menu"
+      mode="over"
+      position="end"
+      [fixedInViewport]="true"
+      (closedStart)="closeDrawerMenus(drawerLanguageSwitcher, drawerThemeSwitcher)">
 
         <!-- Sidebar header -->
         <div class="sidebar-header">
@@ -28,14 +34,14 @@
                     <mat-icon fontIcon='translate'></mat-icon>
                     <p class="language-label">{{ 'header.language' | translate }}</p>
                 </div> 
-                <app-language-switcher [icon]="false"></app-language-switcher>
+                <app-language-switcher #drawerLanguageSwitcher [icon]="false"></app-language-switcher>
             </div>
             <div class="theme-menu">
                 <div class="theme-menu-label">
                     <mat-icon fontIcon='format_color_fill'></mat-icon>
                     <p class="theme-label">{{ 'header.colorTheme' | translate }}</p>
                 </div>
-                <app-theme-switcher [icon]="false"></app-theme-switcher>
+                <app-theme-switcher #drawerThemeSwitcher [icon]="false"></app-theme-switcher>
             </div>
         </div>
 
@@ -47,7 +53,7 @@
         <mat-toolbar class="toolbar-menu">
 
             <!-- Toolbar logo -->
-            <a class="toolbar-logo" routerLink="" [attr.aria-label]="'route.home' | translate">&gt;lr_</a>
+            <a #toolbarLogo class="toolbar-logo" routerLink="" [attr.aria-label]="'route.home' | translate">&gt;lr_</a>
 
             <span class="spacer"></span>
 

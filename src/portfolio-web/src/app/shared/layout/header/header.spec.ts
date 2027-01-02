@@ -3,8 +3,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
 import { TranslateService, provideTranslateService } from '@ngx-translate/core';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { MatSidenav } from '@angular/material/sidenav';
-import { filter, firstValueFrom } from 'rxjs';
+import { BehaviorSubject, filter, firstValueFrom } from 'rxjs';
 
 import { Header } from './header';
 
@@ -14,12 +16,15 @@ class ProjectsRoute {}
 describe('Header', () => {
   let component: Header;
   let fixture: ComponentFixture<Header>;
+  let breakpointStates: BehaviorSubject<BreakpointState>;
 
   beforeEach(async () => {
+    breakpointStates = new BehaviorSubject<BreakpointState>({ matches: false, breakpoints: {} });
     await TestBed.configureTestingModule({
       imports: [Header],
       providers: [
         provideRouter([{ path: 'projects', component: ProjectsRoute }]),
+        { provide: BreakpointObserver, useValue: { observe: () => breakpointStates.asObservable() } },
         provideTranslateService()
       ]
     })
@@ -133,5 +138,115 @@ describe('Header', () => {
     await dismissed;
     expect(sidenav.opened).toBeFalse();
     expect(document.activeElement).toBe(openButton);
+  });
+
+  it('TC42: closes at the desktop breakpoint, restores scroll and Logo focus, and preserves focus when already closed', async () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const sidenav = fixture.debugElement.query(By.directive(MatSidenav)).componentInstance as MatSidenav;
+    const openButton = host.querySelector('.toolbar-menu-button') as HTMLButtonElement;
+    const closeButton = host.querySelector('.sidebar-header button') as HTMLButtonElement;
+    const logo = host.querySelector('.toolbar-logo') as HTMLAnchorElement;
+    const projectsLink = host.querySelector('.toolbar-navigation a[routerLink="/projects"]') as HTMLAnchorElement;
+    const originalOverflow = getComputedStyle(document.documentElement).overflow;
+    const setDesktopBreakpoint = (matches: boolean) => {
+      breakpointStates.next({ matches, breakpoints: { '(min-width: 992px)': matches } });
+      fixture.detectChanges();
+    };
+    const menuPanelCount = () =>
+      document.querySelectorAll('.cdk-overlay-container .mat-mdc-menu-panel').length;
+    const getMenuTrigger = (selector: string) => {
+      const button = fixture.debugElement.query(By.css(selector))!;
+      return {
+        button: button.nativeElement as HTMLButtonElement,
+        trigger: button.injector.get(MatMenuTrigger)
+      };
+    };
+    const openMenu = async (selector: string) => {
+      const { button, trigger } = getMenuTrigger(selector);
+      const menuOpened = firstValueFrom(trigger.menuOpened);
+      button.click();
+      await menuOpened;
+      await fixture.whenRenderingDone();
+      expect(menuPanelCount()).toBe(1);
+      return trigger;
+    };
+    const openDrawerMenu = async (switcherSelector: string) => {
+      openButton.style.display = 'flex';
+      const drawerOpened = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => isOpen)));
+      openButton.focus();
+      openButton.click();
+      await drawerOpened;
+      return openMenu(`.sidebar-settings ${switcherSelector} button`);
+    };
+    const closeDrawerMenuAtDesktop = async (switcherSelector: string) => {
+      setDesktopBreakpoint(false);
+      const trigger = await openDrawerMenu(switcherSelector);
+      const drawerClosed = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => !isOpen)));
+      const menuClosed = firstValueFrom(trigger.menuClosed);
+      setDesktopBreakpoint(true);
+      await Promise.all([drawerClosed, menuClosed]);
+      await fixture.whenRenderingDone();
+
+      expect(sidenav.opened).toBeFalse();
+      expect(trigger.menuOpen).toBeFalse();
+      expect(menuPanelCount()).toBe(0);
+      expect(getComputedStyle(document.documentElement).overflow).toBe(originalOverflow);
+      expect(document.activeElement).toBe(logo);
+      openButton.style.removeProperty('display');
+    };
+
+    openButton.style.display = 'flex';
+    const opened = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => isOpen)));
+    openButton.focus();
+    openButton.click();
+    await opened;
+    expect(sidenav.opened).toBeTrue();
+    expect(getComputedStyle(document.documentElement).overflow).toBe('hidden');
+
+    const rapidlyClosed = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => !isOpen)));
+    setDesktopBreakpoint(true);
+    setDesktopBreakpoint(false);
+    await rapidlyClosed;
+    await fixture.whenStable();
+    expect(sidenav.opened).toBeFalse();
+    expect(getComputedStyle(document.documentElement).overflow).toBe(originalOverflow);
+    expect(document.activeElement).not.toBe(logo);
+
+    const reopened = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => isOpen)));
+    openButton.click();
+    await reopened;
+    openButton.style.removeProperty('display');
+    const closedAtDesktop = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => !isOpen)));
+    setDesktopBreakpoint(true);
+    await closedAtDesktop;
+    await fixture.whenStable();
+    expect(sidenav.opened).toBeFalse();
+    expect(getComputedStyle(document.documentElement).overflow).toBe(originalOverflow);
+    expect(document.activeElement).toBe(logo);
+
+    await closeDrawerMenuAtDesktop('app-language-switcher');
+    await closeDrawerMenuAtDesktop('app-theme-switcher');
+
+    setDesktopBreakpoint(false);
+    const languageMenu = await openDrawerMenu('app-language-switcher');
+    const drawerClosed = firstValueFrom(sidenav.openedChange.pipe(filter((isOpen) => !isOpen)));
+    const languageMenuClosed = firstValueFrom(languageMenu.menuClosed);
+    closeButton.click();
+    await Promise.all([drawerClosed, languageMenuClosed]);
+    await fixture.whenRenderingDone();
+    expect(sidenav.opened).toBeFalse();
+    expect(languageMenu.menuOpen).toBeFalse();
+    expect(menuPanelCount()).toBe(0);
+    expect(getComputedStyle(document.documentElement).overflow).toBe(originalOverflow);
+    expect(document.activeElement).toBe(openButton);
+    openButton.style.removeProperty('display');
+
+    projectsLink.focus();
+    setDesktopBreakpoint(false);
+    setDesktopBreakpoint(true);
+    await fixture.whenStable();
+    expect(sidenav.opened).toBeFalse();
+    expect(document.activeElement).toBe(projectsLink);
+    expect(getComputedStyle(document.documentElement).overflow).toBe(originalOverflow);
   });
 });
