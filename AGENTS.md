@@ -88,7 +88,7 @@ Before changing behavior or design:
 
 ## 6. UML modeling conventions
 
-UML-style artifacts are in `documents/`, including use-case, class, object-association, sequence, subsystem, and deployment diagrams. The authoritative editable diagrams are maintained in the [original diagrams.net (draw.io) document](https://app.diagrams.net/#G1WvuoaUgIKA50uNPVARLhBu66fc8EOrmc#%7B%22pageId%22%3A%22KX6mP_PGkODtIekbOds6%22%7D). Repository SVG diagrams, including `documents/ClassDiagram.svg` with its embedded editable multi-page model, are synchronized exports, not independent authoring sources.
+UML-style artifacts are in `documents/`, including use-case, class, object-association, sequence, subsystem, and deployment diagrams. The authoritative editable diagrams are maintained in the [original diagrams.net (draw.io) document](https://app.diagrams.net/#G1WvuoaUgIKA50uNPVARLhBu66fc8EOrmc#%7B%22pageId%22%3A%22KX6mP_PGkODtIekbOds6%22%7D). Repository SVG diagrams, including `documents/ClassDiagram.svg` and `documents/ObjectAssociationsDiagram.svg` with their embedded editable multi-page models, are synchronized exports, not independent authoring sources.
 
 - Use the `bruegge-dutoit-uml` skill whenever creating, reviewing, or revising UML artifacts.
 - Keep conceptual analysis models focused on domain concepts and analysis relationships.
@@ -96,6 +96,8 @@ UML-style artifacts are in `documents/`, including use-case, class, object-assoc
 - Preserve existing diagram formats and editable sources.
 - Apply approved UML changes to the authoritative draw.io document first. If the original cannot be edited through authorized access, provide the exact change proposal for the owner and request a fresh export. Do not independently edit the repository diagram to bypass unavailable source access.
 - Compare the approved original export with the repository baseline, including every embedded page, cell ID, relationship, geometry and rendered content. Obtain approval for the exact selective synchronization; preserve unrelated model data, verify text fit and overlap, and report editor or rendering limitations.
+- When the owner supplies updated native draw.io SVG exports, preserve their approved layout and visible page. Compare the entire embedded model with Git and compare shared pages across related exports; synchronize affected exports from the same approved source revision. Preserve all unaffected pages, identities and editable data. Prefer copying native exports unchanged when their full scope is approved.
+- Identify the actual supplied export by its SHA-256 when useful. A different hash identifies different bytes, not necessarily different model semantics. Review and obtain approval for unexpected content or geometry differences; an explicitly approved fresh owner export supersedes an earlier checksum. Report XML/model, visual rendering and editor-opening checks separately.
 - Obtain approval before introducing a new modeling tool or migrating existing diagrams.
 
 ## 7. Source code documentation and Compodoc
@@ -112,20 +114,23 @@ Run npm commands from `src/portfolio-web/`:
 - `npm start` — start the Angular development server.
 - `npm run build` — build the application.
 - `npm run watch` — build in development mode and watch for changes.
-- `npm test` — run the configured unit tests.
+- `npm test -- --watch=false` — run the configured unit tests once and exit.
 - `npm run compodoc` — generate Compodoc output in `../../documents/compodoc/`.
 
 Choose verification based on the change:
 
 - For an isolated source change, run the relevant targeted unit tests and a build. For example:
-  - `npm test -- --include=src/app/core/language/language.service.spec.ts`
+  - `npm test -- --watch=false --include=src/app/core/language/language.service.spec.ts`
   - `npm run build`
 - For broader application changes or changes affecting multiple test suites, run the full unit test suite and a build:
-  - `npm test`
+  - `npm test -- --watch=false`
   - `npm run build`
 - For documentation-only changes, run applicable documentation checks, such as checking affected links, paths, and diagrams. Regenerate Compodoc only when needed and separately approved as specified in Section 7.
 
 - Keep App and Language Switcher tests independent of browser storage and randomized execution order: establish explicit language preconditions, save and restore the specific persisted `lang` preference changed by each test, and preserve existing assertions and IDs. For test-isolation corrections run affected suites independently and the full suite with multiple recorded seeds; preserve the build requirement.
+
+- Record commands, environment, test counts, build status, warnings, and clean process exit. A passing count in watch mode is not a verified one-shot completion. Reuse prior verification only when relevant source, tests, configuration and dependency inputs are unchanged; label it as prior evidence. Distinguish infrastructure failures (such as an exit 134 with no compilation or assertion diagnostic) from confirmed application failures; use an approved alternative environment when appropriate, not weakened tests or unapproved dependency changes.
+- For visual and behavioral checks, use the configured Playwright MCP isolated browser when available; start and stop only development servers owned by the session. Record actual viewport, browser, theme, language, interaction and measured or screenshot evidence. Unit tests and source inspection are not live browser verification. Report untested browser targets, states, and unavailable tools without claiming parity.
 
 - The project README mentions `ng e2e`, but no E2E framework or package script is configured. Do not treat E2E testing as available unless the repository is deliberately updated.
 
