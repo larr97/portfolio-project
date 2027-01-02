@@ -294,7 +294,7 @@ requests to Angular.</p>
     // Optimised change detection with event coalescing
     provideZoneChangeDetection({ eventCoalescing: true }),
     // HTTP client provider for API and translation requests
-    provideHttpClient(withXhr()),
+    provideHttpClient(),
     // Translation service setup using ngx-translate and HTTP loader
     provideTranslateService({
       loader: {
@@ -318,7 +318,7 @@ requests to Angular.</p>
                 <td class="col-md-4">
                     <div class="io-description"><p>Configures the application providers for the portfolio.</p>
 <p>Registers global browser error listeners, enables Zone.js event
-coalescing and configures HTTP requests to use XMLHttpRequest.
+coalescing and configures Angular&#39;s default HTTP transport.
 Uses <a href="../miscellaneous/variables.html#httpLoaderFactory">httpLoaderFactory</a> to load translations and
 <a href="../injectables/TranslateTitleStrategy.html">TranslateTitleStrategy</a> to translate route titles.</p>
 </div>
@@ -535,6 +535,15 @@ by <a href="../injectables/ProjectsService.html">ProjectsService</a>.</p>
                     <td class="col-md-4">
                         <i>Default value : </i><code>[
   {
+    /** Matches project detail routes and generates one page per known slug. */
+    path: &#x27;projects/:slug&#x27;,
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const projectsService &#x3D; inject(ProjectsService);
+      return projectsService.getProjectsSlugs().map(slug &#x3D;&gt; ({ slug }));
+    }
+  },
+  {
     /** Matches all application routes not explicitly defined elsewhere. */
     path: &#x27;**&#x27;,
     /** Use prerender mode to statically generate HTML for all matched routes. */
@@ -546,7 +555,7 @@ by <a href="../injectables/ProjectsService.html">ProjectsService</a>.</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Configures build-time prerendering for the portfolio application.</p>
+                    <div class="io-description"><p>Configures build-time prerendering for the static portfolio application.</p>
 </div>
                 </td>
             </tr>

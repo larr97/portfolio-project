@@ -164,7 +164,7 @@ from the languages provided by <a href="../injectables/LanguageService.html">Lan
                             <code>MatButtonModule</code>
                             <code>MatMenuModule</code>
                             <code>MatIconModule</code>
-                            <code>MatGridListModule</code>
+                            <code>TranslatePipe</code>
                 </td>
             </tr>
 
@@ -216,6 +216,11 @@ from the languages provided by <a href="../injectables/LanguageService.html">Lan
                                     <span class="modifier">Readonly</span>
                                 <a href="#languageService" >languageService</a>
                             </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#menuTrigger" >menuTrigger</a>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -228,6 +233,10 @@ from the languages provided by <a href="../injectables/LanguageService.html">Lan
                 <tr>
                     <td class="col-md-4">
                         <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeMenu" >closeMenu</a>
+                            </li>
                             <li>
                                     <span class="modifier">Public</span>
                                 <a href="#getActiveLanguage" >getActiveLanguage</a>
@@ -277,7 +286,7 @@ from the languages provided by <a href="../injectables/LanguageService.html">Lan
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:43</a></div>
                             </td>
                         </tr>
 
@@ -308,7 +317,7 @@ from the languages provided by <a href="../injectables/LanguageService.html">Lan
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:31</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:34</a></div>
                             </td>
                         </tr>
                 <tr>
@@ -333,6 +342,47 @@ Defaults to <code>true</code>.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="closeMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>closeMenu</b></span>
+                        <a href="#closeMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeMenu()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="79"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Closes this switcher&#39;s open menu through Angular Material.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="getActiveLanguage"></a>
                     <span class="name">
                             <span class="modifier">Public</span>
@@ -351,8 +401,8 @@ Defaults to <code>true</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="53"
-                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:53</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="56"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:56</a></div>
                         </td>
                     </tr>
 
@@ -396,8 +446,8 @@ Defaults to <code>true</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="62"
-                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:62</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="65"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:65</a></div>
                         </td>
                     </tr>
 
@@ -441,8 +491,8 @@ Defaults to <code>true</code>.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="71"
-                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:71</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:74</a></div>
                         </td>
                     </tr>
 
@@ -522,7 +572,7 @@ Defaults to <code>true</code>.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:34</a></div>
                         </td>
                     </tr>
 
@@ -555,7 +605,7 @@ Defaults to <code>true</code>.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:43</a></div>
                         </td>
                     </tr>
 
@@ -602,19 +652,52 @@ Defaults to <code>true</code>.</p>
 
         </tbody>
     </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menuTrigger"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>menuTrigger</b></span>
+                        <a href="#menuTrigger"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>viewChild(MatMenuTrigger)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/shared/components/language-switcher/language-switcher.ts:26</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>References this switcher&#39;s Angular Material menu trigger.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
 </section>
 
 </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, input, ChangeDetectionStrategy, inject } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, input, ChangeDetectionStrategy, inject, viewChild } from &#x27;@angular/core&#x27;;
 import { LanguageService } from &#x27;../../../core/language/language.service&#x27;;
 import { Language } from &#x27;../../../core/language/language.model&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
-import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
+import { MatMenuModule, MatMenuTrigger } from &#x27;@angular/material/menu&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
-import { MatGridListModule } from &#x27;@angular/material/grid-list&#x27;;
+import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 
 /**
  * Displays the current language and allows the user to select a different one
@@ -622,7 +705,7 @@ import { MatGridListModule } from &#x27;@angular/material/grid-list&#x27;;
  */
 @Component({
   selector: &#x27;app-language-switcher&#x27;,
-  imports: [MatButtonModule, MatMenuModule, MatIconModule, MatGridListModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule, TranslatePipe],
   templateUrl: &#x27;./language-switcher.html&#x27;,
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: &#x27;./language-switcher.scss&#x27;
@@ -631,6 +714,9 @@ export class LanguageSwitcher {
 
   /** Service used to retrieve and change languages. */
   private readonly languageService &#x3D; inject(LanguageService);
+
+  /** References this switcher&#x27;s Angular Material menu trigger. */
+  private readonly menuTrigger &#x3D; viewChild(MatMenuTrigger);
 
   /**
    * Input signal that controls whether the language icon is displayed.
@@ -654,7 +740,7 @@ export class LanguageSwitcher {
     */
   constructor() {
   }
-  
+
   /**
    * Returns the currently selected language.
    *
@@ -682,13 +768,25 @@ export class LanguageSwitcher {
     this.languageService.changeLanguage(lang);
   }
 
-}</code></pre>
+  /** Closes this switcher&#x27;s open menu through Angular Material. */
+  public closeMenu(): void {
+    const menuTrigger &#x3D; this.menuTrigger();
+    if (menuTrigger?.menuOpen) {
+      menuTrigger.closeMenu();
+    }
+  }
+
+}
+</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
         <pre class="line-numbers"><code class="language-html">&lt;!-- This corresponds the Boundary Object: &quot;Language Button&quot; (model domain) --&gt;
 &lt;!-- Language Menu Trigger --&gt;
-&lt;button matButton [matMenuTriggerFor]&#x3D;&quot;menu&quot;&gt;
+&lt;button
+  matButton
+  [matMenuTriggerFor]&#x3D;&quot;menu&quot;
+  [attr.aria-label]&#x3D;&quot;&#x27;shared.language.change&#x27; | translate: { language: label() }&quot;&gt;
   @if (icon()) {
     &lt;mat-icon aria-hidden&#x3D;&quot;true&quot; fontIcon&#x3D;&quot;translate&quot;&gt;&lt;/mat-icon&gt;
   }
@@ -697,18 +795,20 @@ export class LanguageSwitcher {
 &lt;!-- Menu --&gt;
 &lt;mat-menu #menu&#x3D;&quot;matMenu&quot;&gt;
   @for (lang of getLanguagesList(); track lang.getId()) {
-    &lt;button mat-menu-item
+    &lt;button
+      mat-menu-item
       (click)&#x3D;&quot;setLanguage(lang)&quot;
       [disabled]&#x3D;&quot;getActiveLanguage() &#x3D;&#x3D;&#x3D; lang&quot;&gt;
-      &lt;mat-grid-list cols&#x3D;&quot;4&quot;&gt;
-        &lt;mat-grid-tile [colspan]&#x3D;&quot;1&quot; [rowspan]&#x3D;&quot;1&quot; class&#x3D;&quot;flag&quot;&gt;{{ lang.getFlag() }}&lt;/mat-grid-tile&gt;
-        &lt;mat-grid-tile [colspan]&#x3D;&quot;3&quot; [rowspan]&#x3D;&quot;1&quot;&gt;{{ lang.getName() }}&lt;/mat-grid-tile&gt;
-      &lt;/mat-grid-list&gt;
+      &lt;span class&#x3D;&quot;language-option&quot;&gt;
+        &lt;span class&#x3D;&quot;flag&quot; aria-hidden&#x3D;&quot;true&quot;&gt;{{ lang.getFlag() }}&lt;/span&gt;
+        &lt;span&gt;{{ lang.getName() }}&lt;/span&gt;
+      &lt;/span&gt;
     &lt;/button&gt;
   } @empty {
-  &lt;button mat-menu-item disabled&gt;No languages available&lt;/button&gt;
+    &lt;button mat-menu-item disabled&gt;{{ &#x27;shared.language.noneAvailable&#x27; | translate }}&lt;/button&gt;
   }
-&lt;/mat-menu&gt;</code></pre>
+&lt;/mat-menu&gt;
+</code></pre>
     </div>
 
 
@@ -737,7 +837,7 @@ export class LanguageSwitcher {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Language Button" (model domain) --><!-- Language Menu Trigger --><button matButton [matMenuTriggerFor]="menu">  @if (icon()) {    <mat-icon aria-hidden="true" fontIcon="translate"></mat-icon>  }  {{ label() }}</button><!-- Menu --><mat-menu #menu="matMenu">  @for (lang of getLanguagesList(); track lang.getId()) {    <button mat-menu-item      (click)="setLanguage(lang)"      [disabled]="getActiveLanguage() === lang">      <mat-grid-list cols="4">        <mat-grid-tile [colspan]="1" [rowspan]="1" class="flag">{{ lang.getFlag() }}</mat-grid-tile>        <mat-grid-tile [colspan]="3" [rowspan]="1">{{ lang.getName() }}</mat-grid-tile>      </mat-grid-list>    </button>  } @empty {  <button mat-menu-item disabled>No languages available</button>  }</mat-menu></div>'
+        var COMPONENT_TEMPLATE = '<div><!-- This corresponds the Boundary Object: "Language Button" (model domain) --><!-- Language Menu Trigger --><button  matButton  [matMenuTriggerFor]="menu"  [attr.aria-label]="\'shared.language.change\' | translate: { language: label() }">  @if (icon()) {    <mat-icon aria-hidden="true" fontIcon="translate"></mat-icon>  }  {{ label() }}</button><!-- Menu --><mat-menu #menu="matMenu">  @for (lang of getLanguagesList(); track lang.getId()) {    <button      mat-menu-item      (click)="setLanguage(lang)"      [disabled]="getActiveLanguage() === lang">      <span class="language-option">        <span class="flag" aria-hidden="true">{{ lang.getFlag() }}</span>        <span>{{ lang.getName() }}</span>      </span>    </button>  } @empty {    <button mat-menu-item disabled>{{ \'shared.language.noneAvailable\' | translate }}</button>  }</mat-menu></div>'
     var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'LanguageSwitcher'};

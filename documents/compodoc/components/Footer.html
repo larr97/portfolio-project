@@ -153,6 +153,12 @@
             </tr>
 
 
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>TranslatePipe</code>
+                </td>
+            </tr>
 
 
 
@@ -190,29 +196,32 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { TranslatePipe } from &#x27;@ngx-translate/core&#x27;;
 
 /**
  * Displays the footer of the portfolio application.
  */
 @Component({
   selector: &#x27;app-footer&#x27;,
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: &#x27;./footer.html&#x27;,
   styleUrl: &#x27;./footer.scss&#x27;,
 })
 export class Footer {
 
-}</code></pre>
+}
+</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;footer-section&quot;&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;footer class&#x3D;&quot;footer-section&quot;&gt;
     &lt;div class&#x3D;&quot;footer-container&quot;&gt;
         &lt;div class&#x3D;&quot;copyright-row&quot;&gt;
-            &lt;p class&#x3D;&quot;copyright-text&quot;&gt;&amp;copy; 2026 | Designed and coded by  Luis Rodriguez&lt;/p&gt;
+            &lt;p class&#x3D;&quot;copyright-text&quot;&gt;{{ &#x27;footer.copyright&#x27; | translate }}&lt;/p&gt;
         &lt;/div&gt;
     &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+&lt;/footer&gt;
+</code></pre>
     </div>
 
 
@@ -241,7 +250,7 @@ export class Footer {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="footer-section">    <div class="footer-container">        <div class="copyright-row">            <p class="copyright-text">&copy; 2026 | Designed and coded by  Luis Rodriguez</p>        </div>    </div></div></div>'
+        var COMPONENT_TEMPLATE = '<div><footer class="footer-section">    <div class="footer-container">        <div class="copyright-row">            <p class="copyright-text">{{ \'footer.copyright\' | translate }}</p>        </div>    </div></footer></div>'
     var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Blog', 'selector': 'app-blog'},{'name': 'BlogPost', 'selector': 'app-blog-post'},{'name': 'Docs', 'selector': 'app-docs'},{'name': 'DownloadResumeButton', 'selector': 'app-download-resume-button'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Header', 'selector': 'app-header'},{'name': 'Home', 'selector': 'app-home'},{'name': 'LanguageSwitcher', 'selector': 'app-language-switcher'},{'name': 'MediaGallery', 'selector': 'app-media-gallery'},{'name': 'ProjectCard', 'selector': 'app-project-card'},{'name': 'ProjectDetail', 'selector': 'app-project-detail'},{'name': 'Projects', 'selector': 'app-projects'},{'name': 'SectionTitle', 'selector': 'app-section-title'},{'name': 'TechChip', 'selector': 'app-tech-chip'},{'name': 'ThemeSwitcher', 'selector': 'app-theme-switcher'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Footer'};
