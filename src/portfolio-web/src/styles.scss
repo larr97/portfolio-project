@@ -26,6 +26,17 @@ body {
     border-color 300ms ease;
 }
 
+.header-section > .mat-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+html:has(.header-section .sidebar-menu.mat-drawer-opened) {
+  overflow: hidden;
+}
+
 .light{
   color-scheme: light;
   @include mat.theme((
