@@ -24,8 +24,12 @@ describe('LanguageSwitcher', () => {
   let loader: HarnessLoader;
   let languageService: LanguageService;
   let translate: TranslateService;
+  let storedLanguage: string | null;
 
   beforeEach(async () => {
+    storedLanguage = window.localStorage.getItem('lang');
+    window.localStorage.setItem('lang', 'en');
+
     await TestBed.configureTestingModule({
       imports: [LanguageSwitcher, LanguageSwitcherHost],
       providers: [provideRouter([]), provideTranslateService()]
@@ -45,6 +49,14 @@ describe('LanguageSwitcher', () => {
     languageService = TestBed.inject(LanguageService);
     languageService.changeLanguage(languageService.getLanguageByCode('en'));
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    if (storedLanguage === null) {
+      window.localStorage.removeItem('lang');
+    } else {
+      window.localStorage.setItem('lang', storedLanguage);
+    }
   });
 
   it('TC20: should create', () => {

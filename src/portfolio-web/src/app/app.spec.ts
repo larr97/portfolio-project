@@ -11,7 +11,12 @@ const createTranslateLoader = (http: HttpClient): TranslateHttpLoader =>
   new TranslateHttpLoader(http, './i18n/', '.json');
 
 describe('App', () => {
+  let storedLanguage: string | null;
+
   beforeEach(async () => {
+    storedLanguage = window.localStorage.getItem('lang');
+    window.localStorage.setItem('lang', 'en');
+
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -27,6 +32,14 @@ describe('App', () => {
         })
       ]
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    if (storedLanguage === null) {
+      window.localStorage.removeItem('lang');
+    } else {
+      window.localStorage.setItem('lang', storedLanguage);
+    }
   });
 
   it('TC1: should create the app', () => {
